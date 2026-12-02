@@ -41,8 +41,13 @@
     }
   },
   "manual_annotations": {
-    "status": "verified_and_preserved",
+    "status": "current_json_verified_with_preserved_manual_adjudication",
     "rows": 200,
+    "participant_files": [
+      "data/annotations/fastfood/fastfood_labeled_participant_1.json",
+      "data/annotations/fastfood/fastfood_labeled_participant_2.json"
+    ],
+    "label_studio_config": "configs/label_studio_fastfood.xml",
     "integration_strategy": "train_only",
     "brands": {
       "KFC": 70,

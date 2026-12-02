@@ -1,0 +1,9 @@
+<View>
+  <Image name="image" value="$image"/>
+  <RectangleLabels name="gesture" toName="image">
+    <Label value="like" background="#2E7D32"/>
+    <Label value="dislike" background="#C62828"/>
+    <Label value="palm" background="#1565C0"/>
+    <Label value="fist" background="#6A1B9A"/>
+  </RectangleLabels>
+</View>

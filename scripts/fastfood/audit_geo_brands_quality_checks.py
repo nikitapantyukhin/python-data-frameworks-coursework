@@ -13,8 +13,8 @@ from typing import Any
 
 import pandas as pd
 
-from scripts.fastfood.prepare_geo_brand_sample import DEFAULT_CONFIG, load_config
-from scripts.fastfood.quality.prepare_geo_brands_quality_checks import (
+from scripts.fastfood.prepare_fastfood_data import DEFAULT_CONFIG, load_config
+from scripts.fastfood.prepare_geo_brands_quality_checks import (
     DEFAULT_ORIGINAL,
     DEFAULT_OUTPUT,
     DEFAULT_POOL,

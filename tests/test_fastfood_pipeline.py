@@ -7,7 +7,7 @@ import unittest
 import pandas as pd
 
 from scripts.fastfood.fastfood_data import normalize_text, rubric_set, weak_label_from_rating
-from scripts.fastfood.quality.audit_fastfood_annotations import cohens_kappa
+from scripts.fastfood.audit_fastfood_annotations import cohens_kappa
 
 
 class FastfoodPipelineTests(unittest.TestCase):

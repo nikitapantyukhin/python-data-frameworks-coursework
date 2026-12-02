@@ -1,0 +1,6602 @@
+[
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_001.jpg",
+      "source_id": "hagrid_manual:001"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 3024,
+            "original_height": 4032,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 27.15800065936948,
+              "y": 27.86952374631268,
+              "width": 45.547999340630525,
+              "height": 33.6181,
+              "rotation": 0,
+              "rectanglelabels": [
+                "palm"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_002.jpg",
+      "source_id": "hagrid_manual:002"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 2556,
+            "original_height": 3408,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 18.99286599727397,
+              "y": 66.52550000000001,
+              "width": 18.96549616568642,
+              "height": 12.537000000000006,
+              "rotation": 0,
+              "rectanglelabels": [
+                "fist"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_003.jpg",
+      "source_id": "hagrid_manual:003"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 4000,
+            "original_height": 3000,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 26.3622,
+              "y": 11.74635,
+              "width": 35.8498,
+              "height": 76.2608483392628,
+              "rotation": 0,
+              "rectanglelabels": [
+                "dislike"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_004.jpeg",
+      "source_id": "hagrid_manual:004"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 2316,
+            "original_height": 3088,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 28.135950000000005,
+              "y": 33.16325,
+              "width": 57.21842572732359,
+              "height": 59.856500000000004,
+              "rotation": 0,
+              "rectanglelabels": [
+                "like"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_005.jpg",
+      "source_id": "hagrid_manual:005"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 1280,
+            "original_height": 720,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 53.7734,
+              "y": 24.9514,
+              "width": 21.595541965906413,
+              "height": 50.33060000000001,
+              "rotation": 0,
+              "rectanglelabels": [
+                "dislike"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_006.jpg",
+      "source_id": "hagrid_manual:006"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 2316,
+            "original_height": 3088,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 27.330513980707263,
+              "y": 11.03065127556519,
+              "width": 35.975870045402104,
+              "height": 44.52850094861579,
+              "rotation": 0,
+              "rectanglelabels": [
+                "palm"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_007.jpg",
+      "source_id": "hagrid_manual:007"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 3024,
+            "original_height": 4032,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 43.08771206732084,
+              "y": 34.94235620542321,
+              "width": 48.36003793267918,
+              "height": 61.65434379457679,
+              "rotation": 0,
+              "rectanglelabels": [
+                "like"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_008.jpg",
+      "source_id": "hagrid_manual:008"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 3072,
+            "original_height": 4080,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 62.880313663531744,
+              "y": 56.29233440136648,
+              "width": 25.668642284026042,
+              "height": 27.439015598633524,
+              "rotation": 0,
+              "rectanglelabels": [
+                "like"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_009.jpg",
+      "source_id": "hagrid_manual:009"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 3000,
+            "original_height": 4000,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 24.792432701576747,
+              "y": 27.246498978092788,
+              "width": 55.882867298423264,
+              "height": 47.03231259650498,
+              "rotation": 0,
+              "rectanglelabels": [
+                "palm"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_010.jpg",
+      "source_id": "hagrid_manual:010"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 2556,
+            "original_height": 3408,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 17.82320506531581,
+              "y": 67.12878280163879,
+              "width": 24.013994934684185,
+              "height": 16.81242484016414,
+              "rotation": 0,
+              "rectanglelabels": [
+                "fist"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_011.jpg",
+      "source_id": "hagrid_manual:011"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 2556,
+            "original_height": 3408,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 61.118950000000005,
+              "y": 61.941510017994176,
+              "width": 16.982670954987505,
+              "height": 17.266789982005804,
+              "rotation": 0,
+              "rectanglelabels": [
+                "like"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_012.jpg",
+      "source_id": "hagrid_manual:012"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 4000,
+            "original_height": 3000,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 11.575499999999996,
+              "y": 7.916699999999999,
+              "width": 36.91707610424575,
+              "height": 76.59300000000002,
+              "rotation": 0,
+              "rectanglelabels": [
+                "dislike"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_013.jpg",
+      "source_id": "hagrid_manual:013"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 1280,
+            "original_height": 720,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 59.621849999999995,
+              "y": 24.237549999999995,
+              "width": 13.257252668815255,
+              "height": 30.80216563786453,
+              "rotation": 0,
+              "rectanglelabels": [
+                "fist"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_014.jpg",
+      "source_id": "hagrid_manual:014"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 1280,
+            "original_height": 720,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 50.29795617894016,
+              "y": 26.360391424139088,
+              "width": 25.868493821059836,
+              "height": 55.32570857586091,
+              "rotation": 0,
+              "rectanglelabels": [
+                "like"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_015.jpg",
+      "source_id": "hagrid_manual:015"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 3408,
+            "original_height": 2556,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 22.453337678216766,
+              "y": 53.68115,
+              "width": 10.517374504101635,
+              "height": 13.163861192435192,
+              "rotation": 0,
+              "rectanglelabels": [
+                "fist"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_016.jpg",
+      "source_id": "hagrid_manual:016"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 3024,
+            "original_height": 4032,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 28.451700000000002,
+              "y": 25.689703069454552,
+              "width": 34.606993867445205,
+              "height": 45.65892014022373,
+              "rotation": 0,
+              "rectanglelabels": [
+                "palm"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_017.jpeg",
+      "source_id": "hagrid_manual:017"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 2316,
+            "original_height": 3088,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 0,
+              "y": 24.7902,
+              "width": 38.09381687627614,
+              "height": 33.47360878679498,
+              "rotation": 0,
+              "rectanglelabels": [
+                "palm"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_018.jpg",
+      "source_id": "hagrid_manual:018"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 1280,
+            "original_height": 720,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 47.805116940864984,
+              "y": 4.758349999999995,
+              "width": 39.974799310268914,
+              "height": 82.13105933680349,
+              "rotation": 0,
+              "rectanglelabels": [
+                "palm"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_019.jpg",
+      "source_id": "hagrid_manual:019"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 1280,
+            "original_height": 720,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 15.704699999999999,
+              "y": 12.15858197213338,
+              "width": 26.8336,
+              "height": 51.450908849121674,
+              "rotation": 0,
+              "rectanglelabels": [
+                "fist"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_020.jpg",
+      "source_id": "hagrid_manual:020"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 3000,
+            "original_height": 4000,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 14.869582592477093,
+              "y": 29.902331843998894,
+              "width": 69.00621202255492,
+              "height": 66.85223490392234,
+              "rotation": 0,
+              "rectanglelabels": [
+                "fist"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_021.jpg",
+      "source_id": "hagrid_manual:021"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 3024,
+            "original_height": 4032,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 33.58004999999999,
+              "y": 41.226275929762,
+              "width": 27.540300000000002,
+              "height": 27.86172407023801,
+              "rotation": 0,
+              "rectanglelabels": [
+                "palm"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_022.jpg",
+      "source_id": "hagrid_manual:022"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 1280,
+            "original_height": 720,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 29.527773419733762,
+              "y": 16.32846286563843,
+              "width": 18.124343944360774,
+              "height": 53.24387308275486,
+              "rotation": 0,
+              "rectanglelabels": [
+                "dislike"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_023.jpg",
+      "source_id": "hagrid_manual:023"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 3024,
+            "original_height": 4032,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 29.798899999999996,
+              "y": 33.335100000000004,
+              "width": 20.578617285538975,
+              "height": 23.781696580326184,
+              "rotation": 0,
+              "rectanglelabels": [
+                "like"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_024.jpg",
+      "source_id": "hagrid_manual:024"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 1920,
+            "original_height": 1080,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 45.2151,
+              "y": 22.923387100540282,
+              "width": 11.7344,
+              "height": 27.686812899459724,
+              "rotation": 0,
+              "rectanglelabels": [
+                "fist"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_025.jpg",
+      "source_id": "hagrid_manual:025"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 4000,
+            "original_height": 3000,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 19.66025,
+              "y": 3.741667346726784,
+              "width": 39.5733,
+              "height": 86.86703265327321,
+              "rotation": 0,
+              "rectanglelabels": [
+                "dislike"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_026.jpeg",
+      "source_id": "hagrid_manual:026"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 2316,
+            "original_height": 3088,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 60.45812592426603,
+              "y": 38.19319571975396,
+              "width": 32.565847701508886,
+              "height": 29.916254280246037,
+              "rotation": 0,
+              "rectanglelabels": [
+                "like"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_027.jpg",
+      "source_id": "hagrid_manual:027"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 1280,
+            "original_height": 720,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 34.166848704217664,
+              "y": 17.58664711015243,
+              "width": 35.031643768367424,
+              "height": 46.20164380964269,
+              "rotation": 0,
+              "rectanglelabels": [
+                "palm"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_028.jpeg",
+      "source_id": "hagrid_manual:028"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 3024,
+            "original_height": 4032,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 19.721412021337454,
+              "y": 40.27162885155,
+              "width": 17.512225720105878,
+              "height": 12.871347062477632,
+              "rotation": 0,
+              "rectanglelabels": [
+                "fist"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_029.jpg",
+      "source_id": "hagrid_manual:029"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 3024,
+            "original_height": 4032,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 29.21575353864189,
+              "y": 38.34231753689927,
+              "width": 21.190050044628627,
+              "height": 26.18778756999977,
+              "rotation": 0,
+              "rectanglelabels": [
+                "like"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_030.jpeg",
+      "source_id": "hagrid_manual:030"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 2316,
+            "original_height": 3088,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 28.060273299408742,
+              "y": 43.6583,
+              "width": 41.30157670059126,
+              "height": 33.92359999999999,
+              "rotation": 0,
+              "rectanglelabels": [
+                "fist"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_031.jpg",
+      "source_id": "hagrid_manual:031"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 1280,
+            "original_height": 720,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 30.985200000000003,
+              "y": 23.424151830599524,
+              "width": 16.683600000000002,
+              "height": 53.10364816940047,
+              "rotation": 0,
+              "rectanglelabels": [
+                "like"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_032.jpg",
+      "source_id": "hagrid_manual:032"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 1280,
+            "original_height": 720,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 35.96095,
+              "y": 14.209397086284854,
+              "width": 19.447699999999998,
+              "height": 66.37627199589232,
+              "rotation": 0,
+              "rectanglelabels": [
+                "dislike"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_033.jpg",
+      "source_id": "hagrid_manual:033"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 3000,
+            "original_height": 4000,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 14.914240029650127,
+              "y": 29.55113403380339,
+              "width": 55.10122802799803,
+              "height": 50.63232772371164,
+              "rotation": 0,
+              "rectanglelabels": [
+                "fist"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_034.jpg",
+      "source_id": "hagrid_manual:034"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 4000,
+            "original_height": 3000,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 23.06175067586393,
+              "y": 7.491049999999993,
+              "width": 38.61849932413607,
+              "height": 87.94030000000001,
+              "rotation": 0,
+              "rectanglelabels": [
+                "dislike"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_035.jpg",
+      "source_id": "hagrid_manual:035"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 2556,
+            "original_height": 3408,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 6.606853780937884,
+              "y": 38.58055025523375,
+              "width": 45.45654621906212,
+              "height": 28.765924257215154,
+              "rotation": 0,
+              "rectanglelabels": [
+                "fist"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_036.jpg",
+      "source_id": "hagrid_manual:036"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 3024,
+            "original_height": 4032,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 10.351303926496424,
+              "y": 21.73472899902525,
+              "width": 80.96849607350357,
+              "height": 73.47226471559426,
+              "rotation": 0,
+              "rectanglelabels": [
+                "palm"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_037.jpg",
+      "source_id": "hagrid_manual:037"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 3000,
+            "original_height": 4000,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 12.697923801777447,
+              "y": 37.7572,
+              "width": 56.68177619822255,
+              "height": 40.708,
+              "rotation": 0,
+              "rectanglelabels": [
+                "fist"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_038.jpg",
+      "source_id": "hagrid_manual:038"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 2556,
+            "original_height": 3408,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 12.612250000000003,
+              "y": 2.864150000000004,
+              "width": 67.24995867318725,
+              "height": 73.98050456760959,
+              "rotation": 0,
+              "rectanglelabels": [
+                "like"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_039.jpg",
+      "source_id": "hagrid_manual:039"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 4000,
+            "original_height": 3000,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 8.91794726684719,
+              "y": 2.538896910816786,
+              "width": 37.72324628436779,
+              "height": 76.14735696051173,
+              "rotation": 0,
+              "rectanglelabels": [
+                "dislike"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_040.jpg",
+      "source_id": "hagrid_manual:040"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 2316,
+            "original_height": 3088,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 8.394817551086263,
+              "y": 25.6378833742328,
+              "width": 54.28639246385836,
+              "height": 38.31399807191891,
+              "rotation": 0,
+              "rectanglelabels": [
+                "fist"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_041.jpeg",
+      "source_id": "hagrid_manual:041"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 2316,
+            "original_height": 3088,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 21.252987921775045,
+              "y": 13.964050000000002,
+              "width": 37.481808449385085,
+              "height": 30.86986591958655,
+              "rotation": 0,
+              "rectanglelabels": [
+                "palm"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_042.jpg",
+      "source_id": "hagrid_manual:042"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 1920,
+            "original_height": 1080,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 24.335449999999998,
+              "y": 71.93055,
+              "width": 11.081889175976702,
+              "height": 22.701899999999995,
+              "rotation": 0,
+              "rectanglelabels": [
+                "fist"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_043.jpg",
+      "source_id": "hagrid_manual:043"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 2316,
+            "original_height": 3088,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 21.4098,
+              "y": 27.773349999999997,
+              "width": 32.34629513632969,
+              "height": 30.0699,
+              "rotation": 0,
+              "rectanglelabels": [
+                "dislike"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_044.jpg",
+      "source_id": "hagrid_manual:044"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 3408,
+            "original_height": 2556,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 19.336544736571415,
+              "y": 27.490025783338112,
+              "width": 19.156105263428582,
+              "height": 30.911024216661893,
+              "rotation": 0,
+              "rectanglelabels": [
+                "dislike"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_045.jpg",
+      "source_id": "hagrid_manual:045"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 2556,
+            "original_height": 3408,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 14.211661821792902,
+              "y": 56.124896133833765,
+              "width": 22.647685931107553,
+              "height": 20.582553866166243,
+              "rotation": 0,
+              "rectanglelabels": [
+                "dislike"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_046.jpg",
+      "source_id": "hagrid_manual:046"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 1280,
+            "original_height": 720,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 30.75139746220533,
+              "y": 16.844399999999997,
+              "width": 27.660836455079856,
+              "height": 62.27798595833828,
+              "rotation": 0,
+              "rectanglelabels": [
+                "dislike"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_047.jpeg",
+      "source_id": "hagrid_manual:047"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 2316,
+            "original_height": 3088,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 16.852585024072035,
+              "y": 50.44299999999999,
+              "width": 29.10686497592797,
+              "height": 22.124000000000002,
+              "rotation": 0,
+              "rectanglelabels": [
+                "fist"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_048.jpg",
+      "source_id": "hagrid_manual:048"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 640,
+            "original_height": 480,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 7.920146010764441,
+              "y": 29.77495,
+              "width": 28.68707084705293,
+              "height": 55.65339915521807,
+              "rotation": 0,
+              "rectanglelabels": [
+                "palm"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_049.jpeg",
+      "source_id": "hagrid_manual:049"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 2316,
+            "original_height": 3088,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 0,
+              "y": 16.046627296634817,
+              "width": 67.66673718018579,
+              "height": 79.38407270336518,
+              "rotation": 0,
+              "rectanglelabels": [
+                "dislike"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_050.jpg",
+      "source_id": "hagrid_manual:050"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 3024,
+            "original_height": 4032,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 35.60184244381336,
+              "y": 31.00227847685045,
+              "width": 26.933207556186638,
+              "height": 38.632170416277674,
+              "rotation": 0,
+              "rectanglelabels": [
+                "like"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_051.jpg",
+      "source_id": "hagrid_manual:051"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 4000,
+            "original_height": 3000,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 14.234999999999998,
+              "y": 2.559156069025143,
+              "width": 46.913199999999996,
+              "height": 96.01490737106717,
+              "rotation": 0,
+              "rectanglelabels": [
+                "dislike"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_052.jpg",
+      "source_id": "hagrid_manual:052"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 1280,
+            "original_height": 720,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 32.025733829252125,
+              "y": 11.490250000000001,
+              "width": 30.00866617074788,
+              "height": 69.75829999999999,
+              "rotation": 0,
+              "rectanglelabels": [
+                "dislike"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_053.jpeg",
+      "source_id": "hagrid_manual:053"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 2316,
+            "original_height": 3088,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 28.700585243321235,
+              "y": 36.04364999999999,
+              "width": 43.6821822951345,
+              "height": 33.79989328054139,
+              "rotation": 0,
+              "rectanglelabels": [
+                "palm"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_054.jpg",
+      "source_id": "hagrid_manual:054"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 1920,
+            "original_height": 1080,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 20.547148077111363,
+              "y": 31.36257101844491,
+              "width": 12.580751392018637,
+              "height": 25.822364825622273,
+              "rotation": 0,
+              "rectanglelabels": [
+                "fist"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_055.jpeg",
+      "source_id": "hagrid_manual:055"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 2316,
+            "original_height": 3088,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 41.92390519053838,
+              "y": 43.19885,
+              "width": 37.25769940815138,
+              "height": 41.01979821453566,
+              "rotation": 0,
+              "rectanglelabels": [
+                "like"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_056.jpg",
+      "source_id": "hagrid_manual:056"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 3408,
+            "original_height": 2556,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 41.471199999999996,
+              "y": 40.82672576517476,
+              "width": 11.063400000000001,
+              "height": 19.27662423482525,
+              "rotation": 0,
+              "rectanglelabels": [
+                "dislike"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_057.jpeg",
+      "source_id": "hagrid_manual:057"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 2316,
+            "original_height": 3088,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 8.375603293736557,
+              "y": 16.9553,
+              "width": 59.61614272484478,
+              "height": 50.712399999999995,
+              "rotation": 0,
+              "rectanglelabels": [
+                "palm"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_058.jpg",
+      "source_id": "hagrid_manual:058"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 3000,
+            "original_height": 4000,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 39.82941307645873,
+              "y": 39.84578059318293,
+              "width": 24.557862558291582,
+              "height": 27.808669692796038,
+              "rotation": 0,
+              "rectanglelabels": [
+                "like"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_059.jpg",
+      "source_id": "hagrid_manual:059"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 3000,
+            "original_height": 4000,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 11.090983941284279,
+              "y": 32.14192968697759,
+              "width": 56.69704953378732,
+              "height": 43.98346690348879,
+              "rotation": 0,
+              "rectanglelabels": [
+                "fist"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_060.jpg",
+      "source_id": "hagrid_manual:060"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 3024,
+            "original_height": 4032,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 34.5171822877002,
+              "y": 41.77257557038029,
+              "width": 36.207070216085405,
+              "height": 38.878964988141824,
+              "rotation": 0,
+              "rectanglelabels": [
+                "palm"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_061.jpg",
+      "source_id": "hagrid_manual:061"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 1920,
+            "original_height": 1080,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 37.794850000000004,
+              "y": 6.5712779464917634,
+              "width": 14.385723724203359,
+              "height": 28.036663007818227,
+              "rotation": 0,
+              "rectanglelabels": [
+                "fist"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_062.jpeg",
+      "source_id": "hagrid_manual:062"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 1440,
+            "original_height": 960,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 64.4316834077354,
+              "y": 15.5292,
+              "width": 16.101666592264607,
+              "height": 41.8802,
+              "rotation": 0,
+              "rectanglelabels": [
+                "palm"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_063.jpeg",
+      "source_id": "hagrid_manual:063"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 2316,
+            "original_height": 3088,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 33.09115,
+              "y": 39.80864672608161,
+              "width": 20.07126884592885,
+              "height": 20.628867910322022,
+              "rotation": 0,
+              "rectanglelabels": [
+                "dislike"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_064.jpg",
+      "source_id": "hagrid_manual:064"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 2316,
+            "original_height": 3088,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 25.412971040269387,
+              "y": 8.871279809386944,
+              "width": 54.57492895973061,
+              "height": 73.93850018053661,
+              "rotation": 0,
+              "rectanglelabels": [
+                "like"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_065.jpg",
+      "source_id": "hagrid_manual:065"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 4000,
+            "original_height": 3000,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 0,
+              "y": 3.857380548329199,
+              "width": 42.05949100685666,
+              "height": 91.18776671826656,
+              "rotation": 0,
+              "rectanglelabels": [
+                "dislike"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_066.jpeg",
+      "source_id": "hagrid_manual:066"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 2316,
+            "original_height": 3088,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 10.63,
+              "y": 42.14828463735069,
+              "width": 29.5026,
+              "height": 33.42486536264931,
+              "rotation": 0,
+              "rectanglelabels": [
+                "dislike"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_067.jpg",
+      "source_id": "hagrid_manual:067"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 2556,
+            "original_height": 3408,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 39.94891464225543,
+              "y": 51.994317505417946,
+              "width": 26.04981693584267,
+              "height": 24.768925421440677,
+              "rotation": 0,
+              "rectanglelabels": [
+                "like"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_068.jpg",
+      "source_id": "hagrid_manual:068"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 976,
+            "original_height": 1296,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 57.26435,
+              "y": 49.78404721589262,
+              "width": 15.863086512965829,
+              "height": 19.577802784107384,
+              "rotation": 0,
+              "rectanglelabels": [
+                "like"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_069.jpg",
+      "source_id": "hagrid_manual:069"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 2316,
+            "original_height": 3088,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 8.398050000000001,
+              "y": 34.687049850127096,
+              "width": 38.08603374459521,
+              "height": 30.17053553953326,
+              "rotation": 0,
+              "rectanglelabels": [
+                "fist"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_070.jpg",
+      "source_id": "hagrid_manual:070"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 1280,
+            "original_height": 720,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 60.24370876704997,
+              "y": 20.687548876519394,
+              "width": 14.942732316783491,
+              "height": 29.44703515124693,
+              "rotation": 0,
+              "rectanglelabels": [
+                "fist"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_071.jpg",
+      "source_id": "hagrid_manual:071"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 3024,
+            "original_height": 4032,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 37.213135369681254,
+              "y": 20.94144780891895,
+              "width": 57.525264630318745,
+              "height": 50.283202191081045,
+              "rotation": 0,
+              "rectanglelabels": [
+                "palm"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_072.jpg",
+      "source_id": "hagrid_manual:072"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 3024,
+            "original_height": 4032,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 30.276750000000003,
+              "y": 34.41025,
+              "width": 36.660166323742274,
+              "height": 42.2939,
+              "rotation": 0,
+              "rectanglelabels": [
+                "like"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_073.jpeg",
+      "source_id": "hagrid_manual:073"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 2316,
+            "original_height": 3088,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 15.281099999999997,
+              "y": 27.581899999999997,
+              "width": 46.8044,
+              "height": 39.049136020030765,
+              "rotation": 0,
+              "rectanglelabels": [
+                "fist"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_074.jpg",
+      "source_id": "hagrid_manual:074"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 640,
+            "original_height": 480,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 39.4797,
+              "y": 42.59585,
+              "width": 24.67326826618929,
+              "height": 49.59529835861247,
+              "rotation": 0,
+              "rectanglelabels": [
+                "palm"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_075.jpg",
+      "source_id": "hagrid_manual:075"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 2316,
+            "original_height": 3088,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 9.57044561781575,
+              "y": 3.280099999999997,
+              "width": 55.904554382184244,
+              "height": 72.2222,
+              "rotation": 0,
+              "rectanglelabels": [
+                "palm"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_076.jpg",
+      "source_id": "hagrid_manual:076"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 3000,
+            "original_height": 4000,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 13.332349999999998,
+              "y": 35.99344620920705,
+              "width": 57.589784960109405,
+              "height": 40.11210379079294,
+              "rotation": 0,
+              "rectanglelabels": [
+                "fist"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_077.jpg",
+      "source_id": "hagrid_manual:077"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 1280,
+            "original_height": 720,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 32.07549392641744,
+              "y": 25.5639,
+              "width": 22.111386569434153,
+              "height": 55.3792,
+              "rotation": 0,
+              "rectanglelabels": [
+                "dislike"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_078.jpg",
+      "source_id": "hagrid_manual:078"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 1280,
+            "original_height": 720,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 23.987450000000003,
+              "y": 4.96086374620784,
+              "width": 39.55662768365901,
+              "height": 58.81229455690714,
+              "rotation": 0,
+              "rectanglelabels": [
+                "palm"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_079.jpeg",
+      "source_id": "hagrid_manual:079"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 2316,
+            "original_height": 3088,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 5.934526432815787,
+              "y": 24.9513322582444,
+              "width": 59.76489647327347,
+              "height": 46.65027350788801,
+              "rotation": 0,
+              "rectanglelabels": [
+                "dislike"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_080.jpg",
+      "source_id": "hagrid_manual:080"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 3024,
+            "original_height": 4032,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 32.18845,
+              "y": 30.81870424168929,
+              "width": 35.6035,
+              "height": 37.641645758310716,
+              "rotation": 0,
+              "rectanglelabels": [
+                "like"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_081.jpg",
+      "source_id": "hagrid_manual:081"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 3072,
+            "original_height": 4080,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 25.48830335667636,
+              "y": 50.48055906934364,
+              "width": 23.531196643323632,
+              "height": 21.85880731551029,
+              "rotation": 0,
+              "rectanglelabels": [
+                "dislike"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_082.jpg",
+      "source_id": "hagrid_manual:082"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 3000,
+            "original_height": 4000,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 9.662261168264854,
+              "y": 28.465199999999996,
+              "width": 74.98836256427379,
+              "height": 55.309799999999996,
+              "rotation": 0,
+              "rectanglelabels": [
+                "fist"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_083.jpg",
+      "source_id": "hagrid_manual:083"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 1280,
+            "original_height": 720,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 23.206408261491738,
+              "y": 13.659357832182458,
+              "width": 22.783320564879993,
+              "height": 35.391674355511,
+              "rotation": 0,
+              "rectanglelabels": [
+                "fist"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_084.jpg",
+      "source_id": "hagrid_manual:084"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 3024,
+            "original_height": 4032,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 37.22407377571778,
+              "y": 32.41458171829289,
+              "width": 25.16670205499031,
+              "height": 33.8925058063487,
+              "rotation": 0,
+              "rectanglelabels": [
+                "dislike"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_085.jpg",
+      "source_id": "hagrid_manual:085"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 3024,
+            "original_height": 4032,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 28.831168187526256,
+              "y": 39.96575,
+              "width": 25.34078181247374,
+              "height": 26.20543510246037,
+              "rotation": 0,
+              "rectanglelabels": [
+                "like"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_086.jpg",
+      "source_id": "hagrid_manual:086"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 640,
+            "original_height": 480,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 29.17012569796108,
+              "y": 59.12322001575082,
+              "width": 23.574229282079028,
+              "height": 35.74050019075628,
+              "rotation": 0,
+              "rectanglelabels": [
+                "like"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_087.jpg",
+      "source_id": "hagrid_manual:087"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 4000,
+            "original_height": 3000,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 22.506338601661234,
+              "y": 11.540230584641096,
+              "width": 44.33037113238516,
+              "height": 88.4597694153589,
+              "rotation": 0,
+              "rectanglelabels": [
+                "palm"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_088.jpg",
+      "source_id": "hagrid_manual:088"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 4000,
+            "original_height": 3000,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 10.073529174108309,
+              "y": 9.221655450417462,
+              "width": 39.099628248196375,
+              "height": 87.18725786347697,
+              "rotation": 0,
+              "rectanglelabels": [
+                "dislike"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_089.jpg",
+      "source_id": "hagrid_manual:089"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 1920,
+            "original_height": 1080,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 27.85227117744771,
+              "y": 24.68705,
+              "width": 9.597728822552291,
+              "height": 18.4065,
+              "rotation": 0,
+              "rectanglelabels": [
+                "fist"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_090.jpeg",
+      "source_id": "hagrid_manual:090"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 2316,
+            "original_height": 3088,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 54.138010460429136,
+              "y": 50.71311591521182,
+              "width": 37.31835831142977,
+              "height": 31.76943408478818,
+              "rotation": 0,
+              "rectanglelabels": [
+                "palm"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_091.jpg",
+      "source_id": "hagrid_manual:091"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 3024,
+            "original_height": 4032,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 41.130818581823,
+              "y": 26.9229,
+              "width": 29.94358389827591,
+              "height": 24.501199999999997,
+              "rotation": 0,
+              "rectanglelabels": [
+                "palm"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_092.jpg",
+      "source_id": "hagrid_manual:092"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 3408,
+            "original_height": 2556,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 11.628280633449414,
+              "y": 2.2443465052749643,
+              "width": 34.94423155630933,
+              "height": 51.85907033710009,
+              "rotation": 0,
+              "rectanglelabels": [
+                "dislike"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_093.jpg",
+      "source_id": "hagrid_manual:093"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 3408,
+            "original_height": 2556,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 42.67609999999999,
+              "y": 63.80085000000001,
+              "width": 5.810572834158641,
+              "height": 11.649100000000004,
+              "rotation": 0,
+              "rectanglelabels": [
+                "like"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_094.jpeg",
+      "source_id": "hagrid_manual:094"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 1440,
+            "original_height": 960,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 21.33298626649815,
+              "y": 31.626050000000006,
+              "width": 21.783013733501843,
+              "height": 53.561499999999995,
+              "rotation": 0,
+              "rectanglelabels": [
+                "palm"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_095.jpg",
+      "source_id": "hagrid_manual:095"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 3024,
+            "original_height": 4032,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 30.576619439210173,
+              "y": 30.62320924461981,
+              "width": 69.42338056078982,
+              "height": 42.78154044501291,
+              "rotation": 0,
+              "rectanglelabels": [
+                "palm"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_096.jpg",
+      "source_id": "hagrid_manual:096"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 3024,
+            "original_height": 4032,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 42.9526400415802,
+              "y": 30.9575476481631,
+              "width": 28.423309958419786,
+              "height": 35.8899523518369,
+              "rotation": 0,
+              "rectanglelabels": [
+                "like"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_097.jpg",
+      "source_id": "hagrid_manual:097"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 4000,
+            "original_height": 3000,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 27.31270522485492,
+              "y": 11.178999999999995,
+              "width": 38.72909477514507,
+              "height": 78.43699999999998,
+              "rotation": 0,
+              "rectanglelabels": [
+                "dislike"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_098.jpg",
+      "source_id": "hagrid_manual:098"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 3024,
+            "original_height": 4032,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 35.79229226573836,
+              "y": 49.94463997386978,
+              "width": 14.141412923826373,
+              "height": 14.531722019425516,
+              "rotation": 0,
+              "rectanglelabels": [
+                "dislike"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_099.jpeg",
+      "source_id": "hagrid_manual:099"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 2316,
+            "original_height": 3088,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 13.174117448789058,
+              "y": 8.539560049085331,
+              "width": 77.0186196801321,
+              "height": 64.02547788276968,
+              "rotation": 0,
+              "rectanglelabels": [
+                "palm"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_100.jpg",
+      "source_id": "hagrid_manual:100"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 1280,
+            "original_height": 720,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 34.445287745936646,
+              "y": 25.03240439199746,
+              "width": 16.660912254063362,
+              "height": 35.498518064614906,
+              "rotation": 0,
+              "rectanglelabels": [
+                "dislike"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_101.jpg",
+      "source_id": "hagrid_manual:101"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 3024,
+            "original_height": 4032,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 35.459757962430274,
+              "y": 37.03645391014057,
+              "width": 22.866799607237482,
+              "height": 31.762804902604096,
+              "rotation": 0,
+              "rectanglelabels": [
+                "like"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_102.jpg",
+      "source_id": "hagrid_manual:102"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 3072,
+            "original_height": 4080,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 30.05265569711696,
+              "y": 39.10595230450155,
+              "width": 23.598694302883032,
+              "height": 21.519675643879673,
+              "rotation": 0,
+              "rectanglelabels": [
+                "dislike"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_103.jpeg",
+      "source_id": "hagrid_manual:103"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 1440,
+            "original_height": 960,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 35.80350000000001,
+              "y": 4.375873971789576,
+              "width": 31.909,
+              "height": 80.69154623102374,
+              "rotation": 0,
+              "rectanglelabels": [
+                "palm"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_104.jpg",
+      "source_id": "hagrid_manual:104"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 1280,
+            "original_height": 720,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 29.42981749516144,
+              "y": 19.6361,
+              "width": 16.12798250483856,
+              "height": 28.377799999999993,
+              "rotation": 0,
+              "rectanglelabels": [
+                "fist"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_105.jpg",
+      "source_id": "hagrid_manual:105"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 2316,
+            "original_height": 3088,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 35.88212535338279,
+              "y": 27.623593490523493,
+              "width": 30.626962370409956,
+              "height": 36.41320852858402,
+              "rotation": 0,
+              "rectanglelabels": [
+                "like"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_106.jpg",
+      "source_id": "hagrid_manual:106"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 3024,
+            "original_height": 4032,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 29.401449999999997,
+              "y": 30.985832971752824,
+              "width": 32.49694245833444,
+              "height": 36.78759579709846,
+              "rotation": 0,
+              "rectanglelabels": [
+                "palm"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_107.jpg",
+      "source_id": "hagrid_manual:107"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 3024,
+            "original_height": 4032,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 37.68415,
+              "y": 33.87245,
+              "width": 17.684757899254187,
+              "height": 21.505499999999998,
+              "rotation": 0,
+              "rectanglelabels": [
+                "like"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_108.jpeg",
+      "source_id": "hagrid_manual:108"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 2316,
+            "original_height": 3088,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 39.79340452519931,
+              "y": 7.2237681809215815,
+              "width": 34.071846539904726,
+              "height": 33.239247228928946,
+              "rotation": 0,
+              "rectanglelabels": [
+                "like"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_109.jpg",
+      "source_id": "hagrid_manual:109"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 3024,
+            "original_height": 4032,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 36.786185921545474,
+              "y": 44.73951840381961,
+              "width": 18.05471407845453,
+              "height": 24.168931596180393,
+              "rotation": 0,
+              "rectanglelabels": [
+                "like"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_110.jpg",
+      "source_id": "hagrid_manual:110"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 3024,
+            "original_height": 4032,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 45.01544967870959,
+              "y": 40.503499999999995,
+              "width": 26.360550321290418,
+              "height": 29.092576676808612,
+              "rotation": 0,
+              "rectanglelabels": [
+                "like"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_111.jpg",
+      "source_id": "hagrid_manual:111"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 3024,
+            "original_height": 4032,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 42.10662295618634,
+              "y": 30.240891795647563,
+              "width": 49.36655693569439,
+              "height": 42.5926861960997,
+              "rotation": 0,
+              "rectanglelabels": [
+                "palm"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_112.jpg",
+      "source_id": "hagrid_manual:112"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 3024,
+            "original_height": 4032,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 18.0503,
+              "y": 49.998050000000006,
+              "width": 13.766200000000001,
+              "height": 9.476204197271372,
+              "rotation": 0,
+              "rectanglelabels": [
+                "fist"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_113.jpg",
+      "source_id": "hagrid_manual:113"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 2316,
+            "original_height": 3088,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 7.604099999999997,
+              "y": 7.3484,
+              "width": 71.07419559917884,
+              "height": 73.4728,
+              "rotation": 0,
+              "rectanglelabels": [
+                "dislike"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_114.jpg",
+      "source_id": "hagrid_manual:114"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 3408,
+            "original_height": 2556,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 31.198847618858483,
+              "y": 27.04859950047788,
+              "width": 15.50950238114152,
+              "height": 34.674832569679666,
+              "rotation": 0,
+              "rectanglelabels": [
+                "like"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_115.jpg",
+      "source_id": "hagrid_manual:115"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 3000,
+            "original_height": 4000,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 11.562350000000004,
+              "y": 38.93729999999999,
+              "width": 69.12839076803641,
+              "height": 55.806193476103246,
+              "rotation": 0,
+              "rectanglelabels": [
+                "fist"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_116.jpg",
+      "source_id": "hagrid_manual:116"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 3024,
+            "original_height": 4032,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 38.07867728783676,
+              "y": 26.639225083319346,
+              "width": 45.911008372966826,
+              "height": 41.011025533939446,
+              "rotation": 0,
+              "rectanglelabels": [
+                "palm"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_117.jpg",
+      "source_id": "hagrid_manual:117"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 1920,
+            "original_height": 1080,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 26.921343655257935,
+              "y": 21.92589999999999,
+              "width": 34.174474331797875,
+              "height": 64.27040000000002,
+              "rotation": 0,
+              "rectanglelabels": [
+                "fist"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_118.jpg",
+      "source_id": "hagrid_manual:118"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 4000,
+            "original_height": 3000,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 20.2079537286175,
+              "y": 22.735986414995182,
+              "width": 54.21863249011213,
+              "height": 65.40007785831095,
+              "rotation": 0,
+              "rectanglelabels": [
+                "fist"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_119.jpg",
+      "source_id": "hagrid_manual:119"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 4000,
+            "original_height": 3000,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 16.7545,
+              "y": 24.77305,
+              "width": 55.064518250787735,
+              "height": 70.7963,
+              "rotation": 0,
+              "rectanglelabels": [
+                "fist"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_120.jpg",
+      "source_id": "hagrid_manual:120"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 1280,
+            "original_height": 720,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 31.353314691396676,
+              "y": 16.99725,
+              "width": 36.61853530860333,
+              "height": 83.00274999999999,
+              "rotation": 0,
+              "rectanglelabels": [
+                "dislike"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_121.jpg",
+      "source_id": "hagrid_manual:121"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 640,
+            "original_height": 480,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 25.917562532322933,
+              "y": 50.435394348887435,
+              "width": 14.113425505407918,
+              "height": 40.77920565111257,
+              "rotation": 0,
+              "rectanglelabels": [
+                "like"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_122.jpg",
+      "source_id": "hagrid_manual:122"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 3024,
+            "original_height": 4032,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 36.730513636517536,
+              "y": 47.13420000000001,
+              "width": 20.881138321135992,
+              "height": 20.365517916159718,
+              "rotation": 0,
+              "rectanglelabels": [
+                "like"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_123.jpg",
+      "source_id": "hagrid_manual:123"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 2556,
+            "original_height": 3408,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 49.49645652525625,
+              "y": 62.40289748648058,
+              "width": 21.3697673485552,
+              "height": 19.528577348368003,
+              "rotation": 0,
+              "rectanglelabels": [
+                "dislike"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_124.jpeg",
+      "source_id": "hagrid_manual:124"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 2316,
+            "original_height": 3088,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 12.134699999999999,
+              "y": 26.554636686137243,
+              "width": 72.3696,
+              "height": 55.74686331386276,
+              "rotation": 0,
+              "rectanglelabels": [
+                "fist"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_125.jpg",
+      "source_id": "hagrid_manual:125"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 3024,
+            "original_height": 4032,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 27.312150000000003,
+              "y": 28.390893264622157,
+              "width": 50.7123,
+              "height": 45.97781529823511,
+              "rotation": 0,
+              "rectanglelabels": [
+                "palm"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_126.jpg",
+      "source_id": "hagrid_manual:126"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 3408,
+            "original_height": 2556,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 24.5569,
+              "y": 51.85197554732655,
+              "width": 9.8932,
+              "height": 16.17121967633235,
+              "rotation": 0,
+              "rectanglelabels": [
+                "dislike"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_127.jpg",
+      "source_id": "hagrid_manual:127"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 3024,
+            "original_height": 4032,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 36.84642409978451,
+              "y": 39.35342147473458,
+              "width": 26.36987550512083,
+              "height": 27.211463122808972,
+              "rotation": 0,
+              "rectanglelabels": [
+                "like"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_128.jpg",
+      "source_id": "hagrid_manual:128"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 3024,
+            "original_height": 4032,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 27.4047037122925,
+              "y": 25.946423304528214,
+              "width": 52.8988962877075,
+              "height": 43.95227580152647,
+              "rotation": 0,
+              "rectanglelabels": [
+                "palm"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_129.jpg",
+      "source_id": "hagrid_manual:129"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 1280,
+            "original_height": 720,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 32.78615116898952,
+              "y": 51.64770783178117,
+              "width": 15.637101105056523,
+              "height": 38.139959277733716,
+              "rotation": 0,
+              "rectanglelabels": [
+                "like"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_130.jpg",
+      "source_id": "hagrid_manual:130"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 2556,
+            "original_height": 3408,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 5.3147253986511895,
+              "y": 51.819880539493575,
+              "width": 31.185595586106317,
+              "height": 27.165897821142543,
+              "rotation": 0,
+              "rectanglelabels": [
+                "like"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_131.jpg",
+      "source_id": "hagrid_manual:131"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 1920,
+            "original_height": 1080,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 25.28435,
+              "y": 34.811099999999996,
+              "width": 43.34267282533534,
+              "height": 61.23717556515996,
+              "rotation": 0,
+              "rectanglelabels": [
+                "fist"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_132.jpg",
+      "source_id": "hagrid_manual:132"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 3024,
+            "original_height": 4032,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 39.4679,
+              "y": 36.60935,
+              "width": 31.296170013210187,
+              "height": 27.065499999999993,
+              "rotation": 0,
+              "rectanglelabels": [
+                "palm"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_133.jpg",
+      "source_id": "hagrid_manual:133"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 3024,
+            "original_height": 4032,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 40.55159999999999,
+              "y": 38.17359999999999,
+              "width": 22.2222,
+              "height": 32.08526811433687,
+              "rotation": 0,
+              "rectanglelabels": [
+                "like"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_134.jpg",
+      "source_id": "hagrid_manual:134"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 1280,
+            "original_height": 720,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 33.98985,
+              "y": 1.9488628050926025,
+              "width": 30.777300000000004,
+              "height": 86.02231286946521,
+              "rotation": 0,
+              "rectanglelabels": [
+                "like"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_135.jpg",
+      "source_id": "hagrid_manual:135"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 640,
+            "original_height": 480,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 26.505082247645117,
+              "y": 52.99227009148988,
+              "width": 30.047809642212943,
+              "height": 37.51106054953575,
+              "rotation": 0,
+              "rectanglelabels": [
+                "dislike"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_136.jpg",
+      "source_id": "hagrid_manual:136"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 2556,
+            "original_height": 3408,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 35.043683962165744,
+              "y": 59.0032,
+              "width": 20.699180806300163,
+              "height": 15.634400000000007,
+              "rotation": 0,
+              "rectanglelabels": [
+                "fist"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_137.jpg",
+      "source_id": "hagrid_manual:137"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 3072,
+            "original_height": 4080,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 33.82194524635065,
+              "y": 37.93223046553038,
+              "width": 19.748674527914496,
+              "height": 20.053769534469616,
+              "rotation": 0,
+              "rectanglelabels": [
+                "dislike"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_138.jpg",
+      "source_id": "hagrid_manual:138"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 3024,
+            "original_height": 4032,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 41.11729104554316,
+              "y": 59.78597229789493,
+              "width": 14.23706559839244,
+              "height": 14.95043876219512,
+              "rotation": 0,
+              "rectanglelabels": [
+                "like"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_139.jpg",
+      "source_id": "hagrid_manual:139"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 2316,
+            "original_height": 3088,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 17.8165,
+              "y": 14.51144030450833,
+              "width": 58.1225999413153,
+              "height": 61.77090969549168,
+              "rotation": 0,
+              "rectanglelabels": [
+                "dislike"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_140.jpg",
+      "source_id": "hagrid_manual:140"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 3024,
+            "original_height": 4032,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 29.30965744271245,
+              "y": 31.185060735482963,
+              "width": 42.78407615610257,
+              "height": 42.960515480129686,
+              "rotation": 0,
+              "rectanglelabels": [
+                "like"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_141.jpeg",
+      "source_id": "hagrid_manual:141"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 2316,
+            "original_height": 3088,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 4.126365054599592,
+              "y": 26.491318045667672,
+              "width": 74.91857825225264,
+              "height": 61.83295978796362,
+              "rotation": 0,
+              "rectanglelabels": [
+                "dislike"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_142.jpg",
+      "source_id": "hagrid_manual:142"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 3408,
+            "original_height": 2556,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 48.944250000000004,
+              "y": 54.74071027100082,
+              "width": 6.305500000000002,
+              "height": 10.900051600115972,
+              "rotation": 0,
+              "rectanglelabels": [
+                "fist"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_143.jpg",
+      "source_id": "hagrid_manual:143"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 1077,
+            "original_height": 1431,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 20.468,
+              "y": 40.732067663632115,
+              "width": 43.15506979369255,
+              "height": 42.92877485590311,
+              "rotation": 0,
+              "rectanglelabels": [
+                "palm"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_144.jpg",
+      "source_id": "hagrid_manual:144"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 1280,
+            "original_height": 720,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 36.01596517940771,
+              "y": 20.233125422790184,
+              "width": 20.447672620347404,
+              "height": 29.269131805874093,
+              "rotation": 0,
+              "rectanglelabels": [
+                "fist"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_145.jpeg",
+      "source_id": "hagrid_manual:145"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 1440,
+            "original_height": 960,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 34.60620464379948,
+              "y": 14.531300000000009,
+              "width": 32.554443839552654,
+              "height": 72.93539999999999,
+              "rotation": 0,
+              "rectanglelabels": [
+                "palm"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_146.jpg",
+      "source_id": "hagrid_manual:146"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 1280,
+            "original_height": 720,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 48.922650000000004,
+              "y": 23.163899999999998,
+              "width": 20.362499999999997,
+              "height": 30.931815702298195,
+              "rotation": 0,
+              "rectanglelabels": [
+                "fist"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_147.jpg",
+      "source_id": "hagrid_manual:147"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 4000,
+            "original_height": 3000,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 24.02591929877262,
+              "y": 9.108350000000003,
+              "width": 43.25287645511652,
+              "height": 90.44399128944583,
+              "rotation": 0,
+              "rectanglelabels": [
+                "palm"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_148.jpeg",
+      "source_id": "hagrid_manual:148"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 2316,
+            "original_height": 3088,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 53.225849999999994,
+              "y": 33.68191197050243,
+              "width": 38.19941425135988,
+              "height": 39.624438029497576,
+              "rotation": 0,
+              "rectanglelabels": [
+                "like"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_149.jpg",
+      "source_id": "hagrid_manual:149"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 1280,
+            "original_height": 720,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 34.1096839355172,
+              "y": 22.255599999999998,
+              "width": 30.03914524975835,
+              "height": 72.39999999999999,
+              "rotation": 0,
+              "rectanglelabels": [
+                "like"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_150.jpg",
+      "source_id": "hagrid_manual:150"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 927,
+            "original_height": 1231,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 41.6721,
+              "y": 42.063092813551044,
+              "width": 9.835999999999999,
+              "height": 9.261933954857618,
+              "rotation": 0,
+              "rectanglelabels": [
+                "palm"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_151.jpg",
+      "source_id": "hagrid_manual:151"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 963,
+            "original_height": 1279,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 18.504507071420278,
+              "y": 36.651300000000006,
+              "width": 21.43314677283599,
+              "height": 25.238920045406125,
+              "rotation": 0,
+              "rectanglelabels": [
+                "like"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_152.jpg",
+      "source_id": "hagrid_manual:152"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 3408,
+            "original_height": 2556,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 29.41312331215734,
+              "y": 49.6432,
+              "width": 8.252766463644171,
+              "height": 17.742200000000004,
+              "rotation": 0,
+              "rectanglelabels": [
+                "like"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_153.jpg",
+      "source_id": "hagrid_manual:153"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 1728,
+            "original_height": 2304,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 9.686899999999998,
+              "y": 29.206933103258233,
+              "width": 48.11318675482141,
+              "height": 54.03324607501817,
+              "rotation": 0,
+              "rectanglelabels": [
+                "dislike"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_154.jpg",
+      "source_id": "hagrid_manual:154"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 3024,
+            "original_height": 4032,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 12.440820463769942,
+              "y": 9.283928553598269,
+              "width": 76.05621366695704,
+              "height": 60.365549270087115,
+              "rotation": 0,
+              "rectanglelabels": [
+                "palm"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_155.jpg",
+      "source_id": "hagrid_manual:155"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 1001,
+            "original_height": 1335,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 13.162218314115485,
+              "y": 21.92456805814083,
+              "width": 48.72907772663491,
+              "height": 42.56686458623976,
+              "rotation": 0,
+              "rectanglelabels": [
+                "palm"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_156.jpeg",
+      "source_id": "hagrid_manual:156"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 2316,
+            "original_height": 3088,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 4.466701613287317,
+              "y": 12.432206763493486,
+              "width": 29.102575082324766,
+              "height": 31.794493236506515,
+              "rotation": 0,
+              "rectanglelabels": [
+                "dislike"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_157.jpg",
+      "source_id": "hagrid_manual:157"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 4000,
+            "original_height": 3000,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 19.188522620269165,
+              "y": 6.109598103161426,
+              "width": 40.04502737973084,
+              "height": 86.76875189683857,
+              "rotation": 0,
+              "rectanglelabels": [
+                "dislike"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_158.jpg",
+      "source_id": "hagrid_manual:158"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 1920,
+            "original_height": 1080,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 66.15358533918182,
+              "y": 55.133106783653545,
+              "width": 17.622093285892248,
+              "height": 24.9480786610511,
+              "rotation": 0,
+              "rectanglelabels": [
+                "fist"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_159.jpg",
+      "source_id": "hagrid_manual:159"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 1920,
+            "original_height": 1080,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 60.2281,
+              "y": 65.31904659054307,
+              "width": 15.876000000000005,
+              "height": 24.618690164720675,
+              "rotation": 0,
+              "rectanglelabels": [
+                "fist"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_160.jpg",
+      "source_id": "hagrid_manual:160"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 3000,
+            "original_height": 4000,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 13.45765,
+              "y": 13.38242447935289,
+              "width": 53.60340163933144,
+              "height": 66.72262552064711,
+              "rotation": 0,
+              "rectanglelabels": [
+                "dislike"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_161.jpg",
+      "source_id": "hagrid_manual:161"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 1920,
+            "original_height": 1080,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 27.716005062925674,
+              "y": 22.846350000000005,
+              "width": 33.80896013398089,
+              "height": 66.96407035220504,
+              "rotation": 0,
+              "rectanglelabels": [
+                "fist"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_162.jpg",
+      "source_id": "hagrid_manual:162"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 3024,
+            "original_height": 4032,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 31.762429029528555,
+              "y": 33.43069290104559,
+              "width": 31.251836452741323,
+              "height": 36.16694232933446,
+              "rotation": 0,
+              "rectanglelabels": [
+                "like"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_163.jpg",
+      "source_id": "hagrid_manual:163"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 3000,
+            "original_height": 4000,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 10.382349999999995,
+              "y": 24.88800031545707,
+              "width": 71.73876464919496,
+              "height": 54.21969115238601,
+              "rotation": 0,
+              "rectanglelabels": [
+                "fist"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_164.jpg",
+      "source_id": "hagrid_manual:164"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 3024,
+            "original_height": 4032,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 23.843709493118737,
+              "y": 18.40054183331191,
+              "width": 43.53934665475454,
+              "height": 51.39980816668809,
+              "rotation": 0,
+              "rectanglelabels": [
+                "palm"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_165.jpg",
+      "source_id": "hagrid_manual:165"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 1280,
+            "original_height": 720,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 22.884657390779278,
+              "y": 0,
+              "width": 77.11534260922072,
+              "height": 100,
+              "rotation": 0,
+              "rectanglelabels": [
+                "palm"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_166.jpg",
+      "source_id": "hagrid_manual:166"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 2316,
+            "original_height": 3088,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 34.459,
+              "y": 31.177500000000002,
+              "width": 36.19587415571621,
+              "height": 35.35596345540157,
+              "rotation": 0,
+              "rectanglelabels": [
+                "dislike"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_167.jpg",
+      "source_id": "hagrid_manual:167"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 1280,
+            "original_height": 720,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 22.55449844806539,
+              "y": 22.521229541607617,
+              "width": 37.96957518825842,
+              "height": 75.8842363898284,
+              "rotation": 0,
+              "rectanglelabels": [
+                "palm"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_168.jpg",
+      "source_id": "hagrid_manual:168"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 3408,
+            "original_height": 2556,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 33.23645,
+              "y": 17.545350000000003,
+              "width": 24.087041382365513,
+              "height": 32.02375164770859,
+              "rotation": 0,
+              "rectanglelabels": [
+                "fist"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_169.jpeg",
+      "source_id": "hagrid_manual:169"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 3024,
+            "original_height": 4032,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 49.9088,
+              "y": 45.26538729257553,
+              "width": 9.636200000000002,
+              "height": 7.829812707424473,
+              "rotation": 0,
+              "rectanglelabels": [
+                "fist"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_170.jpeg",
+      "source_id": "hagrid_manual:170"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 2316,
+            "original_height": 3088,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 17.63145322198122,
+              "y": 46.08398528023352,
+              "width": 44.60149169336324,
+              "height": 31.20286471976648,
+              "rotation": 0,
+              "rectanglelabels": [
+                "fist"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_171.jpg",
+      "source_id": "hagrid_manual:171"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 2556,
+            "original_height": 3408,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 20.697389257118843,
+              "y": 21.756334786714525,
+              "width": 67.05540442971132,
+              "height": 74.95571430857024,
+              "rotation": 0,
+              "rectanglelabels": [
+                "dislike"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_172.jpg",
+      "source_id": "hagrid_manual:172"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 1280,
+            "original_height": 720,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 17.615010100240255,
+              "y": 27.055513512077532,
+              "width": 29.84673989975974,
+              "height": 72.31668648792245,
+              "rotation": 0,
+              "rectanglelabels": [
+                "like"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_173.jpg",
+      "source_id": "hagrid_manual:173"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 3024,
+            "original_height": 4032,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 27.161137370161498,
+              "y": 40.65455162485486,
+              "width": 60.16991262983851,
+              "height": 43.10584837514514,
+              "rotation": 0,
+              "rectanglelabels": [
+                "palm"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_174.jpg",
+      "source_id": "hagrid_manual:174"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 3024,
+            "original_height": 4032,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 28.522569038030703,
+              "y": 35.664649999999995,
+              "width": 27.287644096847657,
+              "height": 32.5873882049476,
+              "rotation": 0,
+              "rectanglelabels": [
+                "like"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_175.jpg",
+      "source_id": "hagrid_manual:175"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 3024,
+            "original_height": 4032,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 26.264459474725992,
+              "y": 33.3331,
+              "width": 34.58649384319155,
+              "height": 33.0484,
+              "rotation": 0,
+              "rectanglelabels": [
+                "palm"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_176.jpg",
+      "source_id": "hagrid_manual:176"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 3000,
+            "original_height": 4000,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 3.4239453143868337,
+              "y": 14.096250000000005,
+              "width": 83.85764121297969,
+              "height": 73.1398662685935,
+              "rotation": 0,
+              "rectanglelabels": [
+                "palm"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_177.jpeg",
+      "source_id": "hagrid_manual:177"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 2316,
+            "original_height": 3088,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 57.365750000000006,
+              "y": 37.16875,
+              "width": 31.661900000000003,
+              "height": 36.67083625787417,
+              "rotation": 0,
+              "rectanglelabels": [
+                "fist"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_178.jpg",
+      "source_id": "hagrid_manual:178"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 3072,
+            "original_height": 4080,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 14.477962350630783,
+              "y": 34.497499999999995,
+              "width": 23.3086499300126,
+              "height": 29.24128576729204,
+              "rotation": 0,
+              "rectanglelabels": [
+                "dislike"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_179.jpg",
+      "source_id": "hagrid_manual:179"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 3000,
+            "original_height": 4000,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 10.511721524504432,
+              "y": 20.123392776707743,
+              "width": 50.354628475495566,
+              "height": 54.126074849734835,
+              "rotation": 0,
+              "rectanglelabels": [
+                "like"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_180.jpeg",
+      "source_id": "hagrid_manual:180"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 3024,
+            "original_height": 4032,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 17.853800000000003,
+              "y": 27.13665,
+              "width": 32.44839999999999,
+              "height": 22.962514076770926,
+              "rotation": 0,
+              "rectanglelabels": [
+                "fist"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_181.jpeg",
+      "source_id": "hagrid_manual:181"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 2316,
+            "original_height": 3088,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 12.018387690091082,
+              "y": 32.283856088092556,
+              "width": 45.95295888707112,
+              "height": 36.45898626798044,
+              "rotation": 0,
+              "rectanglelabels": [
+                "dislike"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_182.jpg",
+      "source_id": "hagrid_manual:182"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 2316,
+            "original_height": 3088,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 24.25955,
+              "y": 20.202206126264997,
+              "width": 39.210821365308945,
+              "height": 48.351281864409074,
+              "rotation": 0,
+              "rectanglelabels": [
+                "palm"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_183.jpeg",
+      "source_id": "hagrid_manual:183"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 2316,
+            "original_height": 3088,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 20.0121,
+              "y": 48.915749999999996,
+              "width": 36.75236079158506,
+              "height": 41.57710000000001,
+              "rotation": 0,
+              "rectanglelabels": [
+                "like"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_184.jpg",
+      "source_id": "hagrid_manual:184"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 2316,
+            "original_height": 3088,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 8.115299999999998,
+              "y": 3.9925500000000005,
+              "width": 59.164276776338816,
+              "height": 73.40816701076507,
+              "rotation": 0,
+              "rectanglelabels": [
+                "palm"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_185.jpg",
+      "source_id": "hagrid_manual:185"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 1280,
+            "original_height": 720,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 24.764049999999997,
+              "y": 33.68726471927176,
+              "width": 20.880499999999998,
+              "height": 37.02803528072824,
+              "rotation": 0,
+              "rectanglelabels": [
+                "palm"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_186.jpg",
+      "source_id": "hagrid_manual:186"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 1280,
+            "original_height": 720,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 34.96670797965839,
+              "y": 36.402088964526826,
+              "width": 26.580720068784323,
+              "height": 62.60211103547317,
+              "rotation": 0,
+              "rectanglelabels": [
+                "like"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_187.jpg",
+      "source_id": "hagrid_manual:187"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 3024,
+            "original_height": 4032,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 33.9596,
+              "y": 21.483001413449617,
+              "width": 38.1766,
+              "height": 40.055198586550375,
+              "rotation": 0,
+              "rectanglelabels": [
+                "palm"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_188.jpg",
+      "source_id": "hagrid_manual:188"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 1920,
+            "original_height": 1080,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 40.46975,
+              "y": 52.30509541267691,
+              "width": 12.596899999999998,
+              "height": 19.779154587323085,
+              "rotation": 0,
+              "rectanglelabels": [
+                "fist"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_189.jpeg",
+      "source_id": "hagrid_manual:189"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 2316,
+            "original_height": 3088,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 21.575704239219693,
+              "y": 26.05648437530659,
+              "width": 55.78253068686715,
+              "height": 46.229220660556756,
+              "rotation": 0,
+              "rectanglelabels": [
+                "dislike"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_190.jpg",
+      "source_id": "hagrid_manual:190"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 920,
+            "original_height": 1221,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 35.854350000000004,
+              "y": 36.16874979278884,
+              "width": 8.828789666498302,
+              "height": 12.235850207211165,
+              "rotation": 0,
+              "rectanglelabels": [
+                "dislike"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_191.jpeg",
+      "source_id": "hagrid_manual:191"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 2316,
+            "original_height": 3088,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 10.552249495968134,
+              "y": 33.05291718489801,
+              "width": 71.65272373749781,
+              "height": 55.44318281510199,
+              "rotation": 0,
+              "rectanglelabels": [
+                "fist"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_192.jpg",
+      "source_id": "hagrid_manual:192"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 3408,
+            "original_height": 2556,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 28.025500000000005,
+              "y": 58.26524277624606,
+              "width": 7.5269999999999975,
+              "height": 15.21325722375392,
+              "rotation": 0,
+              "rectanglelabels": [
+                "like"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_193.jpeg",
+      "source_id": "hagrid_manual:193"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 2316,
+            "original_height": 3088,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 33.963750000000005,
+              "y": 56.63157785358233,
+              "width": 22.62893822085637,
+              "height": 15.669456749923398,
+              "rotation": 0,
+              "rectanglelabels": [
+                "fist"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_194.jpg",
+      "source_id": "hagrid_manual:194"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 640,
+            "original_height": 480,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 25.76994724517477,
+              "y": 36.36567827639741,
+              "width": 20.39206353168793,
+              "height": 42.624663916070254,
+              "rotation": 0,
+              "rectanglelabels": [
+                "dislike"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_195.jpg",
+      "source_id": "hagrid_manual:195"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 3000,
+            "original_height": 4000,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 33.6933,
+              "y": 41.44437931590017,
+              "width": 36.544596363961126,
+              "height": 32.37084189138131,
+              "rotation": 0,
+              "rectanglelabels": [
+                "dislike"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_196.jpg",
+      "source_id": "hagrid_manual:196"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 1280,
+            "original_height": 720,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 7.680500000000004,
+              "y": 21.783350000000002,
+              "width": 44.232631914676844,
+              "height": 77.3083,
+              "rotation": 0,
+              "rectanglelabels": [
+                "palm"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_197.jpg",
+      "source_id": "hagrid_manual:197"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 3024,
+            "original_height": 4032,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 29.753945985228537,
+              "y": 46.4863,
+              "width": 11.330404014771464,
+              "height": 11.772599999999997,
+              "rotation": 0,
+              "rectanglelabels": [
+                "dislike"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_198.jpg",
+      "source_id": "hagrid_manual:198"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 2556,
+            "original_height": 3408,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 45.297255368349894,
+              "y": 65.28151150908596,
+              "width": 18.720683150595733,
+              "height": 20.140081376367633,
+              "rotation": 0,
+              "rectanglelabels": [
+                "like"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_199.jpg",
+      "source_id": "hagrid_manual:199"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 1920,
+            "original_height": 1080,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 46.85465,
+              "y": 7.114507811429632,
+              "width": 21.78006527639844,
+              "height": 31.403609670927835,
+              "rotation": 0,
+              "rectanglelabels": [
+                "fist"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=images/image_200.jpg",
+      "source_id": "hagrid_manual:200"
+    },
+    "annotations": [
+      {
+        "result": [
+          {
+            "id": "box_1",
+            "original_width": 3072,
+            "original_height": 4080,
+            "image_rotation": 0,
+            "from_name": "gesture",
+            "to_name": "image",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 39.491550000000004,
+              "y": 10.404399999999999,
+              "width": 54.207044913209415,
+              "height": 42.59240000000001,
+              "rotation": 0,
+              "rectanglelabels": [
+                "palm"
+              ]
+            }
+          }
+        ],
+        "was_cancelled": false,
+        "ground_truth": false
+      }
+    ]
+  }
+]

@@ -21,6 +21,7 @@ htmlcov/
 # Local notes and executed notebooks
 .local/
 /reports/executed_notebooks/
+/reports/tables/
 
 # Source, processed and synthetic datasets
 /data/**
@@ -29,12 +30,25 @@ htmlcov/
 !/data/raw/geo_reviews/
 !/data/processed/
 !/data/synthetic/
+!/data/annotations/
+!/data/annotations/fastfood/
+!/data/annotations/hagrid/
+!/data/annotations/fastfood/fastfood_labeled_participant_1.json
+!/data/annotations/fastfood/fastfood_labeled_participant_2.json
+!/data/annotations/hagrid/hagrid_labeled_participant_1.json
+!/data/annotations/hagrid/hagrid_labeled_participant_2.json
 !/data/**/.gitkeep
 
 # Potentially large model and experiment artifacts
 /models/
 /artifacts/
 /runs/
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+*.rar
 
 # Temporary operating-system and editor files
 *.log

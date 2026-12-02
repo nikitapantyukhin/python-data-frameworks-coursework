@@ -4,31 +4,39 @@ from __future__ import annotations
 
 import argparse
 from collections import Counter
+import csv
 from dataclasses import dataclass
 from functools import lru_cache
 import hashlib
 import json
 import math
 from pathlib import Path
-from statistics import mean, median
+from statistics import mean, median, pstdev
 from typing import Any
 from urllib.parse import parse_qs, urlsplit
 
 from PIL import Image, ImageOps
 
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+from matplotlib.patches import Rectangle
+
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_IMAGE_ROOT = ROOT / "data" / "processed" / "hagrid_manual_enrichment" / "images"
+ANNOTATION_ROOT = ROOT / "data" / "annotations" / "hagrid"
+DEFAULT_PARTICIPANT_1 = ANNOTATION_ROOT / "hagrid_labeled_participant_1.json"
+DEFAULT_PARTICIPANT_2 = ANNOTATION_ROOT / "hagrid_labeled_participant_2.json"
 DEFAULT_JSON_REPORT = (
-    ROOT
-    / "data"
-    / "processed"
-    / "hagrid_manual_enrichment"
-    / "manifests"
-    / "exports"
-    / "quality_summary.json"
+    ROOT / ".local" / "annotation_analysis" / "hagrid_annotation_metrics.json"
 )
+DEFAULT_LOWEST_IOU = ROOT / ".local" / "annotation_analysis" / "hagrid_lowest_iou.csv"
 DEFAULT_MARKDOWN_REPORT = ROOT / "reports" / "hagrid_manual_annotation_quality.md"
+DEFAULT_CLASS_FIGURE = ROOT / "reports" / "figures" / "hagrid_annotation_class_agreement.png"
+DEFAULT_IOU_FIGURE = ROOT / "reports" / "figures" / "hagrid_annotation_iou.png"
+DEFAULT_EXAMPLES_FIGURE = ROOT / "reports" / "figures" / "hagrid_bbox_comparison_examples.png"
 ALLOWED_LABELS = ("like", "dislike", "palm", "fist")
 
 
@@ -85,11 +93,15 @@ class ParsedExport:
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--participant-1", type=Path, required=True)
-    parser.add_argument("--participant-2", type=Path, required=True)
+    parser.add_argument("--participant-1", type=Path, default=DEFAULT_PARTICIPANT_1)
+    parser.add_argument("--participant-2", type=Path, default=DEFAULT_PARTICIPANT_2)
     parser.add_argument("--image-root", type=Path, default=DEFAULT_IMAGE_ROOT)
     parser.add_argument("--output-json", type=Path, default=DEFAULT_JSON_REPORT)
+    parser.add_argument("--output-lowest-iou", type=Path, default=DEFAULT_LOWEST_IOU)
     parser.add_argument("--output-report", type=Path, default=DEFAULT_MARKDOWN_REPORT)
+    parser.add_argument("--output-class-figure", type=Path, default=DEFAULT_CLASS_FIGURE)
+    parser.add_argument("--output-iou-figure", type=Path, default=DEFAULT_IOU_FIGURE)
+    parser.add_argument("--output-examples-figure", type=Path, default=DEFAULT_EXAMPLES_FIGURE)
     parser.add_argument("--expected-tasks", type=int, default=200)
     parser.add_argument("--expected-per-class", type=int, default=50)
     parser.add_argument(
@@ -267,7 +279,8 @@ def parse_export(
             errors.append(f"{context}: duplicate source_id {source_id}")
             continue
         seen_images[image_url] += 1
-        task_ids[str(task.get("id"))] += 1
+        if task.get("id") is not None:
+            task_ids[str(task["id"])] += 1
 
         annotations = task.get("annotations", [])
         if not isinstance(annotations, list):
@@ -493,26 +506,34 @@ def compare_exports(left: ParsedExport, right: ParsedExport) -> dict[str, Any]:
     single_left: list[str] = []
     single_right: list[str] = []
     ious: list[float] = []
+    per_class_ious: dict[str, list[float]] = {label: [] for label in ALLOWED_LABELS}
     exact_box_matches = 0
     unmatched_left = 0
     unmatched_right = 0
     differing_tasks: list[dict[str, Any]] = []
+    task_rows: list[dict[str, Any]] = []
     metadata_overlap = Counter()
 
     for source_id in shared:
         left_task = left.tasks[source_id]
         right_task = right.tasks[source_id]
-        if left_task.task_id == right_task.task_id:
+        if left_task.task_id is not None and left_task.task_id == right_task.task_id:
             metadata_overlap["same_task_id"] += 1
-        if left_task.annotation_id == right_task.annotation_id:
+        if left_task.annotation_id is not None and left_task.annotation_id == right_task.annotation_id:
             metadata_overlap["same_annotation_id"] += 1
-        if left_task.completed_by == right_task.completed_by:
+        if left_task.completed_by is not None and left_task.completed_by == right_task.completed_by:
             metadata_overlap["same_completed_by"] += 1
-        if left_task.project == right_task.project:
+        if left_task.project is not None and left_task.project == right_task.project:
             metadata_overlap["same_project"] += 1
-        if left_task.annotation_created_at == right_task.annotation_created_at:
+        if (
+            left_task.annotation_created_at is not None
+            and left_task.annotation_created_at == right_task.annotation_created_at
+        ):
             metadata_overlap["same_annotation_created_at"] += 1
-        if left_task.annotation_updated_at == right_task.annotation_updated_at:
+        if (
+            left_task.annotation_updated_at is not None
+            and left_task.annotation_updated_at == right_task.annotation_updated_at
+        ):
             metadata_overlap["same_annotation_updated_at"] += 1
 
         left_classes = sorted(box.label for box in left_task.boxes)
@@ -524,6 +545,7 @@ def compare_exports(left: ParsedExport, right: ParsedExport) -> dict[str, Any]:
             single_right.append(right_task.boxes[0].label)
 
         task_ious: list[float] = []
+        task_exact = 0
         task_unmatched_left = 0
         task_unmatched_right = 0
         for label in ALLOWED_LABELS:
@@ -533,16 +555,36 @@ def compare_exports(left: ParsedExport, right: ParsedExport) -> dict[str, Any]:
             values = [value for _, _, value in pairs]
             task_ious.extend(values)
             ious.extend(values)
-            exact_box_matches += sum(math.isclose(value, 1.0, abs_tol=1e-12) for value in values)
+            per_class_ious[label].extend(values)
+            pair_exact = sum(
+                left_boxes[left_index].signature == right_boxes[right_index].signature
+                for left_index, right_index, _ in pairs
+            )
+            task_exact += pair_exact
+            exact_box_matches += pair_exact
             task_unmatched_left += missing_left
             task_unmatched_right += missing_right
         unmatched_left += task_unmatched_left
         unmatched_right += task_unmatched_right
+        task_rows.append(
+            {
+                "source_id": source_id,
+                "image": left_task.image_url,
+                "participant_1_classes": left_classes,
+                "participant_2_classes": right_classes,
+                "iou_min": min(task_ious) if task_ious else None,
+                "iou_mean": mean(task_ious) if task_ious else None,
+                "exact_boxes": task_exact,
+                "matched_boxes": len(task_ious),
+                "unmatched_participant_1": task_unmatched_left,
+                "unmatched_participant_2": task_unmatched_right,
+            }
+        )
         if (
             not class_equal
             or task_unmatched_left
             or task_unmatched_right
-            or any(not math.isclose(value, 1.0, abs_tol=1e-12) for value in task_ious)
+            or task_exact != len(task_ious)
         ):
             differing_tasks.append(
                 {
@@ -557,6 +599,22 @@ def compare_exports(left: ParsedExport, right: ParsedExport) -> dict[str, Any]:
             )
 
     class_matches = sum(a == b for a, b in zip(single_left, single_right))
+    class_matrix = {
+        row: {
+            column: sum(a == row and b == column for a, b in zip(single_left, single_right))
+            for column in ALLOWED_LABELS
+        }
+        for row in ALLOWED_LABELS
+    }
+    thresholds = (0.50, 0.75, 0.90, 0.95)
+    threshold_summary = {
+        f"{threshold:.2f}": {
+            "count": sum(value >= threshold for value in ious),
+            "share": sum(value >= threshold for value in ious) / len(ious) if ious else None,
+        }
+        for threshold in thresholds
+    }
+    task_rows.sort(key=lambda item: (float("inf") if item["iou_min"] is None else item["iou_min"], item["source_id"]))
     comparison = {
         "shared_source_ids": len(shared),
         "only_participant_1": only_left,
@@ -567,18 +625,39 @@ def compare_exports(left: ParsedExport, right: ParsedExport) -> dict[str, Any]:
         "class_multiset_agreement_tasks": class_multiset_agreement,
         "single_label_tasks": len(single_left),
         "single_label_class_matches": class_matches,
+        "single_label_class_mismatches": len(single_left) - class_matches,
         "percentage_agreement": class_matches / len(single_left) if single_left else None,
+        "percentage_disagreement": 1 - class_matches / len(single_left) if single_left else None,
         "cohens_kappa": cohens_kappa(single_left, single_right),
+        "class_agreement_matrix": class_matrix,
         "matched_boxes": len(ious),
         "exact_box_matches": exact_box_matches,
+        "differing_box_matches": len(ious) - exact_box_matches,
         "unmatched_boxes_participant_1": unmatched_left,
         "unmatched_boxes_participant_2": unmatched_right,
         "iou_min": min(ious) if ious else None,
+        "iou_max": max(ious) if ious else None,
         "iou_mean": mean(ious) if ious else None,
         "iou_median": median(ious) if ious else None,
+        "iou_std_population": pstdev(ious) if ious else None,
         "iou_at_least_0_5": sum(value >= 0.5 for value in ious),
         "iou_at_least_0_75": sum(value >= 0.75 for value in ious),
         "iou_at_least_0_9": sum(value >= 0.9 for value in ious),
+        "iou_at_least_0_95": sum(value >= 0.95 for value in ious),
+        "iou_thresholds": threshold_summary,
+        "iou_by_class": {
+            label: {
+                "count": len(values),
+                "mean": mean(values) if values else None,
+                "median": median(values) if values else None,
+                "min": min(values) if values else None,
+                "max": max(values) if values else None,
+                "std_population": pstdev(values) if values else None,
+            }
+            for label, values in per_class_ious.items()
+        },
+        "iou_values": ious,
+        "lowest_iou_tasks": task_rows[:10],
         "differing_tasks": differing_tasks,
         "metadata_overlap": dict(metadata_overlap),
     }
@@ -599,68 +678,186 @@ def format_number(value: float | None, digits: int = 3) -> str:
 def render_markdown(summary: dict[str, Any]) -> str:
     first, second = summary["exports"]
     comparison = summary["comparison"]
-    rows = [
+    class_rows = "\n".join(
         f"| `{label}` | {first['class_distribution'][label]} | {second['class_distribution'][label]} |"
         for label in ALLOWED_LABELS
-    ]
-    difference_lines = []
-    for item in comparison["differing_tasks"]:
-        iou_text = ", ".join(f"{value:.6f}" for value in item["matched_ious"]) or "—"
-        difference_lines.append(
-            f"| `{Path(item['image']).name}` | "
-            f"{', '.join(item['participant_1_classes']) or '—'} | "
-            f"{', '.join(item['participant_2_classes']) or '—'} | {iou_text} |"
-        )
-    differences = (
-        "| Изображение | Экспорт 1 | Экспорт 2 | IoU |\n"
-        "| --- | --- | --- | ---: |\n"
-        + "\n".join(difference_lines)
-        if difference_lines
-        else "Различий между итоговыми аннотациями не обнаружено."
     )
-    errors = summary["errors"]
+    matrix = comparison["class_agreement_matrix"]
+    matrix_rows = "\n".join(
+        f"| `{row}` | " + " | ".join(str(matrix[row][column]) for column in ALLOWED_LABELS) + " |"
+        for row in ALLOWED_LABELS
+    )
+    per_class_rows = "\n".join(
+        f"| `{label}` | {values['count']} | {format_number(values['mean'], 6)} | "
+        f"{format_number(values['median'], 6)} | {format_number(values['min'], 6)} | "
+        f"{format_number(values['max'], 6)} |"
+        for label, values in comparison["iou_by_class"].items()
+    )
+    threshold_rows = "\n".join(
+        f"| ≥ {threshold} | {values['count']} | "
+        f"{format_number(values['share'] * 100 if values['share'] is not None else None, 1)}% |"
+        for threshold, values in comparison["iou_thresholds"].items()
+    )
+    lowest_rows = "\n".join(
+        f"| `{Path(item['image']).name}` | {', '.join(item['participant_1_classes'])} | "
+        f"{format_number(item['iou_min'], 6)} |"
+        for item in comparison["lowest_iou_tasks"]
+    ) or "| — | — | — |"
     result_text = (
         "Критических ошибок не обнаружено."
-        if not errors
-        else f"Обнаружено критических ошибок: {len(errors)}."
+        if not summary["errors"]
+        else f"Обнаружено критических ошибок: {len(summary['errors'])}."
     )
     return f"""# Контроль качества ручной разметки HaGRID
 
-Проверены два экспорта Label Studio для одинакового набора из 200 дополнительных изображений классов `like`, `dislike`, `palm` и `fist`. Для задач с повторными отправками анализатор выбирает последнюю активную непустую аннотацию.
+Проверены актуальные JSON-экспорты Label Studio для одинакового набора из 200 дополнительных изображений классов `like`, `dislike`, `palm` и `fist`. Записи сопоставлены по `source_id`, а координаты интерпретированы как проценты от фактических размеров изображений.
 
-| Показатель | Экспорт 1 | Экспорт 2 |
+| Показатель | Участник 1 | Участник 2 |
 | --- | ---: | ---: |
 | Задач | {first['tasks']} | {second['tasks']} |
 | Уникальных изображений | {first['unique_images']} | {second['unique_images']} |
+| Активных аннотаций | {first['active_annotations']} | {second['active_annotations']} |
 | Итоговых bbox | {first['selected_boxes']} | {second['selected_boxes']} |
 | Задач без активной аннотации | {first['tasks_without_active_annotations']} | {second['tasks_without_active_annotations']} |
-| Идентичных повторных отправок | {first['repeated_identical_submissions']} | {second['repeated_identical_submissions']} |
+| Нечитаемых/отсутствующих изображений | {first['missing_or_unreadable_images']} | {second['missing_or_unreadable_images']} |
+| Несовпадений фактических размеров | {first['image_dimension_mismatches']} | {second['image_dimension_mismatches']} |
 
-## Распределение классов
+## Распределение и согласованность классов
 
-| Класс | Экспорт 1 | Экспорт 2 |
+| Класс | Участник 1 | Участник 2 |
 | --- | ---: | ---: |
-{chr(10).join(rows)}
-
-## Согласованность
+{class_rows}
 
 | Метрика | Результат |
 | --- | ---: |
-| Совпадение классов | {comparison['single_label_class_matches']} из {comparison['single_label_tasks']} ({format_number(comparison['percentage_agreement'] * 100 if comparison['percentage_agreement'] is not None else None, 1)}%) |
-| Cohen's Kappa | {format_number(comparison['cohens_kappa'])} |
-| Точно совпавшие bbox | {comparison['exact_box_matches']} из {comparison['matched_boxes']} |
+| Совпадающие классы | {comparison['single_label_class_matches']} |
+| Различающиеся классы | {comparison['single_label_class_mismatches']} |
+| Доля совпадений | {format_number(comparison['percentage_agreement'] * 100 if comparison['percentage_agreement'] is not None else None, 1)}% |
+| Cohen's Kappa | {format_number(comparison['cohens_kappa'], 6)} |
+
+Матрица: строки — участник 1, столбцы — участник 2.
+
+| Участник 1 / Участник 2 | `like` | `dislike` | `palm` | `fist` |
+| --- | ---: | ---: | ---: | ---: |
+{matrix_rows}
+
+![Распределения и матрица классов](figures/hagrid_annotation_class_agreement.png)
+
+## Согласованность bounding boxes
+
+| Метрика | Результат |
+| --- | ---: |
+| Сопоставленных bbox | {comparison['matched_boxes']} |
+| Полностью идентичных bbox | {comparison['exact_box_matches']} |
+| Различающихся bbox | {comparison['differing_box_matches']} |
 | Mean IoU | {format_number(comparison['iou_mean'], 6)} |
 | Median IoU | {format_number(comparison['iou_median'], 6)} |
 | Minimum IoU | {format_number(comparison['iou_min'], 6)} |
+| Maximum IoU | {format_number(comparison['iou_max'], 6)} |
+| Стандартное отклонение IoU (population) | {format_number(comparison['iou_std_population'], 6)} |
 
-{differences}
+| Порог IoU | Изображений | Доля |
+| --- | ---: | ---: |
+{threshold_rows}
 
-Все выбранные bbox имеют допустимые классы и размеры, соответствуют изображениям и находятся в границах с учётом допуска на округление. {result_text}
+### IoU по классам
 
-## Ограничения интерпретации
+| Класс | N | Mean | Median | Min | Max |
+| --- | ---: | ---: | ---: | ---: | ---: |
+{per_class_rows}
 
-Участники проверяли предварительную разметку, поэтому высокий IoU не равнозначен независимому построению bbox с нуля. Cohen's Kappa оценивает только совпадение классов, а не геометрию рамок. Технические поля экспортов не позволяют подтвердить личности участников или организационную независимость работы; это определяется протоколом проведения разметки.
+![Распределение IoU и средние по классам](figures/hagrid_annotation_iou.png)
+
+### Наименьшие IoU
+
+| Изображение | Класс | IoU |
+| --- | --- | ---: |
+{lowest_rows}
+
+Публикуемая схема показывает рамки в координатах исходных кадров без фотопикселей: фактические изображения были доступны и проверены локально, но не включены в отчёт из-за неподтверждённых условий распространения производного архива.
+
+![Сравнение рамок участников](figures/hagrid_bbox_comparison_examples.png)
+
+Все выбранные bbox имеют допустимые классы и положительную площадь, находятся в границах изображения и используют размеры, совпадающие с фактическими файлами. {result_text}
 """
+
+
+def save_class_figure(first: ParsedExport, second: ParsedExport, comparison: dict[str, Any], path: Path) -> None:
+    positions = list(range(len(ALLOWED_LABELS)))
+    first_values = [first.summary["class_distribution"][label] for label in ALLOWED_LABELS]
+    second_values = [second.summary["class_distribution"][label] for label in ALLOWED_LABELS]
+    matrix = comparison["class_agreement_matrix"]
+    matrix_values = [[matrix[row][column] for column in ALLOWED_LABELS] for row in ALLOWED_LABELS]
+    fig, axes = plt.subplots(1, 2, figsize=(11, 4.5))
+    width = 0.36
+    axes[0].bar([value - width / 2 for value in positions], first_values, width, label="Участник 1", color="#4C78A8")
+    axes[0].bar([value + width / 2 for value in positions], second_values, width, label="Участник 2", color="#F28E2B")
+    axes[0].set(title="Распределение классов", ylabel="Изображений", xticks=positions, xticklabels=ALLOWED_LABELS)
+    axes[0].legend()
+    axes[0].grid(axis="y", alpha=0.2)
+    image = axes[1].imshow(matrix_values, cmap="Blues", vmin=0)
+    for row in positions:
+        for column in positions:
+            axes[1].text(column, row, matrix_values[row][column], ha="center", va="center")
+    axes[1].set(title="Матрица согласованности классов", xlabel="Участник 2", ylabel="Участник 1", xticks=positions, yticks=positions, xticklabels=ALLOWED_LABELS, yticklabels=ALLOWED_LABELS)
+    fig.colorbar(image, ax=axes[1], fraction=0.046, pad=0.04)
+    fig.tight_layout()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(path, dpi=160)
+    plt.close(fig)
+
+
+def save_iou_figure(comparison: dict[str, Any], path: Path) -> None:
+    values = comparison["iou_values"]
+    means = [comparison["iou_by_class"][label]["mean"] for label in ALLOWED_LABELS]
+    fig, axes = plt.subplots(1, 2, figsize=(11, 4.5))
+    axes[0].hist(values, bins=20, color="#4C78A8", edgecolor="white")
+    for threshold in (0.90, 0.95):
+        axes[0].axvline(threshold, linestyle="--", linewidth=1.2, label=f"IoU={threshold:.2f}")
+    axes[0].set(title="Распределение IoU", xlabel="IoU", ylabel="Изображений")
+    axes[0].legend()
+    axes[0].grid(axis="y", alpha=0.2)
+    bars = axes[1].bar(ALLOWED_LABELS, means, color=["#59A14F", "#E15759", "#4C78A8", "#B279A2"])
+    axes[1].bar_label(bars, labels=[f"{value:.3f}" for value in means], padding=3)
+    axes[1].set(title="Средний IoU по классам", ylabel="Mean IoU", ylim=(0.85, 1.0))
+    axes[1].grid(axis="y", alpha=0.2)
+    fig.tight_layout()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(path, dpi=160)
+    plt.close(fig)
+
+
+def save_examples_figure(left: ParsedExport, right: ParsedExport, image_root: Path, comparison: dict[str, Any], path: Path) -> None:
+    del image_root  # Фотопиксели не публикуются до подтверждения лицензии производного архива.
+    examples = comparison["lowest_iou_tasks"][:4]
+    if not examples:
+        return
+    fig, axes = plt.subplots(1, len(examples), figsize=(4.5 * len(examples), 4.8))
+    if len(examples) == 1:
+        axes = [axes]
+    for axis, item in zip(axes, examples):
+        source_id = item["source_id"]
+        image_name = image_name_from_url(left.tasks[source_id].image_url)
+        if image_name is None:
+            axis.axis("off")
+            continue
+        reference_box = left.tasks[source_id].boxes[0]
+        width, height = reference_box.original_width, reference_box.original_height
+        axis.set_facecolor("#F4F4F4")
+        for participant, task, color in (("Участник 1", left.tasks[source_id], "#00E5FF"), ("Участник 2", right.tasks[source_id], "#FF3D00")):
+            for box in task.boxes:
+                axis.add_patch(Rectangle((box.x / 100 * width, box.y / 100 * height), box.width / 100 * width, box.height / 100 * height, fill=False, edgecolor=color, linewidth=2, label=participant))
+        handles, labels = axis.get_legend_handles_labels()
+        unique = dict(zip(labels, handles))
+        axis.legend(unique.values(), unique.keys(), fontsize=7, loc="lower right")
+        axis.set_title(f"{image_name}\nIoU={item['iou_min']:.3f}")
+        axis.set(xlim=(0, width), ylim=(height, 0), xlabel="x, px", ylabel="y, px")
+        axis.set_aspect("equal")
+        axis.grid(alpha=0.15)
+    fig.tight_layout()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(path, dpi=160)
+    plt.close(fig)
 
 
 def main() -> int:
@@ -712,13 +909,55 @@ def main() -> int:
     }
 
     output_json = args.output_json.expanduser().resolve()
+    output_lowest_iou = args.output_lowest_iou.expanduser().resolve()
     output_report = args.output_report.expanduser().resolve()
-    output_json.parent.mkdir(parents=True, exist_ok=True)
-    output_report.parent.mkdir(parents=True, exist_ok=True)
+    output_class_figure = args.output_class_figure.expanduser().resolve()
+    output_iou_figure = args.output_iou_figure.expanduser().resolve()
+    output_examples_figure = args.output_examples_figure.expanduser().resolve()
+    for path in (
+        output_json,
+        output_lowest_iou,
+        output_report,
+        output_class_figure,
+        output_iou_figure,
+        output_examples_figure,
+    ):
+        path.parent.mkdir(parents=True, exist_ok=True)
     output_json.write_text(
         json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
+    with output_lowest_iou.open("w", encoding="utf-8", newline="") as file:
+        writer = csv.DictWriter(
+            file,
+            fieldnames=(
+                "source_id",
+                "image",
+                "class_participant_1",
+                "class_participant_2",
+                "iou_min",
+                "iou_mean",
+                "exact_boxes",
+                "matched_boxes",
+            ),
+        )
+        writer.writeheader()
+        for item in comparison["lowest_iou_tasks"]:
+            writer.writerow(
+                {
+                    "source_id": item["source_id"],
+                    "image": Path(item["image"]).name,
+                    "class_participant_1": ";".join(item["participant_1_classes"]),
+                    "class_participant_2": ";".join(item["participant_2_classes"]),
+                    "iou_min": item["iou_min"],
+                    "iou_mean": item["iou_mean"],
+                    "exact_boxes": item["exact_boxes"],
+                    "matched_boxes": item["matched_boxes"],
+                }
+            )
     output_report.write_text(render_markdown(summary), encoding="utf-8")
+    save_class_figure(first, second, comparison, output_class_figure)
+    save_iou_figure(comparison, output_iou_figure)
+    save_examples_figure(first, second, image_root, comparison, output_examples_figure)
     print(
         json.dumps(
             {

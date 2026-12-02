@@ -8,7 +8,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from scripts.hagrid.manual_enrichment import (
+from scripts.hagrid.prepare_manual_enrichment import (
     build_blank_task,
     hamming_distance,
     label_studio_config,

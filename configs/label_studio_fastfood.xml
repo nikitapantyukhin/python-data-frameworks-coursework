@@ -1,0 +1,8 @@
+<View>
+  <Header value="Итоговая ручная тональность отзыва"/>
+  <Text name="review" value="$text"/>
+  <Choices name="sentiment" toName="review" choice="single" showInLine="true">
+    <Choice value="Положительный" background="#2E7D32"/>
+    <Choice value="Отрицательный" background="#C62828"/>
+  </Choices>
+</View>

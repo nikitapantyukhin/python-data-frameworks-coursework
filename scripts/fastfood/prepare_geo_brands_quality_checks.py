@@ -17,10 +17,10 @@ from typing import Any
 import pandas as pd
 
 from scripts.fastfood.fastfood_data import normalize_text, stable_hash, token_bigrams
-from scripts.fastfood.prepare_geo_brand_sample import DEFAULT_CONFIG, load_config
+from scripts.fastfood.prepare_fastfood_data import DEFAULT_CONFIG, load_config
 
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_ORIGINAL = ROOT / "data" / "processed" / "fastfood_experiment" / "original.csv"
 DEFAULT_MANUAL = ROOT / "data" / "processed" / "fastfood_experiment" / "manual.csv"
 DEFAULT_POOL = ROOT / "data" / "processed" / "geo_fastfood_brands" / "available_pool.parquet"

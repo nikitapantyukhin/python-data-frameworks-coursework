@@ -8,11 +8,11 @@ from pathlib import Path
 
 import pandas as pd
 
-from scripts.fastfood.quality.audit_geo_brands_quality_checks import (
+from scripts.fastfood.audit_geo_brands_quality_checks import (
     analyze_sentiment,
     validate_manual_values,
 )
-from scripts.fastfood.quality.prepare_geo_brands_quality_checks import (
+from scripts.fastfood.prepare_geo_brands_quality_checks import (
     assert_no_manual_answers,
     dataframe_csv_bytes,
     find_fuzzy_overlaps,

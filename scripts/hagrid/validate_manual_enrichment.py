@@ -10,7 +10,7 @@ from pathlib import Path
 import re
 import xml.etree.ElementTree as ET
 
-from scripts.hagrid.manual_enrichment import (
+from scripts.hagrid.prepare_manual_enrichment import (
     DEFAULT_CONFIG,
     IMAGE_SUFFIXES,
     TARGET_CLASSES,
@@ -18,8 +18,8 @@ from scripts.hagrid.manual_enrichment import (
     load_config,
     load_selection_manifest,
     sha256_file,
+    validate_row,
 )
-from scripts.hagrid.prepare_manual_enrichment import validate_row
 
 
 ROOT = Path(__file__).resolve().parents[2]

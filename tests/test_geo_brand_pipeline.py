@@ -6,8 +6,8 @@ import unittest
 
 import pandas as pd
 
-from scripts.fastfood.prepare_fastfood_brand_splits import assign_brand_splits
-from scripts.fastfood.prepare_geo_brand_sample import (
+from scripts.fastfood.prepare_fastfood_data import assign_brand_splits
+from scripts.fastfood.prepare_fastfood_data import (
     BRAND_MATCH_RULE,
     build_eligible_pool,
     match_brand,

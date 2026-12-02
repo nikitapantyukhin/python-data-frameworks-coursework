@@ -19,6 +19,11 @@
   "label_studio": {
     "from_name": "gesture",
     "to_name": "image",
-    "local_files_document_root": "data/processed/hagrid_manual_enrichment"
+    "local_files_document_root": "data/processed/hagrid_manual_enrichment",
+    "config": "configs/label_studio_hagrid.xml",
+    "participant_files": [
+      "data/annotations/hagrid/hagrid_labeled_participant_1.json",
+      "data/annotations/hagrid/hagrid_labeled_participant_2.json"
+    ]
   }
 }

@@ -10,8 +10,8 @@ from typing import Any
 import pandas as pd
 
 from scripts.fastfood.fastfood_data import normalize_text, weak_label_from_rating
-from scripts.fastfood.prepare_fastfood_brand_splits import frame_digest, prepare_manual
-from scripts.fastfood.prepare_geo_brand_sample import (
+from scripts.fastfood.prepare_fastfood_data import frame_digest, prepare_manual
+from scripts.fastfood.prepare_fastfood_data import (
     BRAND_MATCH_RULE,
     DEFAULT_CONFIG,
     DEFAULT_OUTPUT as DEFAULT_SAMPLE_DIR,
