@@ -1,0 +1,428 @@
+[
+  {
+    "source_id": "hagrid:like/00130511-f659-4015-b405-5f6d0d9f26c7",
+    "image": "results/figures/examples/original_like.jpg",
+    "labels": [
+      "like"
+    ],
+    "bboxes": [
+      [
+        0.45937984,
+        0.34604341,
+        0.03552589,
+        0.03228021
+      ]
+    ],
+    "kind": "original"
+  },
+  {
+    "source_id": "hagrid_manual:004",
+    "image": "results/figures/examples/manual_like.jpg",
+    "labels": [
+      "like"
+    ],
+    "bboxes": [
+      [
+        0.28135950000000004,
+        0.3316325,
+        0.5707705116826406,
+        0.598565
+      ]
+    ],
+    "kind": "manual"
+  },
+  {
+    "source_id": "hagrid:like/005dbbcd-b8de-44fd-be7d-0e64e3f32ae6",
+    "image": "results/figures/examples/prediction_like.jpg",
+    "labels": [
+      "like"
+    ],
+    "bboxes": [
+      [
+        0.27356559,
+        0.35099575,
+        0.18399444,
+        0.11341164
+      ]
+    ],
+    "kind": "prediction"
+  },
+  {
+    "source_id": "hagrid:dislike/0008a03e-c28c-4516-ae01-9347ce15c208",
+    "image": "results/figures/examples/original_dislike.jpg",
+    "labels": [
+      "dislike"
+    ],
+    "bboxes": [
+      [
+        0.28201569,
+        0.52491986,
+        0.14677829,
+        0.13911232
+      ]
+    ],
+    "kind": "original"
+  },
+  {
+    "source_id": "hagrid_manual:003",
+    "image": "results/figures/examples/manual_dislike.jpg",
+    "labels": [
+      "dislike"
+    ],
+    "bboxes": [
+      [
+        0.25435233104084864,
+        0.09963531388380975,
+        0.3716650812020636,
+        0.7914881488031834
+      ]
+    ],
+    "kind": "manual"
+  },
+  {
+    "source_id": "hagrid:dislike/00e1183d-6a8c-465b-9718-598b306345ee",
+    "image": "results/figures/examples/prediction_dislike.jpg",
+    "labels": [
+      "dislike"
+    ],
+    "bboxes": [
+      [
+        0.26257231,
+        0.54738406,
+        0.12873054,
+        0.12777521
+      ]
+    ],
+    "kind": "prediction"
+  },
+  {
+    "source_id": "hagrid:palm/0019ac1e-da8f-48e2-889c-6d0f3d285914",
+    "image": "results/figures/examples/original_palm.jpg",
+    "labels": [
+      "palm"
+    ],
+    "bboxes": [
+      [
+        0.58998425,
+        0.19607849,
+        0.17990941,
+        0.13974818
+      ]
+    ],
+    "kind": "original"
+  },
+  {
+    "source_id": "hagrid_manual:001",
+    "image": "results/figures/examples/manual_palm.jpg",
+    "labels": [
+      "palm"
+    ],
+    "bboxes": [
+      [
+        0.282616,
+        0.2786952374631268,
+        0.444444,
+        0.34219481864899515
+      ]
+    ],
+    "kind": "manual"
+  },
+  {
+    "source_id": "hagrid:palm/02948d77-8ce1-486b-a954-9bbad27197e3",
+    "image": "results/figures/examples/prediction_palm.jpg",
+    "labels": [
+      "palm"
+    ],
+    "bboxes": [
+      [
+        0.24429607,
+        0.4935439,
+        0.16901059,
+        0.13219375
+      ]
+    ],
+    "kind": "prediction"
+  },
+  {
+    "source_id": "hagrid:fist/00142c3d-f036-47eb-a2d9-6902a8a803e4",
+    "image": "results/figures/examples/original_fist.jpg",
+    "labels": [
+      "fist"
+    ],
+    "bboxes": [
+      [
+        0.40866357,
+        0.33665071,
+        0.08399378,
+        0.06660041
+      ]
+    ],
+    "kind": "original"
+  },
+  {
+    "source_id": "hagrid_manual:002",
+    "image": "results/figures/examples/manual_fist.jpg",
+    "labels": [
+      "fist"
+    ],
+    "bboxes": [
+      [
+        0.19010447139183964,
+        0.663087788428371,
+        0.19019677405350346,
+        0.12952657836759854
+      ]
+    ],
+    "kind": "manual"
+  },
+  {
+    "source_id": "hagrid:fist/0212e5f7-3bab-4832-8ba2-5d8fe3376b0e",
+    "image": "results/figures/examples/prediction_fist.jpg",
+    "labels": [
+      "fist"
+    ],
+    "bboxes": [
+      [
+        0.15359003,
+        0.18247577,
+        0.16568927,
+        0.19015953
+      ]
+    ],
+    "kind": "prediction"
+  },
+  {
+    "source_id": "hagrid:like/3069a0d6-867a-45e1-b490-82c8b42d2f40",
+    "image": "results/figures/examples/parent_geometric_like.jpg",
+    "labels": [
+      "like"
+    ],
+    "bboxes": [
+      [
+        0.54055972,
+        0.32432751,
+        0.11985575,
+        0.1288219
+      ]
+    ],
+    "kind": "parent",
+    "pair": "synthetic:hagrid:geometric:000143"
+  },
+  {
+    "source_id": "synthetic:hagrid:geometric:000143",
+    "image": "results/figures/examples/geometric_like.jpg",
+    "labels": [
+      "like"
+    ],
+    "bboxes": [
+      [
+        0.5166901033319331,
+        0.3222609840813177,
+        0.12725776652299514,
+        0.13107228433068835
+      ]
+    ],
+    "kind": "geometric",
+    "parent_source_id": "hagrid:like/3069a0d6-867a-45e1-b490-82c8b42d2f40",
+    "parameters": {
+      "scale": 0.9773701605359072,
+      "shift_x": -0.008781055622339318,
+      "shift_y": 0.0008656669539464437,
+      "angle_degrees": -3.52830348635789
+    },
+    "affine_matrix": [
+      [
+        0.9755175742886547,
+        0.0601489231820809,
+        -18.769256763213946
+      ],
+      [
+        -0.0601489231820809,
+        0.9755175742886547,
+        24.350123244582562
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "source_width": 512,
+    "source_height": 683
+  },
+  {
+    "source_id": "hagrid:palm/d74d8896-77d5-42d2-8e47-c6d99bc94904",
+    "image": "results/figures/examples/parent_geometric_palm.jpg",
+    "labels": [
+      "palm"
+    ],
+    "bboxes": [
+      [
+        0.56409282,
+        0.16202745,
+        0.10733179,
+        0.21799881
+      ]
+    ],
+    "kind": "parent",
+    "pair": "synthetic:hagrid:geometric:000038"
+  },
+  {
+    "source_id": "synthetic:hagrid:geometric:000038",
+    "image": "results/figures/examples/geometric_palm.jpg",
+    "labels": [
+      "palm"
+    ],
+    "bboxes": [
+      [
+        0.545227850714122,
+        0.1416747431773287,
+        0.11184562216215446,
+        0.22543296442857758
+      ]
+    ],
+    "kind": "geometric",
+    "parent_source_id": "hagrid:palm/d74d8896-77d5-42d2-8e47-c6d99bc94904",
+    "parameters": {
+      "scale": 1.0098976755557545,
+      "shift_x": -0.01405693253786646,
+      "shift_y": -0.008576216560505143,
+      "angle_degrees": -1.6057469345226583
+    },
+    "affine_matrix": [
+      [
+        1.0095010982213275,
+        0.02829925410412505,
+        -24.246572460927325
+      ],
+      [
+        -0.02829925410412505,
+        1.0095010982213275,
+        5.967958831426046
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "source_width": 904,
+    "source_height": 512
+  },
+  {
+    "source_id": "hagrid:like/ad4182ba-6c96-44e1-95ed-56a33fa6ae32",
+    "image": "results/figures/examples/parent_photometric_like.jpg",
+    "labels": [
+      "like"
+    ],
+    "bboxes": [
+      [
+        0.37613787,
+        0.37476322,
+        0.07808437,
+        0.07981693
+      ]
+    ],
+    "kind": "parent",
+    "pair": "synthetic:hagrid:photometric:000031"
+  },
+  {
+    "source_id": "synthetic:hagrid:photometric:000031",
+    "image": "results/figures/examples/photometric_like.jpg",
+    "labels": [
+      "like"
+    ],
+    "bboxes": [
+      [
+        0.37613787,
+        0.37476322,
+        0.07808437,
+        0.07981693
+      ]
+    ],
+    "kind": "photometric",
+    "parent_source_id": "hagrid:like/ad4182ba-6c96-44e1-95ed-56a33fa6ae32",
+    "parameters": {
+      "brightness": 1.0994996933989747,
+      "contrast": 0.931905514055825,
+      "saturation": 1.0031862083328067
+    },
+    "affine_matrix": [
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "source_width": 512,
+    "source_height": 683
+  },
+  {
+    "source_id": "hagrid:palm/de8ae5dc-dbee-41a5-92ea-78f16accd3a7",
+    "image": "results/figures/examples/parent_photometric_palm.jpg",
+    "labels": [
+      "palm"
+    ],
+    "bboxes": [
+      [
+        0.35049876,
+        0.26381318,
+        0.15488746,
+        0.13040438
+      ]
+    ],
+    "kind": "parent",
+    "pair": "synthetic:hagrid:photometric:000066"
+  },
+  {
+    "source_id": "synthetic:hagrid:photometric:000066",
+    "image": "results/figures/examples/photometric_palm.jpg",
+    "labels": [
+      "palm"
+    ],
+    "bboxes": [
+      [
+        0.35049876,
+        0.26381318,
+        0.15488746,
+        0.13040438
+      ]
+    ],
+    "kind": "photometric",
+    "parent_source_id": "hagrid:palm/de8ae5dc-dbee-41a5-92ea-78f16accd3a7",
+    "parameters": {
+      "brightness": 0.9110179693834172,
+      "contrast": 0.9871992044565285,
+      "saturation": 1.0286892180427234
+    },
+    "affine_matrix": [
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "source_width": 512,
+    "source_height": 683
+  }
+]

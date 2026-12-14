@@ -1,0 +1,1901 @@
+source_id,dataset,label,x,y
+geo:10825,Original Train,0,-35.835552,6.854184
+geo:110104,Original Train,0,-62.83891,-4.0426164
+geo:112179,Original Train,0,-52.729015,-16.8394
+geo:1136,Original Train,0,17.555279,-16.267595
+geo:114234,Original Train,0,-49.84148,-33.0275
+geo:134937,Original Train,0,-18.056135,2.5072763
+geo:135284,Original Train,0,-10.315368,-43.583122
+geo:135903,Original Train,0,-10.73131,11.41134
+geo:139595,Original Train,0,-28.88877,37.807755
+geo:141974,Original Train,0,-28.599657,27.18162
+geo:143045,Original Train,0,-63.146244,-10.039578
+geo:143836,Original Train,0,-33.61056,-12.411278
+geo:148374,Original Train,0,-0.8218981,-8.7916565
+geo:153839,Original Train,0,-69.87786,-9.771919
+geo:155174,Original Train,0,-6.910042,32.49751
+geo:155176,Original Train,0,-65.823425,-25.371475
+geo:155655,Original Train,0,-13.061736,17.614838
+geo:158792,Original Train,0,-73.21035,-2.7852094
+geo:162099,Original Train,0,-46.541534,-36.3636
+geo:166604,Original Train,0,8.093375,-15.123083
+geo:167746,Original Train,0,28.372936,-9.532021
+geo:171938,Original Train,0,-46.454163,6.4319253
+geo:183753,Original Train,0,-33.75286,-2.8865466
+geo:186657,Original Train,0,-2.6515262,-45.589622
+geo:187307,Original Train,0,-23.43226,-38.913807
+geo:200858,Original Train,0,-59.736683,-17.589466
+geo:207994,Original Train,0,28.572948,-15.909722
+geo:208001,Original Train,0,-33.296307,-16.741106
+geo:211633,Original Train,0,-52.5383,-21.379292
+geo:21829,Original Train,0,-30.54103,23.132727
+geo:223740,Original Train,0,-36.053513,26.22876
+geo:22453,Original Train,0,-29.793062,19.57646
+geo:225393,Original Train,0,-36.041046,-35.893936
+geo:228339,Original Train,0,-42.29254,-12.309555
+geo:233926,Original Train,0,-17.524359,-14.886692
+geo:238155,Original Train,0,-17.788948,-38.214897
+geo:249650,Original Train,0,34.54713,4.9359994
+geo:250476,Original Train,0,6.369405,-28.078152
+geo:259663,Original Train,0,-33.458157,10.241844
+geo:266523,Original Train,0,-29.760368,-8.226745
+geo:267354,Original Train,0,-50.714954,-26.229843
+geo:267574,Original Train,0,12.611224,-38.353252
+geo:268355,Original Train,0,-21.542076,4.5105934
+geo:26994,Original Train,0,-17.101706,15.239771
+geo:271571,Original Train,0,-13.499898,9.515773
+geo:271572,Original Train,0,-21.045984,19.67751
+geo:271798,Original Train,0,-50.830692,-12.780293
+geo:273984,Original Train,0,-6.202702,-17.660305
+geo:274483,Original Train,0,-52.915188,-0.14231007
+geo:274485,Original Train,0,-70.034195,-5.5135427
+geo:279111,Original Train,0,-14.936333,-39.963852
+geo:282087,Original Train,0,-29.912539,-22.282082
+geo:282309,Original Train,0,-39.523132,-36.55041
+geo:284547,Original Train,0,-6.7717333,-14.595307
+geo:290087,Original Train,0,-9.117572,9.86423
+geo:297279,Original Train,0,-40.39449,-3.2736866
+geo:30289,Original Train,0,-52.210217,-4.212151
+geo:303933,Original Train,0,-61.49145,-10.792979
+geo:312159,Original Train,0,9.340092,-50.807964
+geo:316223,Original Train,0,-82.14548,-8.614263
+geo:318926,Original Train,0,-39.07542,-5.6365547
+geo:322722,Original Train,0,-67.89836,-2.6429288
+geo:323756,Original Train,0,-32.09654,-54.00502
+geo:324899,Original Train,0,-4.836906,-9.218801
+geo:329288,Original Train,0,53.39134,-13.203806
+geo:329289,Original Train,0,-47.955715,-31.034166
+geo:33225,Original Train,0,-40.979717,22.087105
+geo:34101,Original Train,0,-25.370115,20.742476
+geo:34155,Original Train,0,-48.761383,-1.6049665
+geo:344623,Original Train,0,-36.53003,-2.9445689
+geo:350532,Original Train,0,-60.420746,7.0657167
+geo:35114,Original Train,0,-65.14571,-0.21298692
+geo:354766,Original Train,0,-12.836567,-25.199594
+geo:356001,Original Train,0,-8.9655075,35.54553
+geo:360606,Original Train,0,-16.55965,8.782411
+geo:361159,Original Train,0,13.891995,-51.130196
+geo:36438,Original Train,0,-36.053993,-27.636744
+geo:369274,Original Train,0,-44.08194,-3.2412515
+geo:37070,Original Train,0,24.283552,8.963948
+geo:37072,Original Train,0,-56.775833,6.50942
+geo:372477,Original Train,0,-59.652824,26.773935
+geo:375635,Original Train,0,-30.222157,-18.064793
+geo:376748,Original Train,0,-19.5745,-15.984354
+geo:37825,Original Train,0,-34.571552,15.308854
+geo:390096,Original Train,0,-32.96037,-34.7649
+geo:390097,Original Train,0,-56.294094,-1.446699
+geo:391247,Original Train,0,-69.97786,-12.715749
+geo:394191,Original Train,0,-19.530218,-31.691975
+geo:395249,Original Train,0,-53.6094,-7.5482574
+geo:402186,Original Train,0,-40.68603,-10.650798
+geo:405838,Original Train,0,-7.571786,18.739859
+geo:410965,Original Train,0,-13.681763,-51.175358
+geo:417547,Original Train,0,-17.082981,-26.12591
+geo:422781,Original Train,0,-22.939394,-23.0227
+geo:432141,Original Train,0,-14.057708,43.150696
+geo:439295,Original Train,0,-73.629776,-13.551744
+geo:441991,Original Train,0,-16.374895,-33.983913
+geo:44665,Original Train,0,-18.727962,-5.293769
+geo:45077,Original Train,0,-53.975452,6.4794955
+geo:457304,Original Train,0,-60.634922,2.0769024
+geo:460373,Original Train,0,4.290987,-6.3341103
+geo:466002,Original Train,0,-23.07201,26.816465
+geo:468679,Original Train,0,26.904932,-23.194475
+geo:471343,Original Train,0,-60.838734,20.933153
+geo:486844,Original Train,0,11.738146,-43.93521
+geo:489959,Original Train,0,-9.861135,-14.41682
+geo:492660,Original Train,0,6.9666896,5.619628
+geo:492675,Original Train,0,-6.183323,-11.769296
+geo:493723,Original Train,0,-32.081924,31.891613
+geo:494839,Original Train,0,32.95064,-30.82857
+geo:496410,Original Train,0,-22.745344,-33.53618
+geo:51012,Original Train,0,-23.489916,-13.944049
+geo:51311,Original Train,0,-59.195095,23.512838
+geo:51312,Original Train,0,-59.64596,-1.9410336
+geo:52996,Original Train,0,-26.695349,-15.620273
+geo:53586,Original Train,0,57.749416,-31.90518
+geo:5835,Original Train,0,-31.099476,-34.655125
+geo:5836,Original Train,0,-68.018684,-18.59271
+geo:59483,Original Train,0,-64.53909,-12.955373
+geo:6422,Original Train,0,4.0618615,-14.110404
+geo:72457,Original Train,0,-2.0461736,1.9294828
+geo:76976,Original Train,0,-2.5447495,18.96628
+geo:85780,Original Train,0,-17.763826,-9.398679
+geo:89236,Original Train,0,-19.323988,38.24648
+geo:95974,Original Train,0,1.4325407,23.793331
+geo:99205,Original Train,0,-39.031513,-50.963005
+geo:1018,Original Train,1,25.634205,-35.59724
+geo:110762,Original Train,1,19.97858,-23.811806
+geo:113565,Original Train,1,-39.923332,-42.89826
+geo:11630,Original Train,1,0.641522,3.8421583
+geo:120489,Original Train,1,63.217323,39.56296
+geo:125695,Original Train,1,64.57836,33.132763
+geo:126500,Original Train,1,22.045212,0.58180654
+geo:133589,Original Train,1,-9.673679,19.242407
+geo:138022,Original Train,1,4.779779,1.8047707
+geo:139594,Original Train,1,3.6012812,18.308907
+geo:147970,Original Train,1,63.713234,-9.189323
+geo:150535,Original Train,1,53.41426,-3.0706067
+geo:150662,Original Train,1,24.21039,-11.941346
+geo:151254,Original Train,1,27.293243,-41.968407
+geo:15204,Original Train,1,39.87183,14.539858
+geo:156667,Original Train,1,65.05745,36.178432
+geo:160537,Original Train,1,32.89282,30.810863
+geo:173035,Original Train,1,24.745598,25.268497
+geo:181567,Original Train,1,17.531967,51.443817
+geo:183910,Original Train,1,26.028025,-33.78864
+geo:186131,Original Train,1,11.2754755,10.160617
+geo:187164,Original Train,1,50.663567,-1.5944599
+geo:188141,Original Train,1,16.340513,44.953804
+geo:189111,Original Train,1,-48.595753,2.1051033
+geo:196231,Original Train,1,-50.799747,7.750352
+geo:200899,Original Train,1,16.419304,-4.8139296
+geo:216027,Original Train,1,39.15166,32.966675
+geo:21830,Original Train,1,35.684162,7.5255456
+geo:221661,Original Train,1,55.240707,-31.565084
+geo:225394,Original Train,1,59.65461,31.700966
+geo:227509,Original Train,1,50.213875,5.1295905
+geo:227510,Original Train,1,13.427326,7.976234
+geo:238995,Original Train,1,44.65238,-1.4465983
+geo:246876,Original Train,1,53.474266,5.570554
+geo:251891,Original Train,1,-18.491255,44.93803
+geo:252152,Original Train,1,23.771072,22.837822
+geo:252153,Original Train,1,34.150555,56.513504
+geo:253918,Original Train,1,6.0212593,23.635498
+geo:254833,Original Train,1,41.58722,-12.614786
+geo:256064,Original Train,1,58.71935,0.056689348
+geo:259664,Original Train,1,66.27433,-5.9231787
+geo:262467,Original Train,1,49.818295,30.881624
+geo:271796,Original Train,1,33.033634,3.8913445
+geo:274484,Original Train,1,25.07335,20.779772
+geo:275648,Original Train,1,73.33943,9.299292
+geo:282086,Original Train,1,-26.417566,-3.2033696
+geo:284546,Original Train,1,21.781803,14.5412445
+geo:285302,Original Train,1,-8.427298,36.811424
+geo:287843,Original Train,1,59.799187,40.537895
+geo:289947,Original Train,1,-33.64455,-30.076254
+geo:290084,Original Train,1,36.46788,12.425362
+geo:298038,Original Train,1,60.10427,9.563728
+geo:300596,Original Train,1,49.44085,31.206717
+geo:305051,Original Train,1,-47.996727,21.053062
+geo:315189,Original Train,1,14.940986,-27.515713
+geo:316224,Original Train,1,17.76272,6.8948903
+geo:318476,Original Train,1,19.209993,-13.318577
+geo:318497,Original Train,1,35.451286,-30.254768
+geo:322723,Original Train,1,47.921944,-12.221435
+geo:324900,Original Train,1,2.7844539,-9.888914
+geo:332111,Original Train,1,-28.421902,2.3249013
+geo:33226,Original Train,1,48.259857,15.33248
+geo:343774,Original Train,1,21.352776,-26.727205
+geo:347401,Original Train,1,49.736767,24.223602
+geo:351387,Original Train,1,49.43536,19.347008
+geo:362507,Original Train,1,59.90355,43.63284
+geo:369254,Original Train,1,42.166412,20.89575
+geo:37071,Original Train,1,64.93146,28.438835
+geo:37111,Original Train,1,42.13485,-39.52841
+geo:372476,Original Train,1,64.42269,34.855156
+geo:376750,Original Train,1,58.603024,-3.8860748
+geo:38146,Original Train,1,-3.7071266,-12.324734
+geo:38147,Original Train,1,-10.480955,-11.443423
+geo:381509,Original Train,1,32.914074,22.614307
+geo:398412,Original Train,1,47.53967,21.195538
+geo:398413,Original Train,1,14.879138,4.8939714
+geo:408046,Original Train,1,-79.30061,6.8500233
+geo:410464,Original Train,1,7.188473,18.158394
+geo:410966,Original Train,1,31.264297,19.639542
+geo:412273,Original Train,1,-7.0229416,13.685968
+geo:412574,Original Train,1,17.807646,57.66367
+geo:42082,Original Train,1,-52.03428,32.60045
+geo:424720,Original Train,1,68.22758,-5.9230657
+geo:427847,Original Train,1,55.49969,19.720161
+geo:428474,Original Train,1,-33.23552,41.826805
+geo:432552,Original Train,1,49.29287,-6.0951133
+geo:433658,Original Train,1,52.89894,20.40425
+geo:439612,Original Train,1,-19.680498,23.222424
+geo:446727,Original Train,1,64.86048,2.1442108
+geo:446728,Original Train,1,32.046062,38.32312
+geo:448259,Original Train,1,-51.585587,22.557625
+geo:452052,Original Train,1,51.263824,22.566257
+geo:452054,Original Train,1,-4.4270697,16.143589
+geo:45916,Original Train,1,35.99625,-26.76927
+geo:460199,Original Train,1,15.499211,-5.9099727
+geo:461378,Original Train,1,10.16744,9.416741
+geo:470864,Original Train,1,-18.464851,-48.085236
+geo:477241,Original Train,1,21.352085,15.414912
+geo:477845,Original Train,1,58.29898,-28.888767
+geo:480073,Original Train,1,48.988537,21.353987
+geo:482268,Original Train,1,40.74299,2.9275239
+geo:488414,Original Train,1,-2.8066766,53.724667
+geo:488416,Original Train,1,37.570354,55.119816
+geo:488417,Original Train,1,62.968796,32.45215
+geo:488858,Original Train,1,57.21323,41.031483
+geo:488859,Original Train,1,-23.01437,19.265167
+geo:489481,Original Train,1,22.805227,25.214863
+geo:489960,Original Train,1,26.771358,34.02451
+geo:490764,Original Train,1,52.776806,14.215962
+geo:491467,Original Train,1,39.721058,25.365498
+geo:494840,Original Train,1,44.49672,19.692387
+geo:494841,Original Train,1,48.778572,47.997192
+geo:54301,Original Train,1,35.373623,-29.021421
+geo:64934,Original Train,1,37.18862,32.06781
+geo:6728,Original Train,1,30.760555,18.281504
+geo:74481,Original Train,1,37.349377,41.10669
+geo:76789,Original Train,1,75.73353,4.3194065
+geo:76952,Original Train,1,24.33246,27.392586
+geo:78024,Original Train,1,-3.2392852,34.65565
+geo:799,Original Train,1,12.029398,34.037254
+geo:89351,Original Train,1,40.66257,40.487064
+geo:89459,Original Train,1,-13.812282,45.938084
+geo:93193,Original Train,1,23.057241,-1.7184637
+geo:93200,Original Train,1,1.2717977,15.78083
+geo:98085,Original Train,1,60.69641,16.977161
+geo:99714,Original Train,1,73.75708,5.661857
+geo:111294,Original Train,0,-15.750915,3.6353545
+geo:111503,Original Train,0,-62.306076,23.639736
+geo:115228,Original Train,0,-47.73531,-5.7796655
+geo:116120,Original Train,0,23.598284,-18.853241
+geo:117707,Original Train,0,-1.273748,-33.15125
+geo:124130,Original Train,0,-59.721046,11.917087
+geo:124131,Original Train,0,4.759389,-18.579023
+geo:130445,Original Train,0,-19.447313,41.358955
+geo:135948,Original Train,0,22.731543,-4.3456864
+geo:147538,Original Train,0,-24.253536,-17.988476
+geo:151590,Original Train,0,-14.0112505,-28.048277
+geo:155836,Original Train,0,0.14944813,-4.7886267
+geo:160846,Original Train,0,-55.816837,-18.489164
+geo:162193,Original Train,0,7.625742,-34.236176
+geo:162204,Original Train,0,-14.536334,-30.14367
+geo:162205,Original Train,0,-22.884838,-15.630579
+geo:166606,Original Train,0,-29.509617,-26.831375
+geo:175397,Original Train,0,-20.614687,6.9445777
+geo:177970,Original Train,0,-74.26824,-16.462467
+geo:192154,Original Train,0,-29.847445,-1.6033022
+geo:197544,Original Train,0,-2.4768527,-2.0505695
+geo:203249,Original Train,0,14.87936,-32.723274
+geo:206328,Original Train,0,-18.625492,-28.658903
+geo:209422,Original Train,0,-3.1896331,-35.69042
+geo:218770,Original Train,0,-57.466854,20.111727
+geo:219398,Original Train,0,-28.319157,-50.519455
+geo:24047,Original Train,0,1.6968954,-35.036522
+geo:249231,Original Train,0,-7.2526574,-57.960995
+geo:250552,Original Train,0,-5.06469,-48.347084
+geo:25116,Original Train,0,-33.076088,-21.529684
+geo:255693,Original Train,0,21.881178,-2.5450153
+geo:261161,Original Train,0,-11.204729,6.3053555
+geo:262641,Original Train,0,-22.201532,-29.504892
+geo:263075,Original Train,0,2.4320376,-26.150772
+geo:264316,Original Train,0,12.508152,-11.152086
+geo:271629,Original Train,0,-8.429202,-31.199816
+geo:275784,Original Train,0,-10.762661,-49.478718
+geo:276807,Original Train,0,-39.812332,-19.932272
+geo:292450,Original Train,0,-37.65519,3.0473866
+geo:29485,Original Train,0,-15.153823,-16.51573
+geo:298779,Original Train,0,-17.865765,-55.372364
+geo:300388,Original Train,0,-21.00804,-22.476305
+geo:303941,Original Train,0,-39.10711,-29.296497
+geo:307111,Original Train,0,-25.177525,8.882109
+geo:307900,Original Train,0,-6.3642745,-36.9337
+geo:310341,Original Train,0,-26.250906,-20.030546
+geo:31871,Original Train,0,-17.343046,-19.525585
+geo:318840,Original Train,0,-23.637304,-2.7423415
+geo:328495,Original Train,0,-61.023365,25.394478
+geo:353238,Original Train,0,-26.75791,-6.384858
+geo:359202,Original Train,0,12.229714,-15.690726
+geo:362043,Original Train,0,54.494347,-34.1611
+geo:363658,Original Train,0,-25.143759,-27.95479
+geo:374837,Original Train,0,-67.40528,-14.602342
+geo:389371,Original Train,0,-29.51677,-39.13911
+geo:399626,Original Train,0,-23.220139,6.261644
+geo:402101,Original Train,0,-28.404587,-31.075632
+geo:40539,Original Train,0,-41.968266,8.514995
+geo:408296,Original Train,0,19.448553,-1.5577749
+geo:40915,Original Train,0,1.6105171,-49.22101
+geo:413481,Original Train,0,-75.01671,-7.913461
+geo:434399,Original Train,0,-20.948511,8.921874
+geo:436261,Original Train,0,-25.491293,-0.37046182
+geo:439481,Original Train,0,1.5838687,-31.515642
+geo:444437,Original Train,0,-8.230469,-25.36643
+geo:444439,Original Train,0,-9.061544,6.6406455
+geo:447520,Original Train,0,-44.311928,-2.0143354
+geo:450153,Original Train,0,1.12304,-0.26539254
+geo:484377,Original Train,0,-7.6938605,-27.98551
+geo:487502,Original Train,0,20.55592,-6.773558
+geo:49237,Original Train,0,-34.171036,-5.905388
+geo:497164,Original Train,0,-69.364265,-22.95814
+geo:5245,Original Train,0,56.498802,-35.973022
+geo:5247,Original Train,0,-30.019974,-4.7991543
+geo:52683,Original Train,0,-28.644123,13.396277
+geo:53030,Original Train,0,-60.603252,-8.572875
+geo:60825,Original Train,0,-25.9523,-25.546122
+geo:62196,Original Train,0,6.0005693,-23.006279
+geo:66647,Original Train,0,-0.78330874,-35.328545
+geo:71784,Original Train,0,-1.7383242,41.89227
+geo:72011,Original Train,0,-6.181686,-32.441547
+geo:72012,Original Train,0,0.09862013,-13.482817
+geo:72442,Original Train,0,-4.688581,-5.5709014
+geo:75805,Original Train,0,-80.429634,-12.443548
+geo:79233,Original Train,0,21.52461,-34.563255
+geo:85400,Original Train,0,40.069633,-17.925217
+geo:86760,Original Train,0,-48.518734,27.105242
+geo:86761,Original Train,0,-74.23225,-25.286531
+geo:95133,Original Train,0,-44.33703,-42.776566
+geo:100378,Original Train,1,62.501644,36.65994
+geo:104901,Original Train,1,61.558655,34.922195
+geo:107748,Original Train,1,-28.790571,32.47767
+geo:130443,Original Train,1,36.09675,-25.062056
+geo:14450,Original Train,1,12.162898,-7.9688535
+geo:145418,Original Train,1,35.248924,3.568877
+geo:150346,Original Train,1,-15.119374,35.203133
+geo:151588,Original Train,1,34.33409,14.878293
+geo:151676,Original Train,1,26.019207,51.191345
+geo:153504,Original Train,1,45.234528,-7.825404
+geo:153505,Original Train,1,1.6414564,-40.875874
+geo:157740,Original Train,1,31.38461,-25.640736
+geo:158645,Original Train,1,-18.99975,-45.832203
+geo:162192,Original Train,1,7.5495543,12.071608
+geo:165483,Original Train,1,39.116898,-8.37342
+geo:168013,Original Train,1,10.162355,22.324677
+geo:168014,Original Train,1,19.674026,55.631012
+geo:170880,Original Train,1,0.07902722,35.31881
+geo:175970,Original Train,1,68.97883,10.761785
+geo:175971,Original Train,1,28.320501,24.836401
+geo:180577,Original Train,1,70.69612,6.3747597
+geo:181442,Original Train,1,41.70263,19.026653
+geo:184858,Original Train,1,64.633446,23.394955
+geo:198354,Original Train,1,26.22399,7.815242
+geo:198357,Original Train,1,47.417076,12.55065
+geo:209421,Original Train,1,42.2647,-15.739883
+geo:212841,Original Train,1,-2.4823856,-39.021255
+geo:220981,Original Train,1,56.70677,-6.517417
+geo:249233,Original Train,1,1.144775,41.12288
+geo:24945,Original Train,1,2.319544,30.041925
+geo:250748,Original Train,1,46.470333,50.250904
+geo:252570,Original Train,1,60.899582,-28.585228
+geo:255692,Original Train,1,-22.148457,33.073063
+geo:258869,Original Train,1,37.311512,-28.740171
+geo:258871,Original Train,1,-6.1008806,44.938248
+geo:269664,Original Train,1,34.355312,1.7879682
+geo:280052,Original Train,1,4.7043333,-2.510803
+geo:281252,Original Train,1,3.5973861,-39.352287
+geo:284837,Original Train,1,5.78816,-32.736538
+geo:288805,Original Train,1,21.958815,33.313793
+geo:307735,Original Train,1,48.22318,6.3420305
+geo:308637,Original Train,1,18.927553,55.34106
+geo:310342,Original Train,1,18.018373,-42.994545
+geo:318839,Original Train,1,56.080883,-6.1087976
+geo:333249,Original Train,1,-19.722076,26.380846
+geo:342951,Original Train,1,20.745533,28.460882
+geo:361430,Original Train,1,57.97604,16.53243
+geo:362042,Original Train,1,19.86168,43.141033
+geo:362447,Original Train,1,3.393709,9.435245
+geo:365043,Original Train,1,57.05436,-3.3096545
+geo:392128,Original Train,1,59.877487,3.412258
+geo:402102,Original Train,1,9.8271265,5.45836
+geo:404461,Original Train,1,56.31852,13.070863
+geo:404907,Original Train,1,1.1347871,47.366985
+geo:409394,Original Train,1,31.766224,-0.96265787
+geo:412865,Original Train,1,7.9986367,-38.97001
+geo:412866,Original Train,1,-16.649794,-56.25594
+geo:419798,Original Train,1,-44.56147,-20.941528
+geo:422221,Original Train,1,-1.1051586,44.65179
+geo:422671,Original Train,1,50.092125,-33.482426
+geo:422672,Original Train,1,23.384478,-17.107517
+geo:434713,Original Train,1,8.055076,14.526194
+geo:434714,Original Train,1,73.30176,-0.14174396
+geo:43815,Original Train,1,72.03954,3.1196437
+geo:44191,Original Train,1,18.327436,48.425835
+geo:447521,Original Train,1,49.980583,-2.6318226
+geo:45265,Original Train,1,-3.963415,38.397175
+geo:458797,Original Train,1,25.571995,27.58739
+geo:461853,Original Train,1,-37.100967,35.26658
+geo:481331,Original Train,1,50.91465,7.916775
+geo:481332,Original Train,1,60.9231,24.404722
+geo:489007,Original Train,1,57.393284,5.303753
+geo:495189,Original Train,1,7.8379707,-5.764868
+geo:5246,Original Train,1,40.64253,9.473026
+geo:52684,Original Train,1,33.960655,-9.096062
+geo:52935,Original Train,1,20.882538,-22.235596
+geo:52937,Original Train,1,49.072876,10.393636
+geo:53029,Original Train,1,35.51986,56.343906
+geo:53414,Original Train,1,-49.50811,11.381011
+geo:55619,Original Train,1,25.510338,-29.510324
+geo:59507,Original Train,1,26.113842,4.333074
+geo:6439,Original Train,1,5.1305704,40.904934
+geo:68013,Original Train,1,49.134254,49.139217
+geo:72443,Original Train,1,47.359787,8.910393
+geo:72770,Original Train,1,36.975872,25.398628
+geo:74471,Original Train,1,14.15605,42.531185
+geo:84085,Original Train,1,68.48627,-0.9951721
+geo:92658,Original Train,1,44.89106,47.826923
+geo:95134,Original Train,1,46.978207,0.38382596
+geo:100668,Original Train,0,-37.586033,11.012556
+geo:111420,Original Train,0,-17.495008,5.7941804
+geo:119728,Original Train,0,-24.422922,14.321029
+geo:120959,Original Train,0,14.155155,-22.55649
+geo:134153,Original Train,0,-13.4342985,-11.546743
+geo:145450,Original Train,0,-9.143253,-6.528113
+geo:146791,Original Train,0,-30.181181,-43.993294
+geo:147794,Original Train,0,-63.94707,5.20963
+geo:148553,Original Train,0,-58.85625,-24.28411
+geo:148555,Original Train,0,8.9516735,28.352777
+geo:150418,Original Train,0,-41.344566,-31.18788
+geo:150935,Original Train,0,-42.890995,-28.12147
+geo:152406,Original Train,0,-14.757537,24.275978
+geo:153632,Original Train,0,-16.168026,-9.529668
+geo:155113,Original Train,0,-70.195076,19.494059
+geo:162224,Original Train,0,-25.282011,15.8934
+geo:162878,Original Train,0,-24.241037,-43.131237
+geo:164019,Original Train,0,-0.15262114,-18.480766
+geo:164667,Original Train,0,-54.050842,-25.581316
+geo:188991,Original Train,0,-37.85858,-23.81884
+geo:190247,Original Train,0,-70.976006,3.4308155
+geo:191064,Original Train,0,-60.28782,-6.689689
+geo:192353,Original Train,0,-61.647984,-15.429861
+geo:198130,Original Train,0,3.9266777,-54.077152
+geo:204949,Original Train,0,46.45848,10.10313
+geo:215340,Original Train,0,59.609867,-36.967922
+geo:217929,Original Train,0,-36.692627,-8.327402
+geo:218454,Original Train,0,-49.41348,-19.568861
+geo:218503,Original Train,0,-70.78405,-16.813358
+geo:222237,Original Train,0,-45.1735,-15.664797
+geo:223014,Original Train,0,-43.781265,34.95999
+geo:224087,Original Train,0,50.076862,-16.09832
+geo:224754,Original Train,0,-54.144188,-33.60355
+geo:224925,Original Train,0,-64.57847,15.719258
+geo:22555,Original Train,0,-9.289602,22.249517
+geo:226394,Original Train,0,-62.78186,-12.508797
+geo:235071,Original Train,0,-39.624905,-28.28047
+geo:235281,Original Train,0,-16.790094,-47.032146
+geo:237891,Original Train,0,-71.640366,-20.139503
+geo:239287,Original Train,0,-9.425303,-18.3751
+geo:246519,Original Train,0,-66.47516,-11.090642
+geo:248081,Original Train,0,-16.837631,19.619646
+geo:251421,Original Train,0,-13.791085,-41.235985
+geo:252770,Original Train,0,-8.629629,-9.333487
+geo:254892,Original Train,0,28.30068,-4.166414
+geo:275490,Original Train,0,18.317114,32.86163
+geo:281881,Original Train,0,-47.78914,-16.601192
+geo:284577,Original Train,0,-31.246708,-12.3231125
+geo:285714,Original Train,0,-2.359553,-22.796692
+geo:288371,Original Train,0,-45.543255,26.690023
+geo:288393,Original Train,0,-2.5731478,-5.954824
+geo:289156,Original Train,0,-77.9461,-15.568235
+geo:289157,Original Train,0,-30.203833,-48.9554
+geo:293328,Original Train,0,-74.9375,-11.410113
+geo:296466,Original Train,0,-40.845303,-40.419964
+geo:298074,Original Train,0,-54.454243,-36.299763
+geo:298259,Original Train,0,-9.370872,25.37287
+geo:301168,Original Train,0,-6.971871,-21.806448
+geo:323042,Original Train,0,58.77329,-33.97303
+geo:323043,Original Train,0,-32.73713,-8.546962
+geo:342052,Original Train,0,-19.227955,11.893841
+geo:342523,Original Train,0,-26.540775,24.773531
+geo:34301,Original Train,0,-31.12319,12.362772
+geo:344493,Original Train,0,-59.38723,7.8748183
+geo:350229,Original Train,0,-21.730143,-26.203894
+geo:350486,Original Train,0,-30.151941,5.502696
+geo:358025,Original Train,0,-46.210247,-20.83552
+geo:360101,Original Train,0,-62.98527,9.368095
+geo:365794,Original Train,0,-20.591448,15.552551
+geo:372771,Original Train,0,-63.140396,-20.381231
+geo:378672,Original Train,0,-38.748257,0.6429119
+geo:383176,Original Train,0,-44.2474,-13.424602
+geo:383394,Original Train,0,-5.0696826,11.0911045
+geo:384886,Original Train,0,-22.915415,8.579395
+geo:387661,Original Train,0,-70.238625,10.608418
+geo:39427,Original Train,0,-67.33818,5.514226
+geo:39976,Original Train,0,2.0996473,-21.745054
+geo:404381,Original Train,0,-50.833714,-37.386868
+geo:406760,Original Train,0,-6.2834444,12.840265
+geo:412635,Original Train,0,-58.888638,-21.71609
+geo:412981,Original Train,0,-55.48134,27.893661
+geo:42601,Original Train,0,-77.794655,-5.417558
+geo:427083,Original Train,0,-38.911663,32.17298
+geo:429022,Original Train,0,-34.12797,4.082432
+geo:429208,Original Train,0,-3.7026637,-20.989199
+geo:429292,Original Train,0,-40.62672,4.238704
+geo:433654,Original Train,0,13.118841,36.438953
+geo:434201,Original Train,0,-58.004425,25.060719
+geo:441120,Original Train,0,-37.827908,-10.026402
+geo:441245,Original Train,0,-37.202236,-17.290533
+geo:443099,Original Train,0,-28.16677,-14.952359
+geo:443645,Original Train,0,-13.102308,-15.204574
+geo:444424,Original Train,0,3.0812871,5.604698
+geo:445177,Original Train,0,-46.827957,16.00389
+geo:446788,Original Train,0,-1.2449353,27.80514
+geo:449674,Original Train,0,7.5507603,-10.417368
+geo:450902,Original Train,0,-54.080917,-16.064293
+geo:454289,Original Train,0,64.61248,-31.46386
+geo:455791,Original Train,0,-18.533104,-22.859013
+geo:466953,Original Train,0,-27.989672,9.543667
+geo:471193,Original Train,0,-54.314964,3.047936
+geo:474010,Original Train,0,-64.798904,-18.294851
+geo:475234,Original Train,0,-35.82948,-43.19668
+geo:477576,Original Train,0,-14.821978,-21.864775
+geo:477578,Original Train,0,62.01947,-33.73393
+geo:478946,Original Train,0,-79.122154,-22.188469
+geo:479482,Original Train,0,-15.037565,22.072935
+geo:482970,Original Train,0,-5.6000185,-46.24313
+geo:486426,Original Train,0,-33.54414,0.5859858
+geo:488909,Original Train,0,-11.4642935,4.1095967
+geo:488911,Original Train,0,-6.5181103,-2.7094882
+geo:490056,Original Train,0,-5.4971385,6.7527227
+geo:490511,Original Train,0,-32.000664,-26.20015
+geo:490817,Original Train,0,-73.061455,-6.3761415
+geo:49083,Original Train,0,-10.9137535,-21.8228
+geo:491928,Original Train,0,-46.83782,-25.28294
+geo:496638,Original Train,0,-6.0390954,-6.2634897
+geo:496847,Original Train,0,-70.03042,1.1683178
+geo:76088,Original Train,0,-12.094313,-37.256622
+geo:83988,Original Train,0,-19.545216,0.99292994
+geo:91750,Original Train,0,-66.85292,-7.4117055
+geo:94061,Original Train,0,-56.360344,-15.829203
+geo:95058,Original Train,0,-26.149689,6.5609384
+geo:97925,Original Train,0,-36.781048,18.199846
+geo:99840,Original Train,0,-54.90253,19.39393
+geo:10809,Original Train,1,65.93829,38.666832
+geo:120958,Original Train,1,68.38396,17.24642
+geo:127083,Original Train,1,23.127804,37.004852
+geo:130156,Original Train,1,76.26052,10.953398
+geo:130157,Original Train,1,61.194252,39.079742
+geo:130160,Original Train,1,9.635762,52.724487
+geo:147045,Original Train,1,41.905884,54.572166
+geo:148557,Original Train,1,39.010162,36.060383
+geo:148561,Original Train,1,37.0232,-2.0180285
+geo:150391,Original Train,1,60.094982,-30.557274
+geo:15500,Original Train,1,61.815,-25.530659
+geo:159804,Original Train,1,42.924633,30.235079
+geo:162537,Original Train,1,40.442184,21.197943
+geo:162795,Original Train,1,23.241903,45.706367
+geo:16787,Original Train,1,24.231133,42.459732
+geo:16790,Original Train,1,-53.995613,13.051087
+geo:185082,Original Train,1,60.342907,36.895546
+geo:185130,Original Train,1,39.633827,22.313383
+geo:189012,Original Train,1,37.245533,21.242344
+geo:192981,Original Train,1,42.9401,46.519558
+geo:192982,Original Train,1,55.381847,-3.469412
+geo:195190,Original Train,1,-19.68089,31.85678
+geo:195439,Original Train,1,52.655735,-9.631035
+geo:195647,Original Train,1,65.12844,-26.896883
+geo:196712,Original Train,1,-2.8077595,-24.265577
+geo:202528,Original Train,1,24.97688,7.9221287
+geo:202643,Original Train,1,57.69646,-28.541012
+geo:204800,Original Train,1,32.182503,-39.694767
+geo:209397,Original Train,1,65.598335,37.416508
+geo:214717,Original Train,1,58.9705,-25.88339
+geo:217654,Original Train,1,-16.536703,43.043713
+geo:220684,Original Train,1,14.081264,0.24156763
+geo:223013,Original Train,1,23.38614,2.7533755
+geo:224086,Original Train,1,38.236294,-26.935707
+geo:224088,Original Train,1,-4.264616,3.7385027
+geo:231923,Original Train,1,36.49412,3.89457
+geo:235243,Original Train,1,53.22036,-28.89205
+geo:235278,Original Train,1,-15.982211,-38.674175
+geo:239432,Original Train,1,-2.8050709,-15.569642
+geo:241551,Original Train,1,35.518024,-13.589441
+geo:248259,Original Train,1,8.576433,-1.139626
+geo:248260,Original Train,1,-7.736656,26.083677
+geo:249596,Original Train,1,44.37834,3.004354
+geo:249740,Original Train,1,32.9884,-18.359173
+geo:250962,Original Train,1,31.441597,14.913023
+geo:254954,Original Train,1,50.168667,-26.987043
+geo:26726,Original Train,1,5.3963003,55.952003
+geo:272460,Original Train,1,37.004444,17.746016
+geo:286492,Original Train,1,4.0334578,30.17862
+geo:289853,Original Train,1,62.303318,-2.7784874
+geo:293330,Original Train,1,5.3813114,45.768578
+geo:295957,Original Train,1,35.712486,47.232254
+geo:313182,Original Train,1,-57.04946,-6.6064825
+geo:319330,Original Train,1,54.03757,-5.878649
+geo:334188,Original Train,1,-48.459087,39.950096
+geo:334255,Original Train,1,29.555735,48.10407
+geo:341239,Original Train,1,59.960472,-19.818834
+geo:341809,Original Train,1,56.247208,35.695354
+geo:342897,Original Train,1,26.195864,0.9264073
+geo:342898,Original Train,1,54.85438,-27.10167
+geo:344150,Original Train,1,14.097641,12.974485
+geo:346525,Original Train,1,61.985554,37.299538
+geo:362608,Original Train,1,56.67471,-25.791101
+geo:366685,Original Train,1,9.922318,41.013565
+geo:366686,Original Train,1,-22.873133,-0.56019634
+geo:36900,Original Train,1,62.233986,42.84423
+geo:370129,Original Train,1,-13.926835,29.808779
+geo:371396,Original Train,1,26.825783,-39.2167
+geo:372076,Original Train,1,-45.064186,11.507149
+geo:372349,Original Train,1,74.23357,6.5640526
+geo:375987,Original Train,1,47.72683,52.01972
+geo:377683,Original Train,1,61.817657,21.082056
+geo:379137,Original Train,1,52.74,37.17372
+geo:383790,Original Train,1,33.575703,-6.2876143
+geo:384752,Original Train,1,21.043152,18.520864
+geo:384938,Original Train,1,34.34046,19.738161
+geo:395046,Original Train,1,-42.522713,15.647758
+geo:39975,Original Train,1,44.170116,10.61056
+geo:40200,Original Train,1,10.648496,-18.332188
+geo:412979,Original Train,1,17.89639,-10.901535
+geo:41605,Original Train,1,44.992596,12.736511
+geo:418660,Original Train,1,2.7412653,42.631844
+geo:422940,Original Train,1,57.276867,-9.295246
+geo:423878,Original Train,1,63.943485,13.792258
+geo:42600,Original Train,1,30.557884,8.702158
+geo:427084,Original Train,1,11.707733,-3.1664696
+geo:429207,Original Train,1,60.402966,12.862688
+geo:430534,Original Train,1,14.815745,28.581924
+geo:439668,Original Train,1,28.640886,38.987453
+geo:441117,Original Train,1,-18.1921,44.10644
+geo:441795,Original Train,1,16.483995,47.29822
+geo:446402,Original Train,1,5.5833836,36.758522
+geo:446590,Original Train,1,36.45606,15.604913
+geo:448581,Original Train,1,15.270567,-9.092014
+geo:455088,Original Train,1,-23.518372,27.900043
+geo:455183,Original Train,1,-22.182215,-13.699296
+geo:460129,Original Train,1,-14.279978,13.930795
+geo:461806,Original Train,1,44.083195,42.15007
+geo:464394,Original Train,1,36.302,-12.361559
+geo:471094,Original Train,1,26.338676,14.671861
+geo:47268,Original Train,1,51.881184,48.482452
+geo:473621,Original Train,1,59.2135,33.597847
+geo:474011,Original Train,1,20.776955,-22.6944
+geo:474765,Original Train,1,38.57111,-29.803642
+geo:475037,Original Train,1,31.824142,11.625135
+geo:477505,Original Train,1,0.6371856,-52.614048
+geo:477575,Original Train,1,10.2975855,46.033638
+geo:480829,Original Train,1,20.05743,-26.980848
+geo:485427,Original Train,1,50.386024,43.023563
+geo:486136,Original Train,1,76.63891,7.15256
+geo:495588,Original Train,1,38.068512,28.07692
+geo:495589,Original Train,1,60.404655,-21.678726
+geo:498945,Original Train,1,29.394176,-2.9723883
+geo:55745,Original Train,1,20.177393,-31.998934
+geo:55938,Original Train,1,-13.111243,-18.761656
+geo:60215,Original Train,1,-15.8352375,11.505933
+geo:77507,Original Train,1,32.643803,38.689075
+geo:77826,Original Train,1,52.713207,-39.490944
+geo:77828,Original Train,1,50.754032,21.30632
+geo:83985,Original Train,1,41.78316,-5.226284
+geo:88118,Original Train,1,43.801224,28.788486
+geo:91899,Original Train,1,32.830902,44.15744
+geo:94059,Original Train,1,44.71236,45.30181
+geo:99233,Original Train,1,37.465397,-31.799923
+geo:99860,Original Train,1,17.89431,38.171497
+geo:172598,Original Train,0,-25.452244,3.9445722
+geo:192922,Original Train,0,-77.84226,2.3746674
+geo:273308,Original Train,0,-21.299845,-19.236502
+geo:290932,Original Train,0,-10.718522,15.057404
+geo:330268,Original Train,0,-50.22378,19.906458
+geo:357872,Original Train,0,-30.519644,18.426014
+geo:367165,Original Train,0,-45.133682,28.956419
+geo:404489,Original Train,0,-44.301914,-18.485634
+geo:405375,Original Train,0,-44.254345,2.4902844
+geo:46371,Original Train,0,-41.672844,-23.665854
+geo:109434,Original Train,1,39.957764,49.063194
+geo:150774,Original Train,1,-23.036367,11.183375
+geo:216352,Original Train,1,11.248275,1.910962
+geo:257436,Original Train,1,13.966774,-12.44969
+geo:331653,Original Train,1,18.430841,10.926454
+geo:404492,Original Train,1,10.481555,-25.503763
+geo:45798,Original Train,1,44.109337,33.787025
+geo:475403,Original Train,1,64.38636,19.715143
+geo:491258,Original Train,1,56.343376,26.198881
+geo:62619,Original Train,1,29.216917,-19.96135
+otzyvru:1,Manual,1,3.5260816,2.1089737
+otzyvru:2,Manual,1,-35.305687,10.26088
+otzyvru:3,Manual,0,-18.727587,-12.698522
+otzyvru:4,Manual,0,-20.262838,4.103675
+otzyvru:5,Manual,1,-2.259332,13.172413
+otzyvru:6,Manual,0,-28.058496,-10.841302
+otzyvru:7,Manual,1,15.856518,18.570885
+otzyvru:8,Manual,1,44.57865,7.3345294
+otzyvru:9,Manual,0,-13.081425,1.9404794
+otzyvru:10,Manual,0,-11.1944475,2.4337761
+otzyvru:11,Manual,1,56.202225,-23.111835
+otzyvru:12,Manual,0,-16.562906,-7.739602
+otzyvru:13,Manual,0,-22.11015,1.5224258
+otzyvru:14,Manual,1,17.554672,15.749801
+otzyvru:15,Manual,1,-13.157904,4.290625
+otzyvru:16,Manual,0,-17.140736,-0.028321756
+otzyvru:17,Manual,1,-14.101512,7.062597
+otzyvru:18,Manual,0,-1.9763736,8.223031
+otzyvru:19,Manual,1,21.450869,2.9380388
+otzyvru:20,Manual,0,-40.553864,-16.389446
+otzyvru:21,Manual,0,-21.850883,1.7459258
+otzyvru:22,Manual,1,-13.363729,-7.265983
+otzyvru:23,Manual,0,-22.249086,-4.558409
+otzyvru:24,Manual,1,19.24248,22.498135
+otzyvru:25,Manual,0,-23.034832,2.04432
+otzyvru:26,Manual,1,-1.2144966,-28.669958
+otzyvru:27,Manual,0,-58.59435,-11.315108
+otzyvru:28,Manual,0,-16.758484,-4.236661
+otzyvru:29,Manual,1,-1.4209435,5.5729995
+otzyvru:30,Manual,1,40.3467,-15.626288
+otzyvru:31,Manual,0,-17.121311,-11.672783
+otzyvru:32,Manual,0,-26.016115,-11.498965
+otzyvru:33,Manual,0,-35.771572,-14.703988
+otzyvru:34,Manual,1,17.670582,26.29249
+otzyvru:35,Manual,1,-9.890422,-2.9785058
+otzyvru:36,Manual,1,-11.331282,28.687689
+otzyvru:37,Manual,1,-4.0995374,9.870662
+otzyvru:38,Manual,1,56.14969,-0.0620747
+otzyvru:39,Manual,1,-19.576025,-4.0951986
+otzyvru:40,Manual,0,-13.340166,1.6691643
+otzyvru:41,Manual,0,-42.658672,-7.2827926
+otzyvru:42,Manual,0,-22.155453,0.18384847
+otzyvru:43,Manual,0,-19.93049,-1.7843615
+otzyvru:44,Manual,1,0.6793401,11.922558
+otzyvru:45,Manual,0,-11.5067625,-8.573007
+otzyvru:46,Manual,0,-26.950201,-9.471645
+otzyvru:47,Manual,1,41.320408,31.54893
+otzyvru:48,Manual,1,54.696663,1.0546564
+otzyvru:49,Manual,1,14.649615,21.941986
+otzyvru:50,Manual,1,-6.7707067,4.3345857
+otzyvru:51,Manual,1,14.62694,17.200254
+otzyvru:52,Manual,0,-47.497578,-9.220047
+otzyvru:53,Manual,0,-19.712511,-12.361506
+otzyvru:54,Manual,0,-57.08418,-12.058514
+otzyvru:55,Manual,0,-18.979952,-9.143068
+otzyvru:56,Manual,0,-9.297752,1.4812338
+otzyvru:57,Manual,0,-35.3304,-19.321398
+otzyvru:58,Manual,1,16.773666,21.240433
+otzyvru:59,Manual,1,12.164291,14.242337
+otzyvru:60,Manual,1,23.94867,4.7028065
+otzyvru:61,Manual,1,-14.461635,-8.204064
+otzyvru:62,Manual,0,-14.454219,-2.567178
+otzyvru:63,Manual,1,-7.6892858,-1.4032085
+otzyvru:64,Manual,0,-19.813946,-6.579499
+otzyvru:65,Manual,0,-2.4682343,-32.56869
+otzyvru:66,Manual,1,-0.2352296,-29.341217
+otzyvru:67,Manual,1,9.22744,-33.447807
+otzyvru:68,Manual,0,-21.710424,-4.8739347
+otzyvru:69,Manual,1,44.331707,8.019996
+otzyvru:70,Manual,0,19.469643,-24.451275
+otzyvru:71,Manual,0,-12.426972,-6.3456774
+otzyvru:72,Manual,1,-20.144087,2.6045794
+otzyvru:73,Manual,0,-22.833435,-7.7129483
+otzyvru:74,Manual,1,-6.2154427,1.8528031
+otzyvru:75,Manual,0,-36.012524,19.121195
+otzyvru:76,Manual,1,1.9839644,12.443461
+otzyvru:77,Manual,0,-46.00788,-12.378303
+otzyvru:78,Manual,1,58.96882,38.76373
+otzyvru:79,Manual,1,-17.94649,-2.5600019
+otzyvru:80,Manual,0,-18.211285,-18.205368
+otzyvru:81,Manual,0,-54.087963,-10.581633
+otzyvru:82,Manual,1,5.40468,-34.108147
+otzyvru:83,Manual,1,18.024225,26.169786
+otzyvru:84,Manual,0,17.226116,22.677345
+otzyvru:85,Manual,0,-13.800807,-4.0509543
+otzyvru:86,Manual,0,-20.836168,-9.4191
+otzyvru:87,Manual,1,32.01361,-9.277918
+otzyvru:88,Manual,1,52.22671,0.7257294
+otzyvru:89,Manual,1,-8.262329,1.8734387
+otzyvru:90,Manual,0,-24.674835,-9.022524
+otzyvru:91,Manual,1,20.441347,24.364788
+otzyvru:92,Manual,1,14.203796,22.168934
+otzyvru:93,Manual,0,-1.5454822,-2.8518958
+otzyvru:94,Manual,0,-60.609562,-11.954093
+otzyvru:95,Manual,1,-14.035355,-1.3794017
+otzyvru:96,Manual,0,-10.558921,0.8174458
+otzyvru:97,Manual,1,-15.470985,-1.1581774
+otzyvru:98,Manual,1,-9.518147,2.8358867
+otzyvru:99,Manual,1,25.94376,18.256779
+otzyvru:100,Manual,0,-40.89954,-7.2329826
+otzyvru:101,Manual,0,-4.8180013,22.259254
+otzyvru:102,Manual,0,-25.076656,-31.207684
+otzyvru:103,Manual,0,-16.492973,-14.814136
+otzyvru:104,Manual,1,22.358278,19.595364
+otzyvru:105,Manual,1,22.222324,13.806604
+otzyvru:106,Manual,1,-24.814478,10.463315
+otzyvru:107,Manual,0,-59.27642,-11.366118
+otzyvru:108,Manual,0,-48.372227,-9.94154
+otzyvru:109,Manual,1,-1.2972869,7.486257
+otzyvru:110,Manual,1,53.478325,0.5908071
+otzyvru:111,Manual,0,-58.15842,-13.247028
+otzyvru:112,Manual,0,-10.909174,3.4250844
+otzyvru:113,Manual,0,-12.831151,-8.040736
+otzyvru:114,Manual,1,-11.012902,-0.5479914
+otzyvru:115,Manual,0,-19.043175,-10.434602
+otzyvru:116,Manual,0,-21.455044,-2.4643743
+otzyvru:117,Manual,1,-4.9373174,-0.03317924
+otzyvru:118,Manual,1,-13.387545,-2.1386828
+otzyvru:119,Manual,1,-16.216908,-3.292766
+otzyvru:120,Manual,0,-9.059763,-0.33874938
+otzyvru:121,Manual,1,20.629753,-5.0146885
+otzyvru:122,Manual,1,14.920216,17.342093
+otzyvru:123,Manual,1,13.8265915,19.876467
+otzyvru:124,Manual,0,-3.6786122,-28.575771
+otzyvru:125,Manual,0,-39.264744,-15.572838
+otzyvru:126,Manual,0,-2.9205196,-31.645378
+otzyvru:127,Manual,0,-38.989513,-14.304777
+otzyvru:128,Manual,1,42.208607,7.7743864
+otzyvru:129,Manual,0,-20.470123,-6.7971506
+otzyvru:130,Manual,1,-14.375568,6.5909605
+otzyvru:131,Manual,0,-28.304325,-12.051327
+otzyvru:132,Manual,1,31.755384,37.016026
+otzyvru:133,Manual,1,41.94071,8.292853
+otzyvru:134,Manual,0,-14.349451,-5.5075054
+otzyvru:135,Manual,0,-40.799667,-26.13113
+otzyvru:136,Manual,1,25.983677,-7.305195
+otzyvru:137,Manual,1,49.70511,-10.707162
+otzyvru:138,Manual,0,-7.9211783,3.2814736
+otzyvru:139,Manual,0,-23.101505,-8.380916
+otzyvru:140,Manual,1,0.42576465,7.4262223
+otzyvru:141,Manual,1,74.03366,0.61922807
+otzyvru:142,Manual,0,-42.993813,-15.815158
+otzyvru:143,Manual,1,-2.9420688,10.19439
+otzyvru:144,Manual,0,-19.008316,-1.0282183
+otzyvru:145,Manual,0,-20.533428,-9.574369
+otzyvru:146,Manual,1,12.592958,12.652118
+otzyvru:147,Manual,0,-13.159936,-3.7918987
+otzyvru:148,Manual,1,-23.403557,-10.288046
+otzyvru:149,Manual,0,-18.894373,-13.406942
+otzyvru:150,Manual,1,-8.712698,-5.0702553
+otzyvru:151,Manual,0,-40.868782,-15.101161
+otzyvru:152,Manual,0,-2.5388222,-28.451889
+otzyvru:153,Manual,0,-15.463223,-5.659657
+otzyvru:154,Manual,1,24.54206,-1.5340754
+otzyvru:155,Manual,1,56.23223,-28.460989
+otzyvru:156,Manual,1,18.339676,17.679888
+otzyvru:157,Manual,0,-38.650787,-15.086055
+otzyvru:158,Manual,0,-13.362182,0.4907031
+otzyvru:159,Manual,0,-54.636135,-11.397848
+otzyvru:160,Manual,1,-1.2023103,-26.858948
+otzyvru:161,Manual,1,18.439096,22.196157
+otzyvru:162,Manual,1,-18.097408,-2.2904804
+otzyvru:163,Manual,1,13.628659,18.425856
+otzyvru:164,Manual,1,47.761692,14.135958
+otzyvru:165,Manual,1,-0.22676772,10.77187
+otzyvru:166,Manual,0,-5.253715,-29.372995
+otzyvru:167,Manual,0,-15.8351,-6.121256
+otzyvru:168,Manual,0,-21.425743,-2.9808164
+otzyvru:169,Manual,0,-43.558247,-7.0309114
+otzyvru:170,Manual,1,-4.464109,-29.869322
+otzyvru:171,Manual,1,20.062157,21.701132
+otzyvru:172,Manual,0,-23.571224,-9.28826
+otzyvru:173,Manual,0,-11.669861,-3.9825828
+otzyvru:174,Manual,1,-7.617072,-0.058512375
+otzyvru:175,Manual,1,-9.191764,5.744013
+otzyvru:176,Manual,0,2.391557,-52.04206
+otzyvru:177,Manual,1,-38.000473,7.836086
+otzyvru:178,Manual,0,-57.553314,-14.430402
+otzyvru:179,Manual,0,-11.140219,0.89645296
+otzyvru:180,Manual,1,-12.149965,-1.9671453
+otzyvru:181,Manual,1,-4.497974,-27.487904
+otzyvru:182,Manual,0,-41.760654,-8.077686
+otzyvru:183,Manual,1,49.20153,8.34798
+otzyvru:184,Manual,0,-27.110495,-10.568698
+otzyvru:185,Manual,0,-48.980732,-8.04229
+otzyvru:186,Manual,1,21.183271,21.64142
+otzyvru:187,Manual,0,-37.002964,-12.680884
+otzyvru:188,Manual,1,75.93183,9.601907
+otzyvru:189,Manual,1,-38.855217,11.887678
+otzyvru:190,Manual,1,0.24293742,-32.730167
+otzyvru:191,Manual,0,-46.27897,-11.128448
+otzyvru:192,Manual,0,-57.526825,-10.360884
+otzyvru:193,Manual,0,39.271908,-17.035406
+otzyvru:194,Manual,0,-17.971039,-0.2252375
+otzyvru:195,Manual,1,7.432315,2.2855594
+otzyvru:196,Manual,1,18.423384,20.912914
+otzyvru:197,Manual,1,-7.9712715,32.00143
+otzyvru:198,Manual,0,-46.091133,-9.902869
+otzyvru:199,Manual,0,-23.692158,-5.753823
+otzyvru:200,Manual,1,1.155689,6.47329
+synthetic:a6d3a13bff787d5417ef9648,Synonym,0,-40.62662,4.2382708
+synthetic:0afc5f3a14eba2c1fd6b422d,Synonym,0,-47.768414,-16.585611
+synthetic:b47c69266480954b3fd52519,Synonym,0,-70.80598,-16.827028
+synthetic:2d2bbfba55c8b9dfd5b50036,Synonym,1,64.05358,13.622474
+synthetic:4017fa56899b2cbfd1ba57c5,Synonym,0,-74.248,-25.299984
+synthetic:879ac114a9af2f02aadaba07,Synonym,1,75.44619,4.2560573
+synthetic:83215903a9c7537b843a9265,Synonym,0,-12.102931,-37.25204
+synthetic:79b3a0b9cd4911aab215456a,Synonym,1,64.81953,23.510647
+synthetic:e694251aaf6a0efd005ce4f1,Synonym,1,-4.076123,38.105675
+synthetic:8635d01b772e6171e3b1cacf,Synonym,0,-52.5153,-21.36771
+synthetic:b5f1cd5c574ee8d4dc26e158,Synonym,1,7.6986,-5.8971753
+synthetic:6d1cf4336ef07e731a4af5a6,Synonym,1,-39.862354,-42.87828
+synthetic:6d544f10b6879fa1fdbbb876,Synonym,0,-40.716343,-40.432156
+synthetic:148c2ee5e6451a079e1f82fc,Synonym,0,-13.63296,-11.388969
+synthetic:c68851a7fd8371f03c4dfffb,Synonym,0,-59.7372,-17.589315
+synthetic:45fcf7b17fdfc3f103cae754,Synonym,1,73.322174,-0.1206527
+synthetic:fef9fd9d1ad51d34ff5951a3,Synonym,0,-23.211979,6.263007
+synthetic:bfacf071b37a307ef877d7a4,Synonym,0,4.7243404,-18.599356
+synthetic:6384d2ff45c760778af8b853,Synonym,1,38.689957,-8.42431
+synthetic:b04bee362049b657f68ee5da,Synonym,1,-53.764366,13.293672
+synthetic:2e1d20aaca788abb034b231f,Synonym,0,-17.660706,-55.133713
+synthetic:55ac7f138ab0635f96e73652,Synonym,1,61.235497,17.13578
+synthetic:a41c1ad54665b1374279b2d7,Synonym,0,-54.08341,-16.070547
+synthetic:153d931c918af3849f655783,Synonym,1,0.57359457,47.58736
+synthetic:b25c4ee8502fe82ad072a7a4,Synonym,1,3.3283985,9.183386
+synthetic:3989d33e2714842f5483841f,Synonym,0,-13.240449,17.710997
+synthetic:393f50394503d8714a2f7fca,Synonym,1,64.466995,19.661575
+synthetic:8d1796e3a3f9290ace008e63,Synonym,1,7.68298,12.029545
+synthetic:15a2122655e50cd9727b6b6f,Synonym,0,1.6835179,-35.029926
+synthetic:2a56ef4e31760fd608495664,Synonym,0,-42.862816,-28.09833
+synthetic:de0c872cfa618e67ad8ff15c,Synonym,1,66.43407,-5.948025
+synthetic:d87e87f0d0bec5d28492e1c6,Synonym,1,42.002712,54.575703
+synthetic:5d7cbc8b4dcd21e656a90e10,Synonym,0,-6.039632,-6.2622485
+synthetic:facab95e9b18f4bfe3eac950,Synonym,1,33.940243,-9.038915
+synthetic:4d7b418b72006ed33e1899e7,Synonym,1,57.247738,41.02267
+synthetic:0fed845e2fe5c37b429083a5,Synonym,1,0.34335515,-52.845844
+synthetic:bf114a818666dbd8f0cd0433,Synonym,0,-7.6935954,-27.988152
+synthetic:5db617d05c767d8a956c9399,Synonym,0,-30.022018,-4.8001657
+synthetic:8aab6a93bcbd13d8e4e53e49,Synonym,1,69.05208,10.689084
+synthetic:72656200c82ce0dee594443f,Synonym,1,37.210552,25.400919
+synthetic:fe47c7a17db5363d26571b20,Synonym,1,51.477627,48.484264
+synthetic:0a3296efc180d64d55c2cd74,Synonym,1,23.05251,24.704403
+synthetic:00336858fb37831401757395,Synonym,1,2.7089393,-9.857079
+synthetic:b1050b8266975456051c25af,Synonym,1,20.705544,28.509798
+synthetic:aeec4eea1d64fd300bec0a1a,Synonym,1,0.083786376,35.320145
+synthetic:cb22623ec86723cc1e43a916,Synonym,1,-20.00939,23.182106
+synthetic:7be327683e9a4f8507cc23d3,Synonym,1,32.839703,4.1369886
+synthetic:e9596cbc49c7b3881d3487ed,Synonym,1,64.2323,-9.223273
+synthetic:c0f5fd1980d336315dde7da9,Synonym,0,-53.845684,-7.349122
+synthetic:b20eee46e639bb598f57a79b,Synonym,0,-29.8852,-22.290752
+synthetic:54cdeb039e0257be6bec1b60,Synonym,0,-36.776722,18.192286
+synthetic:b1c561d0c7b276dd02278de2,Synonym,1,68.79068,-1.0652138
+synthetic:8a6ed1a319b863b653878f48,Synonym,1,39.638046,22.019512
+synthetic:fcb07a15d23e6dfcd559444a,Synonym,1,1.2334309,16.030193
+synthetic:e4b06d10fca012f6a5098ccb,Synonym,0,7.5510707,-10.418756
+synthetic:17e5a1f2070afa313c24aba1,Synonym,0,1.5776502,-31.518505
+synthetic:506070caaab288218ea4f482,Synonym,0,-59.40553,7.860984
+synthetic:0d96679601a198dafbf175b2,Synonym,0,-28.888481,37.807983
+synthetic:8adbcb0c300d3cc8467291fb,Synonym,1,47.69839,51.924946
+synthetic:75b16f16f5c8dca760c7adf4,Synonym,1,-51.76054,32.554165
+synthetic:5f5636f68619e22170095dbf,Synonym,0,5.994273,-22.996794
+synthetic:475c8abb9d0dc46677d824b0,Synonym,1,-57.021347,-6.9131646
+synthetic:7c5ff2661c6cd22a15f42a46,Synonym,1,10.1982975,9.437722
+synthetic:92bc56d5056fa740e83ee6e7,Synonym,0,-39.623978,-28.284477
+synthetic:104cdcc430d89d26aba0ae1f,Synonym,0,-36.139893,25.956589
+synthetic:5cc4746dfd4260a7395c572d,Synonym,0,33.201645,-30.60308
+synthetic:bf84b84951d3ef4dbee4000f,Synonym,1,-4.6656733,16.096075
+synthetic:ea1528a8de141f0d6e79f3e2,Synonym,1,5.13866,45.84126
+synthetic:b9086a813da0b78c14850835,Synonym,1,42.83569,30.12641
+synthetic:988d8afb90f6d532b2e10666,Synonym,1,59.841938,3.4043043
+synthetic:f9490095a00425e09ad97b7d,Synonym,1,26.306725,8.171256
+synthetic:165119ed53f7500a540219bb,Synonym,0,-22.784666,-33.48969
+synthetic:6576eac15e9ada95543b7c4a,Synonym,1,-18.9895,-45.823887
+synthetic:86751f4d4f012448e9fcf1af,Synonym,1,-1.2971936,45.046997
+synthetic:1d30ed0d21666bb88af7f92b,Synonym,0,-2.5060449,-45.40093
+synthetic:797d3905521ff845eda4902d,Synonym,0,61.639633,-33.805244
+synthetic:75d489732f6fd161e7df50d7,Synonym,1,-48.597412,2.1185296
+synthetic:3eee6cb61cf4fb0175e50306,Synonym,1,49.49615,-5.7849164
+synthetic:4c38a779a9c1bf9c94ccaecd,Synonym,0,-26.148352,6.55944
+synthetic:e2dba5846c028bc02ac08760,Synonym,0,-19.068401,11.691017
+synthetic:509f08f7733177a4a495f455,Synonym,1,64.86636,2.1531444
+synthetic:96b4cbb5dea73831b6085fd5,Synonym,0,-33.55647,0.5594895
+synthetic:19ed5fa7697cee869cd4fc50,Synonym,0,-25.45127,3.9445348
+synthetic:83141c7847f41a84a8e2010c,Synonym,1,34.153824,56.51321
+synthetic:9ad306a21eb3e5ec690883b9,Synonym,0,-65.6583,-25.605951
+synthetic:96822c3011814cca91e7200a,Synonym,1,42.096165,-16.092373
+synthetic:f21eada6cbbab12726c2e520,Synonym,1,-50.89968,7.7543535
+synthetic:5df37d65875cc53b401911f7,Synonym,0,-36.308083,-35.95955
+synthetic:a3acf487b31419c450eb9924,Synonym,0,58.766617,-33.9373
+synthetic:80dadd324b293cb637e48f19,Synonym,0,-52.847256,-0.14812022
+synthetic:c6f4d3c6f205d04aa4f16134,Synonym,0,-62.89194,-4.0764904
+synthetic:d3cdce546057226b9a2896ee,Synonym,1,-13.970838,45.74173
+synthetic:aac2c8335622cb8a90645ec4,Synonym,1,58.61549,-18.801258
+synthetic:68c2cee5df49fafc1c863279,Synonym,0,-46.570587,-36.35676
+synthetic:b1ab2ff36c0a121c6a66c7b1,Synonym,1,29.65399,48.211315
+synthetic:8a3b7b7ccc7eec501150d571,Synonym,0,-51.92949,-4.304304
+synthetic:e248702d3a35b8d4254192c6,Synonym,0,53.127922,-13.411865
+synthetic:729ed69844b03605ddde3acf,Synonym,0,-80.41658,-12.185182
+synthetic:41d4f2f3aeb820def40a775c,Synonym,0,-45.61443,26.679367
+synthetic:c648643596a8c04fad348dd2,Synonym,0,-13.853639,-41.18066
+synthetic:3f4fe75dee33620b8fb01428,Synonym,1,-19.56302,26.108425
+synthetic:b351d6600f7dba1ee4d1aa8a,Synonym,1,32.716507,22.35928
+synthetic:29f458df6d915b3aefc40be5,Synonym,0,-78.914955,-22.013914
+synthetic:8d09c10ec7efe270231eecd2,Synonym,0,-0.8440075,-8.770802
+synthetic:f2a3b5d232c569cd52e20f84,Synonym,0,-16.437712,-33.93776
+synthetic:8bee3ba051b943275d6710a0,Synonym,1,10.47955,-25.499905
+synthetic:097728f15bce554e5e42775f,Synonym,0,20.56041,-6.7586102
+synthetic:56c3ae6317d72384f52e071f,Synonym,1,23.37771,2.7188828
+synthetic:554b0cf85a84274079c47ebb,Synonym,1,-51.58602,22.555927
+synthetic:d63a1ade5f9d47ca60f3b34f,Synonym,0,-0.16127247,-18.486422
+synthetic:8a1291f08c6863d850f793de,Synonym,0,-74.92711,-11.521758
+synthetic:11e61ce53ad493fbb9da898d,Synonym,1,41.509743,-12.639613
+synthetic:6b3e4745c92868b8fe591fda,Synonym,0,-28.065666,9.686836
+synthetic:0d928df37dd270ae6d2adbb8,Synonym,1,-2.5915694,53.728897
+synthetic:454149596cf8dc27a33abf72,Synonym,0,-30.214752,-18.062908
+synthetic:6d5ace94f884518d0c58836e,Synonym,1,9.821607,5.453262
+synthetic:0d07d741a43f7d7aeb710400,Synonym,0,-28.04959,-50.802326
+synthetic:0267ffe2d10b1978150de33e,Synonym,1,14.081239,0.24148637
+synthetic:07245f987bd58d5c3a9b0c2b,Synonym,0,-60.822018,20.926897
+synthetic:710a738123c924c1e0f9c43c,Synonym,0,8.944725,28.35563
+synthetic:888226cbc5992a0311aaf800,Synonym,1,59.813232,43.68024
+synthetic:daecf283baa53944867dee14,Synonym,0,-50.00188,19.674414
+synthetic:232a113ac50c22aa92393c45,Synonym,1,12.153764,-7.957448
+synthetic:8d46883cd51bce9e10048b94,Synonym,1,-47.996883,21.052132
+synthetic:9a79228f5be788ee0aea9cec,Synonym,0,-44.081654,-3.2384748
+synthetic:02d3475d29cfd1b4717814ee,Synonym,0,-70.1942,19.494278
+synthetic:e5409870f1e6f2f9f82cc67a,Synonym,0,-61.64109,-15.44701
+synthetic:2acab09bb0ddf759aa5e09a6,Synonym,0,-53.995647,6.4639306
+synthetic:b387a2fc619f82777fe9d6bc,Synonym,1,31.206585,-25.689629
+synthetic:d5a38c18b66348fd5ae0debc,Synonym,1,25.727789,50.989605
+synthetic:04ab72e927c6da1790fc27e8,Synonym,1,-3.2913585,34.639805
+synthetic:314a1708c71e5be7cdc656da,Synonym,1,25.62898,-35.580624
+synthetic:a13f2d1e31f9ad992718b1f7,Synonym,1,40.43886,9.535094
+synthetic:3aa0fa3fbab411f9566c8a02,Synonym,0,-69.78156,1.4232634
+synthetic:c4adb89d67892fb51e7f96ae,Synonym,1,60.042233,9.988513
+synthetic:3b10df240c4b2a285267b2f7,Synonym,0,-36.013176,-27.05139
+synthetic:cb0037ac88a3f7e0f1fe1215,Synonym,0,4.057428,-14.118046
+synthetic:7554ec307c7d450a721377a4,Synonym,1,46.394623,21.192364
+synthetic:1521163fcf0434fc725e7c63,Synonym,1,33.08494,43.997494
+synthetic:64c52bb0a87e00ff186c4a9c,Synonym,0,-12.839411,-25.201195
+synthetic:9bdcb39def19fd316bcf9228,Synonym,1,73.49174,9.103032
+synthetic:cde2c2df1c05db0e2ab78dfb,Synonym,1,50.449528,4.629613
+synthetic:d062abe8084158c28299d9d0,Synonym,0,-59.32066,11.765241
+synthetic:07a5b54b135295504f294180,Synonym,0,11.737778,-43.93483
+synthetic:aa2c3f6647eb16d17081bf36,Synonym,1,44.12141,33.84133
+synthetic:73f916a4055962c42aedd601,Synonym,1,47.953114,-12.235703
+synthetic:272e7d8ea414c29317f84757,Synonym,1,5.1358523,40.904152
+synthetic:1032d600882617cc098e5be7,Synonym,1,25.64018,-33.77627
+synthetic:a11094395c2d1bdf173ee590,Synonym,0,-37.85667,-23.816639
+synthetic:be66bb6bf224b22d7d31e031,Synonym,1,11.694211,-3.1626124
+synthetic:b73e596092aca7ce9ae5345b,Synonym,1,37.283527,-28.783854
+synthetic:9c56ad89001ac44324edba80,Synonym,1,-36.97844,35.02325
+synthetic:efc006b37545d359a5048224,Synonym,1,37.37807,41.12009
+synthetic:af40ebcc4448bcaa3bcd6b9c,Synonym,0,-31.228294,-12.382526
+synthetic:e6f668649339d11946cfe65a,Synonym,0,-5.113262,-48.547203
+synthetic:141588745aa24c83f7e882b7,Synonym,0,0.31874302,-4.9743986
+synthetic:4bbb9dc99e69924e4e9cabd3,Synonym,1,7.7390046,-38.903667
+synthetic:8b7fa68e7d19de9832ea1b72,Synonym,1,53.38414,-3.0176122
+synthetic:4c88f22cb12b015cbd2801bc,Synonym,1,9.878549,52.834263
+synthetic:ad309624291d30699e39f594,Synonym,0,-25.425455,-0.6566191
+synthetic:255d860cb9c22de1b5aa0fe0,Synonym,1,75.88691,10.648198
+synthetic:455918df4dcd7ea59266ace4,Synonym,0,-28.671127,13.081956
+synthetic:37d8b3c755d6477dcd118267,Synonym,0,-29.496496,19.439018
+synthetic:a2038fea08e711bf87189c87,Synonym,1,28.738728,39.097694
+synthetic:a7864a455dcbd6f218663c81,Synonym,0,-70.11026,10.359714
+synthetic:a355ddda3efe64f260b6d434,Synonym,1,29.20154,-19.976768
+synthetic:d582327b66ff04c2bfd41548,Synonym,1,57.470146,19.14121
+synthetic:9f24b552a1e8db052250b43d,Synonym,1,3.5999162,18.314259
+synthetic:d6ede007434063d4b9df2e5b,Synonym,0,-31.000462,12.555308
+synthetic:e5e9280d8c7d61c2a963503f,Synonym,1,48.430077,15.691027
+synthetic:c86dd6d2d486a4857a882c28,Synonym,0,-39.16965,-50.77952
+synthetic:2f32baf479a40f863879273d,Synonym,0,-16.88234,-26.267488
+synthetic:833dcb9904d9e53a31cad72b,Synonym,1,32.172096,-39.69776
+synthetic:eb38d884fd683600ffe1bca7,Synonym,1,40.780727,40.44852
+synthetic:c8f0d11eebafa9f0a08ce77b,Synonym,0,-30.381353,5.4883137
+synthetic:77e719184005890e25631ebb,Synonym,1,-79.30228,6.854733
+synthetic:16d6ef39fdb38a31a4e070ff,Synonym,1,42.9899,46.569603
+synthetic:6ab45daf26c1e2d6aa075efc,Synonym,0,-47.10584,16.041359
+synthetic:66c846160c21061546c8ccd3,Synonym,0,14.025488,-22.344141
+synthetic:bb4dd07b76e716b71c517f7f,Synonym,1,14.753218,28.608072
+synthetic:1f8b26cc58f42726a486ff84,Synonym,1,58.509018,-3.962938
+synthetic:f204bb6342a9e98afc79292e,Synonym,0,-77.83778,2.3705475
+synthetic:a1d8d94b12b4c71eaa932398,Synonym,0,-10.404717,-43.52248
+synthetic:9d60b7d1c787e890ba1d2778,Synonym,1,60.445087,-21.838625
+synthetic:b0f39fb4a9d98f89cb41cf6a,Synonym,0,-58.00529,25.094807
+synthetic:11407505a111d0924d0dd4b8,Synonym,1,61.939873,21.091646
+synthetic:21ef0d99266b475cd5bc2875,Synonym,1,59.817257,40.464436
+synthetic:345fb36bf07843bcd46a0c7b,Synonym,0,6.369404,-28.072758
+synthetic:5f679641928cbeb44116e1f4,Synonym,1,37.116493,-2.1040063
+synthetic:11e1090125f30c0be796b3bd,Synonym,0,-59.671272,-1.9528258
+synthetic:b59c0e851d6d39e941e470ae,Synonym,1,68.472015,17.407108
+synthetic:c741daf8537d30fafd74b1d2,Synonym,1,41.994835,25.615747
+synthetic:9978111a1e284b3054c2c701,Synonym,1,-49.507404,11.379836
+synthetic:eb33a991fb37f5a0af1ff755,Synonym,1,52.741577,37.171837
+synthetic:77db63f28ff81c5a70f37fea,Synonym,0,-46.48602,6.1441264
+synthetic:d727409abeeb756706323d34,Synonym,0,-34.87193,14.982758
+synthetic:565bb36986f8bc6e60a381bd,Synonym,1,17.80114,57.675293
+synthetic:cde93c2347f087f08aa715c1,Synonym,0,28.372374,-16.216806
+synthetic:f57d423417ba29cb785b83e8,Synonym,1,37.455856,-31.74181
+synthetic:49cb63ae12fc2f2e71f0b430,Synonym,1,26.833883,-39.222507
+synthetic:4c6b2864aa769c91635f3f5c,Synonym,0,-19.540504,0.98885715
+synthetic:27c5d1c7fe3479bf78b0f5f1,Synonym,0,-56.287075,-1.4360756
+synthetic:8fbac13dce59ab0cdfe725fd,Synonym,1,65.12526,-26.897078
+synthetic:523895eb1a6a6a744e824d03,Synonym,0,-5.3705316,11.066603
+synthetic:835881910171ad5754ea4d2a,Synonym,1,26.07432,4.3402977
+synthetic:56a0d30252af8c0e3246d5bc,Synonym,1,61.455048,-25.785988
+synthetic:3d391ffe51b1ff236f7f154a,Synonym,1,-23.035454,11.180032
+synthetic:e2a0e7781b9ac283855b36b3,Synonym,1,35.70624,47.226612
+synthetic:0854a673936e1e9911497bde,Synonym,0,-50.889107,-37.49709
+synthetic:0b19c5b19afe51f65dc7f2fa,Synonym,1,7.190317,18.16304
+synthetic:2fb34a331115200f6eb39f15,Synonym,1,-13.9967785,29.840755
+synthetic:d2968186fac037b067591e0e,Synonym,1,39.89103,14.554353
+synthetic:520336ceb1b4239af73ce4cf,Synonym,0,40.07118,-17.921915
+synthetic:b74f2ab4c33e07c227ec3013,Synonym,0,-38.759155,-5.6376324
+synthetic:b224d9b73ce16e22dce42e78,Synonym,0,-6.911253,32.49743
+synthetic:3cdbe7f36ef1b777690951e3,Synonym,0,-50.648464,-12.966021
+synthetic:da9d431ef0922f6afea490e1,Synonym,0,-20.4779,6.902083
+synthetic:35d8ac9f178a9db4dcabef9d,Synonym,1,23.17967,37.413006
+synthetic:311b718e02f5e0a41417fc3e,Synonym,1,52.64611,-9.635676
+synthetic:4f1a110c1b5cb4fcbffbdf43,Synonym,1,21.943125,33.328957
+synthetic:6e52d3f248e82c600b1fbf10,Synonym,1,59.771633,31.769619
+synthetic:2e4615a9eaa118bf554793a9,Synonym,1,-42.558483,15.658356
+synthetic:8855dc4bc5e9f9760f720ac9,Synonym,1,32.814888,30.774626
+synthetic:c8bc4a220fe7c6ad940fee31,Synonym,0,-6.2053823,-36.652966
+synthetic:983064288030e3b58533c68c,Synonym,0,-24.308851,-42.860153
+synthetic:354ef3bd2b09e24a69832c40,Synonym,0,-22.74133,-15.45242
+synthetic:55496d59f6d18d0fdd724ffa,Synonym,0,-28.502647,-30.756199
+synthetic:757e101a1ddbc806513b655c,Synonym,1,-33.643818,-30.07663
+synthetic:0c9e44d8445e6a4bbefc7397,Synonym,1,-14.283868,13.928547
+synthetic:ac54339c4d785d4b5a2a9085,Synonym,1,43.503826,28.547457
+synthetic:c54c9bb41d312a8058bd7393,Synonym,0,-29.504961,-39.12859
+synthetic:ea44cd397ce7a00aa7b63f66,Synonym,0,-60.63603,2.075571
+synthetic:6a1054eeb203f36d0bfad021,Synonym,1,12.064171,34.145805
+synthetic:db94242afb7708c4f4e1ebbb,Synonym,1,59.308163,33.77874
+synthetic:3f78c2a4a957d8960beef855,Synonym,1,23.913654,22.79317
+synthetic:448888b69aad67578ec4694f,Synonym,1,16.481731,47.281693
+synthetic:7b1693ca2c1e6fda1b539da9,Synonym,0,-21.260122,-19.24583
+synthetic:787c72d16090c99ed0ebce4f,Synonym,1,35.6531,7.500327
+synthetic:95d2f2c59b49f32d8ad455fe,Synonym,1,21.005903,18.607101
+synthetic:de7574b7f946a688b20a3ddd,Synonym,1,55.2447,-31.560713
+synthetic:cce17527b3a2cef0b4072d83,Synonym,0,-67.38122,-14.600604
+synthetic:2a752265c56d845485e089c9,Synonym,0,-19.436121,41.373814
+synthetic:d00c67be0a60e7b478eeff05,Synonym,0,-25.950773,-25.546604
+synthetic:e5aa5895740ee598f7f55a15,Synonym,1,-28.789616,32.47757
+synthetic:171cb6da09be8c2a2eb353b0,Synonym,1,49.140762,18.977316
+synthetic:151d08834d52892be6f0ef08,Synonym,1,-2.8034997,-15.564902
+synthetic:87af7654986adac6663e7d57,Synonym,1,62.68188,37.36619
+synthetic:ec9f92d16fa4cdd2dae555fe,Synonym,1,13.412008,7.981068
+synthetic:67b7a55c88f705141e355b8a,Synonym,0,-6.8840504,-57.95795
+synthetic:6ded51d7db7ebd17814a70c4,Synonym,1,47.392487,12.525547
+synthetic:e4070a228f3b350d524063f2,Synonym,1,27.89441,24.847075
+synthetic:fcfa949a808228f4519903d6,Synonym,0,-77.87984,-15.205418
+synthetic:582a7cd8098934e285ac6ff7,Synonym,1,25.10128,20.761227
+synthetic:ab2cb79a5260afa0bc5d2cad,Synonym,0,-41.65998,-23.692802
+synthetic:0dc83099eae25384182bcd73,Synonym,1,70.72224,6.623189
+synthetic:c140fa348657ac0ef32eba3a,Synonym,0,-30.431044,-43.803936
+synthetic:1bc190fbd29b5b8a34bae9b8,Synonym,0,-17.072292,19.566177
+synthetic:584536996d34b123a343477c,Synonym,0,46.505108,10.127682
+synthetic:2ba463a4d1dc1cb41e782292,Synonym,1,62.462334,42.87152
+synthetic:489becafe2d911ed937492a3,Synonym,1,60.943413,24.63377
+synthetic:5ca8f0860d936f63d4b9fffb,Synonym,0,19.531727,-1.6513034
+synthetic:61d7a72bcd1b5f724e8cdb91,Synonym,1,3.5779912,-39.388298
+synthetic:edfd84cfe1472529ee3312fb,Synonym,0,-20.588413,15.549421
+synthetic:5cec558c06e053c62694398f,Synonym,1,17.589457,51.4051
+synthetic:84c590b11b6911fc280ccba7,Synonym,0,17.297005,-16.260872
+synthetic:066b53982fe9db0a842f4c9b,Synonym,1,27.477617,-41.95821
+synthetic:f9791a4bf0b05ccbe9c27dee,Synonym,1,59.98382,36.602573
+synthetic:b412c44a0cef82e112e899c0,Synonym,0,-49.833157,-32.904415
+synthetic:cc97e1258773d576858549c2,Synonym,0,-66.77656,-6.9741983
+synthetic:21189ffae4c1e9b719f75c2a,Synonym,0,-21.728891,-26.196802
+synthetic:a455e7f8306a371b80725312,Synonym,0,-73.20606,-2.786496
+synthetic:a536643c87625623a83ce392,Synonym,1,-28.403559,2.306983
+synthetic:9164ee2b7074b01ee693a685,Synonym,0,-8.962171,35.534584
+synthetic:0a60c4e1ca3fc597eb4369ed,Synonym,1,60.83027,-28.73436
+synthetic:0bb987a7e925232c1fa7b8cb,Synonym,0,-63.135902,-10.036943
+synthetic:0fa6d9fd027ed182fc93692e,Synonym,0,13.892203,-51.13017
+synthetic:3edc591bef6689de38989dd5,Synonym,0,-17.781797,-38.218094
+synthetic:bb32dc158d17a931332003d6,Synonym,0,-37.58448,11.008665
+synthetic:284dc5b78861e9ac122b09b4,Synonym,0,-41.9553,8.502886
+synthetic:e2353f0f433387991fb5d427,Synonym,1,45.025482,-7.9416137
+synthetic:de6af441030a210a9ca87811,Synonym,0,-63.137726,-20.384266
+synthetic:08199b8a03464a79309bf63a,Synonym,0,-77.78045,-5.423687
+synthetic:cb64de6c30429d70695e7ec4,Synonym,0,18.231207,32.928688
+synthetic:9faa821e1aeeccdaaadd5e7b,Synonym,1,57.295498,-9.392999
+synthetic:b8e73308e034f0d5c28e25a5,Synonym,1,30.476355,8.812337
+synthetic:5cfafe76ceafcbfb6348a300,Synonym,1,34.319927,19.708998
+synthetic:519b96f4a63b983cbe97a859,Synonym,0,-9.290949,22.249113
+synthetic:5c25e0118b088a16075344ff,Synonym,1,14.087728,12.972197
+synthetic:6159f98aafb2e809d5d14165,Synonym,0,-30.54152,23.107098
+synthetic:653f49e45f9afd904a394589,Synonym,1,26.756807,34.03218
+synthetic:904cef810835120bcd0f9fa3,Synonym,0,-10.731852,11.409657
+synthetic:5c55f67b09b087d7e766d5ad,Synonym,0,14.919824,-32.74173
+synthetic:918768f53c794fda1091aeca,Synonym,0,-26.257853,-20.065573
+synthetic:41d388dbeadb59e82c852d13,Synonym,0,-54.296795,3.0577374
+synthetic:a7afb41c0c03a36aff9ab915,Synonym,1,52.714207,14.315413
+synthetic:8c0b0fe6613cd89a7ea7225d,Synonym,0,-82.14541,-8.615115
+synthetic:0d1db124b242ced786e428b3,Synonym,0,-73.6282,-13.549775
+synthetic:c9acc5c342a031101d795563,Synonym,1,8.573505,-1.1423597
+synthetic:21c676c896970d301957ccad,Synonym,0,-70.01924,-5.510494
+synthetic:e205bedb4f535290d9b136fc,Synonym,1,17.884544,38.1792
+synthetic:086a564f51bdd8a64fb1e830,Synonym,1,26.339386,14.672147
+synthetic:6e01d5c09dac9bf1481e635b,Synonym,1,47.046276,0.42140704
+synthetic:82067622ddc528f90835db4b,Synonym,0,-54.14141,-33.571896
+synthetic:5a7976f064084ca228f7b1dc,Synonym,1,44.80223,13.149874
+synthetic:35f064e479c25196d4cc9d2f,Synonym,1,4.692966,-2.5158064
+synthetic:63f7c7a76e53694beb3915e4,Synonym,1,58.284016,16.294865
+synthetic:d2051be1fd34378fc28da206,Synonym,0,-15.150546,-16.51487
+synthetic:debe729da0ec17e7961c0884,Synonym,1,60.368004,12.857061
+synthetic:30c24079c4fada30cf8e2b49,Synonym,1,5.3922696,55.95599
+synthetic:35937917883916549ef1ab00,Synonym,0,-33.297226,-16.741407
+synthetic:516f76dd87cfc1666e1c9c36,Synonym,1,18.429205,10.926951
+synthetic:b68c616834312c9227187c1e,Synonym,1,1.1570733,41.129272
+synthetic:e000b828394c5d094221bb24,Synonym,1,44.37799,3.0003633
+synthetic:7db92a4658af0584bce1e1dd,Synonym,1,29.367657,-3.001631
+synthetic:115a9192a6d7f11b0da72667,Synonym,0,-64.57706,15.718583
+synthetic:d0cbbb876cb1c879d89e9eb1,Synonym,0,-21.548386,4.5136337
+synthetic:2aecdfb35dc99a833f41a848,Synonym,0,-25.174332,8.882966
+synthetic:de1937016221c66ac643e22a,Synonym,0,-5.641071,-46.258682
+synthetic:2b6ef732cc844c7e8a7c5e4f,Synonym,1,56.52804,35.88933
+synthetic:ad05c4deca0b809f78c68784,Synonym,1,25.510178,-29.510841
+synthetic:e0ca8cd34b8441b5a3b62455,Synonym,0,-46.180904,-20.833143
+synthetic:b7c8eedef389aecb5b26b6d3,Synonym,1,23.265158,45.702763
+synthetic:68c98e8ef63a09515b46ed7e,Synonym,0,-4.8356457,-9.219948
+synthetic:443e7352511ab14e620b0a46,Synonym,1,19.858137,43.139187
+synthetic:cb21b45a770a14a1489bff78,Synonym,0,-69.850136,-9.758113
+synthetic:ded95d8fbedf7df446281dcd,Synonym,0,1.5740731,-49.12049
+synthetic:1e4efefbff78c19eb690a78b,Synonym,1,36.434452,12.420638
+synthetic:f0ee32b8a85d8dd38a856dca,Synonym,1,50.070232,-33.499557
+synthetic:0b74dbebd40b98205fea3979,Synonym,0,-34.171993,-5.9060297
+synthetic:ba7478556afc0dbc89e0faf6,Synonym,0,2.431454,-26.151773
+synthetic:5ef5908040fac96b2079a83e,Synonym,0,-10.716091,15.05781
+synthetic:09c2db3438bc6a9af2f7d004,Synonym,0,-7.5443645,18.720541
+synthetic:e507a9834687b154ac8519e5,Synonym,0,-29.848392,-1.6034216
+synthetic:29dd72a7dca9d42f76867955,Synonym,0,-67.33864,5.5124135
+synthetic:a9a64b0969ee4e267173ec60,Synonym,1,24.272099,42.414883
+synthetic:915ca82f6dbd0f1030e0c8ee,Synonym,0,-62.9842,9.368499
+synthetic:45c3a5da4bf3aca719376ab7,Synonym,1,52.71837,-39.48291
+synthetic:ca91013b0d419b1d16a59f41,Synonym,1,39.61619,25.472378
+synthetic:9e52b03858f4d2ea93bded9a,Synonym,1,36.466324,15.698385
+synthetic:9314c05f6b3ee9312483e00a,Synonym,1,6.026578,23.616587
+synthetic:86446cecf4110c2ef2fa31da,Synonym,0,-1.7265028,41.78168
+synthetic:6fc4cf8a384e304c87a1ed12,Synonym,0,-48.761448,-1.6057711
+synthetic:f769266fd2a5e65cf166b113,Synonym,0,-67.889694,-2.6460214
+synthetic:5de9ac0816d5f44d6f878f53,Synonym,0,-38.73821,0.56009394
+synthetic:edab1588ef7e93ccf8fa8da2,Synonym,1,31.774006,-0.95955676
+synthetic:c5b9ce49f42242ddc827e20c,Synonym,1,4.0308456,30.161795
+synthetic:fa190c4f627316d43300cf07,Synonym,1,59.66977,-19.829258
+synthetic:baa15d299260a1e895578f75,Synonym,0,-64.80016,-18.284927
+synthetic:2ecb9d13061e44533aa5db67,Synonym,0,-8.230162,-25.367195
+synthetic:85d5db9bfe77c2776edb52ec,Synonym,0,-69.371,-22.955732
+synthetic:e765c3e3f104655375439626,Synonym,0,4.003382,-54.17313
+synthetic:b0a04a9d9929b7ebdf8e2219,Synonym,0,-42.30729,-12.320312
+synthetic:e97bfcb2fb1072ff3d2882a4,Synonym,0,-35.83641,6.8533626
+synthetic:9e2e425283d85095b94e85e1,Synonym,0,9.361532,-50.806206
+synthetic:1ba0186edc0f721aa0041627,Synonym,0,1.1403065,-0.2723587
+synthetic:3a6225d043b879d70b5c13f9,Synonym,1,44.11261,42.113598
+synthetic:df4c297c8429fe81f4934721,Synonym,1,25.346584,25.165838
+synthetic:d2550a83a8da0aa9980e0bea,Synonym,0,-54.051746,-25.580847
+synthetic:b612bb51531ce4e74d91c2a3,Synonym,1,50.422005,42.986374
+synthetic:8f1faae0b58c3076b487dde8,Synonym,0,-13.500043,9.515255
+synthetic:ca5873ab9add7c9d87ddf179,Synonym,1,51.52287,23.190464
+synthetic:322d6c24c304191078cc421b,Synonym,1,56.321945,13.182541
+synthetic:a3bee8d7edb4b2cf97716d53,Synonym,1,17.764315,6.89631
+synthetic:9b2a6c35ee6486965178c687,Synonym,1,49.64571,24.494463
+synthetic:a74120e6c4b8fdd14d44bafe,Synonym,0,-47.743847,-5.7861886
+synthetic:870240eb97d89c62054a3abc,Synonym,0,-68.01892,-18.572474
+synthetic:15efafe3303aac5585753ea5,Synonym,1,35.444065,-30.234087
+synthetic:3b361ad53b19fc5615323480,Synonym,0,-44.24858,2.4778848
+synthetic:76c7d3127dc6e2959e0e75a2,Synonym,1,62.33819,-2.8072646
+synthetic:56c8ddc024df530e77f219dc,Synonym,0,-44.429794,-42.856163
+synthetic:da4f2b2c2c386ae77b7b2837,Synonym,1,24.714499,27.989017
+synthetic:33f83e174d9b6f8b32b87f19,Synonym,1,31.252342,19.643147
+synthetic:beed7aad08de17d53e0c564c,Synonym,1,32.994495,-18.362953
+synthetic:f8ef90c53df1a465716ac7a4,Synonym,1,43.80007,10.642041
+synthetic:68308eafeece7d13c08038a2,Synonym,1,50.172165,-26.986755
+synthetic:a34946113a55bf965f85a6c0,Synonym,1,-2.4785743,-39.014996
+synthetic:4a3ef5a8fa35bb744fe643de,Synonym,0,-39.800865,-19.931032
+synthetic:c8ea9cfdba4ae5ee85203a4c,Synonym,1,53.431324,5.6004133
+synthetic:ab1c1e7cd887ecaafa2306d9,Synonym,0,-62.774628,-12.510599
+synthetic:f2d3b54089cab6c405966775,Synonym,0,-18.055895,2.5049548
+synthetic:2a80ab20937da93f2a4f17c2,Synonym,1,11.249181,1.9095315
+synthetic:9e29e11e12fa72a9c618dc4d,Synonym,0,-16.559698,8.782921
+synthetic:22176b1b9ff7d11ce0420cac,Synonym,0,-17.104538,15.241679
+synthetic:6850c5590f824dba9e505cd6,Synonym,1,19.01567,55.309586
+synthetic:84aaeefdab8a858de4aee3e4,Synonym,0,-8.629828,-9.332141
+synthetic:c802b93aca69d3cc39677dac,Synonym,1,56.197243,26.417799
+synthetic:f115a7de15749892685463b0,Synonym,0,-1.2584658,27.803825
+synthetic:5d27576cfd557cefb632b563,Synonym,1,9.947925,41.01664
+synthetic:ea7a01fefa9580182414dada,Synonym,0,-8.42622,-31.199312
+synthetic:fa73b5efabe54fdd5a6e825a,Synonym,1,-7.7419868,26.081493
+synthetic:6e12d0357b52c77154531881,Synonym,0,-32.749073,-8.544268
+synthetic:7f794f7ad193f88ca96ede51,Synonym,0,1.429458,23.792027
+synthetic:40083cce1010c022bc2c9ca7,Synonym,0,-32.090668,-54.001442
+synthetic:ed4484cbed6415deae0ba4ed,Synonym,1,10.308513,46.045498
+synthetic:6abede939c02dccc7b84390c,Synonym,1,-6.1199145,44.94202
+synthetic:133373a27409aca7f2414af1,Synonym,0,3.039433,5.6030827
+synthetic:cf7e770fcbc7fedbe12f9098,Synonym,0,-26.688963,-15.633274
+synthetic:67ead642c48a88158a075d97,Synonym,0,-40.85052,22.147036
+synthetic:f92c0624bf6f16e3ecedcac9,Synonym,0,-45.15618,29.067558
+synthetic:bc8388ebcc02191d4d09962c,Synonym,1,14.87711,4.8947363
+synthetic:c430842799fa22ba20176b23,Synonym,0,-25.356491,20.753443
+synthetic:5205a28804f71fc8fb831bf2,Synonym,0,-2.0468638,1.9281374
+synthetic:49f8226983f9a33b25d14260,Synonym,1,-33.283386,41.798153
+synthetic:0db2bce0d6889c4d9dbf68af,Synonym,1,5.5932508,36.74083
+synthetic:e719fac89ee578d3f31ad69f,Synonym,0,-31.979912,-26.199503
+synthetic:63792758402c5ec8da60e4bf,Synonym,0,-44.238346,-13.438635
+synthetic:bf24136d4b39256ccbc0ea9e,Synonym,1,17.88694,-10.889236
+synthetic:e5b4df2d8add16604a3568be,Synonym,0,-40.6854,-10.65101
+synthetic:ce2a68a8f5479125a3d79230,Synonym,0,-21.052588,19.680567
+synthetic:a4f589b512f16b091111b469,Synonym,0,-33.08394,-21.52974
+synthetic:a2ecd060c0c621ec789bd8fe,Synonym,1,55.21492,19.903505
+synthetic:cb4d109cc3bde91825e434bd,Synonym,1,41.785664,-5.2248006
+synthetic:28806f51dc9c39c06be18080,Synonym,0,-54.35471,-36.28746
+synthetic:bd91575fe96c646982c2c303,Synonym,0,-37.655926,3.0456622
+synthetic:c634af10cdbfd2cc4a71d344,Synonym,1,-3.7624712,38.294544
+synthetic:bf46f03f85248cbe4c72302a,Synonym,1,7.60968,-5.6246667
+synthetic:d177134d1ad39aeb8d27ed7b,Synonym,0,-13.701121,-11.626627
+synthetic:d52f9af16819daa9762031a2,Synonym,1,39.11271,-8.552795
+synthetic:43ef74d321bcbc85eb4f9baa,Synonym,1,-53.598118,12.959496
+synthetic:79fdf2846bc84c6f5a644b49,Synonym,0,-17.954084,-55.337704
+synthetic:5b25a2ea21437703d8da79dc,Synonym,1,60.983253,16.673824
+synthetic:ab76022d73111728117f7310,Synonym,1,1.1018158,47.83929
+synthetic:2c63a3f2a21eca24490aa20b,Synonym,1,3.1460307,9.290637
+synthetic:7cf4a17e5189dc5f44216efb,Synonym,0,-13.271533,17.493486
+synthetic:214ee44103f8a64e81dabe1b,Synonym,1,41.933365,54.937775
+synthetic:024c5591a51281c95df33d02,Synonym,1,0.33304504,-52.579296
+synthetic:71489ee4b0a5a3983d916046,Synonym,1,36.594048,25.582233
+synthetic:33edd2267828f26bc5eefa28,Synonym,1,51.630856,48.871887
+synthetic:c3c620065f94951317637826,Synonym,1,22.24207,25.079735
+synthetic:03cc52c10ccc5bc7ce010a75,Synonym,1,-19.78298,22.984388
+synthetic:c44d9cde51f5186e082897b5,Synonym,1,32.847095,3.7647467
+synthetic:9678e7f80c417021abee79ce,Synonym,1,64.23889,-8.737074
+synthetic:ed5f802db54db05f8383180e,Synonym,0,-53.87508,-7.600466
+synthetic:c2fddbfd17ec47c1be6def57,Synonym,1,68.425804,-0.68190676
+synthetic:a34ea15e2cb488815a479975,Synonym,1,1.0263965,15.885699
+synthetic:6de99fbda7c2751ed09f8f94,Synonym,1,-51.845985,32.803864
+synthetic:181fac7f200db83ecbb8c90a,Synonym,1,-56.822437,-6.674904
+synthetic:283e75dc0ccde581c2ef4807,Synonym,0,-35.8603,26.018337
+synthetic:cea3494a8505ceb664bbf86f,Synonym,0,33.27671,-31.082365
+synthetic:893153d3cb5d361ba78cd53e,Synonym,1,-4.4589643,15.893096
+synthetic:eea050b83e34a7fc12754514,Synonym,1,5.2055154,45.54199
+synthetic:10575736ac17d17994ed89cc,Synonym,1,26.368326,7.6813354
+synthetic:bf3b1c0227cca64118ec9715,Synonym,1,-1.0283339,45.12423
+synthetic:82572691e192e984743175c9,Synonym,0,61.90127,-33.322285
+synthetic:31e9a5f67f8294e55a8a1201,Synonym,1,49.732243,-6.0906205
+synthetic:31925cc28a40d176d003e1f4,Synonym,0,-18.974356,11.900224
+synthetic:0e0b6bd28003fbd1fdf4ca40,Synonym,0,-65.64621,-25.103035
+synthetic:986f355feafb84ce50258a8e,Synonym,1,42.554977,-16.045166
+synthetic:ac7930225daf1be6c1cfb5bd,Synonym,1,-50.714905,7.441337
+synthetic:804cfbc2a28daaae3100328c,Synonym,0,-36.112595,-35.488045
+synthetic:f3298f87f4d8ac87466933b2,Synonym,1,-14.384125,45.981236
+synthetic:8c9a6b316df6542753eff9d4,Synonym,0,-52.173344,-4.4128494
+synthetic:2793e127080527ff95b04dce,Synonym,0,53.16909,-13.090187
+synthetic:195ac84ac3ccc9c69c9718d9,Synonym,0,-80.19156,-12.285665
+synthetic:06d411a7f3d61fac0764e3ac,Synonym,1,-19.917135,26.100864
+synthetic:5e15ebb969a67f4cc4c7b26b,Synonym,1,33.0017,22.096474
+synthetic:2be484d504b1b90292852a02,Synonym,0,-78.914955,-22.013914
+synthetic:6902d60dfdc2b4e4eaf660ee,Synonym,0,-27.94796,9.272366
+synthetic:3f2c15ed98ff6120273af70c,Synonym,1,-2.7315793,54.043095
+synthetic:c84036dd30033ae5f5b793e9,Synonym,0,-28.10656,-50.194977
+synthetic:c54f50d6282635d5938f525e,Synonym,0,-50.261517,19.603773
+synthetic:b859cb45bec300687d861f6a,Synonym,1,31.493397,-26.068592
+synthetic:63948d5091e0ffba922704f6,Synonym,1,26.16168,51.08907
+synthetic:654a5530fa6cf90f42574016,Synonym,0,-69.69588,1.122585
+synthetic:cbeb398f5c8677a7f94d1d5f,Synonym,1,59.670864,9.6689625
+synthetic:5589dc0fbeadb2d50c8f72ab,Synonym,0,-36.199623,-27.26631
+synthetic:19c37b558bf3bf99fd983cc8,Synonym,0,-59.63253,12.286443
+synthetic:9446d314e36394a7c6111609,Synonym,1,-37.25689,35.081573
+synthetic:5a50176424d7b749cf774e87,Synonym,0,0.3523226,-4.691995
+synthetic:a231b01861892ae3ec9fdaa5,Synonym,1,7.938346,-38.694912
+synthetic:763e9331bc8470bf90ab14ff,Synonym,1,9.826382,52.54079
+synthetic:e88bd17b68bedd14597c7b69,Synonym,0,-25.626787,-0.58792984
+synthetic:c61af67cc4b38e058d48eff8,Synonym,1,76.33956,10.884449
+synthetic:3fa4cd472ab6b48526c5e581,Synonym,0,-28.378767,13.121039
+synthetic:8b98697856e9a6a4d45a8b53,Synonym,0,-29.680685,19.519228
+synthetic:9020c3a613d97d1dead99df3,Synonym,0,-69.968506,10.606295
+synthetic:a06d4caede2283b0a98f1f3c,Synonym,1,52.12713,20.600183
+synthetic:f858c236a48444e79deef242,Synonym,0,-30.886484,12.202634
+synthetic:399f4b2ee42e85f9ddbbc6b6,Synonym,0,-39.35018,-51.12902
+synthetic:5e9ed34205dc52140c35a311,Synonym,0,-16.86072,-25.98371
+synthetic:74650d455afe9058d20e39b7,Synonym,0,-30.08608,5.2093916
+synthetic:b7b9c01a7f3908605b1479bc,Synonym,0,-46.900864,16.246403
+synthetic:b738ff687abfb7e90466afb3,Synonym,0,14.304732,-22.379332
+synthetic:5a93ff29b2ef1d6bbbcdb95f,Synonym,0,-46.686665,6.480551
+synthetic:6987dbbb660338fe9863a664,Synonym,0,-34.224155,15.182433
+synthetic:58352ffce8c3da81e768e884,Synonym,0,28.187117,-15.753063
+synthetic:4f19f8f90eebc5b0c2672c52,Synonym,0,-5.2622213,11.303332
+synthetic:eb03d846cf795c54f12c7491,Synonym,0,-39.03581,-5.849394
+synthetic:9aeafec3a111e79a772698ea,Synonym,0,-50.95198,-12.969985
+synthetic:e6418b0fca041f8eae3447e2,Synonym,0,-20.289888,6.9940567
+synthetic:714407ca78187e246d166f5e,Synonym,0,-6.631375,-36.771523
+synthetic:2cdc2706ece2dac636fd9c92,Synonym,0,-24.030037,-42.948765
+synthetic:26751cb354b436d26f53e90d,Synonym,0,-22.634382,-15.650199
+synthetic:19719df0b51b6817e84d186b,Synonym,0,-28.078465,-30.98548
+synthetic:6a45b750cec035cb62771dbb,Synonym,0,-7.22595,-57.77771
+synthetic:4620dc5272882eb28063cbef,Synonym,0,-77.60308,-15.700838
+synthetic:b6378195f99293b5999cb782,Synonym,0,-29.9738,-43.745026
+synthetic:e12ed614518f7ade8172f1dd,Synonym,0,-17.01002,19.778862
+synthetic:ff39fdf9696b1828d53a4b57,Synonym,0,17.66045,-16.507362
+synthetic:88e7301078647342ed0f8eda,Synonym,0,-66.98009,-7.2069607
+synthetic:435cb3bf0bb984fd9d4915a4,LLM,0,-59.503857,23.884909
+synthetic:831c0a96dbe6846ebfd4a29a,LLM,0,-73.68263,-9.416563
+synthetic:90bdd6b75178814007f768f6,LLM,0,-2.0800097,-44.952007
+synthetic:b367352e91802a1d3e8d7c64,LLM,0,-19.858824,-15.288693
+synthetic:ab0fad86aca858b75fb1d4f4,LLM,0,-50.28346,-32.12318
+synthetic:80a2f8c00c94a4c6575fe824,LLM,0,21.534569,-34.558735
+synthetic:d80a38099b9d23cd25d2cd55,LLM,0,-74.477264,-10.756339
+synthetic:6f8339e694170ca45b4af436,LLM,0,-16.657013,-46.95371
+synthetic:99cf4008a3bf15695087fd9b,LLM,0,-6.059436,-11.125532
+synthetic:117ac3f4b7c8640bf4ef97b6,LLM,0,-45.77456,28.926916
+synthetic:210f4f95615fa9999ff8bd88,LLM,0,-63.319332,-4.6412997
+synthetic:b19f8061ea36cb94ea0dc47b,LLM,0,-26.530125,24.78028
+synthetic:938e5e724ae1093741097a14,LLM,0,-24.933773,-33.27766
+synthetic:ef116f8bd5fd970045ecffa6,LLM,0,-52.068966,-21.23399
+synthetic:06986a59ab1e3c329930aa9f,LLM,0,-51.00063,-25.667517
+synthetic:1f206f879e75765bdee6aa23,LLM,0,-38.924656,32.157444
+synthetic:8fdaae92e91a83652c187549,LLM,0,-48.867123,-36.01895
+synthetic:a872194753a3c6e45ee5cf98,LLM,0,-39.865112,-40.607143
+synthetic:9f7114c3031f88228c222443,LLM,0,-66.85544,-14.44685
+synthetic:b53670e8109ccda72484407e,LLM,0,-3.2120051,-35.646404
+synthetic:4c9799acf28bd51870173c65,LLM,0,-4.9802017,-47.705853
+synthetic:837cb1f3f75fd6014fb88e17,LLM,0,1.2106338,-48.34058
+synthetic:17e2be244140c1eac8cdb5c9,LLM,0,-69.003204,-6.053065
+synthetic:d4f699e7b5c5d2eebbf37946,LLM,0,-26.079077,-29.107227
+synthetic:526269307f4eff2c46b3e51b,LLM,0,57.93658,-31.757406
+synthetic:33c8b43ad3ba585c260c2c20,LLM,0,-69.04426,-22.498484
+synthetic:01c21389ae48d80644ba5f7c,LLM,0,-46.111324,27.38786
+synthetic:09bcf69287eafbc13c7434f1,LLM,0,-28.587759,27.156643
+synthetic:8effa63bb109a67fb37824fc,LLM,0,-9.540661,7.651673
+synthetic:acdde68bd5e6d30d19b693c5,LLM,0,-43.3807,-27.588867
+synthetic:f0a4f1152bed997defbcc6b4,LLM,0,-3.4548066,21.673891
+synthetic:56b645827fdb52bd409c7fa8,LLM,0,12.58279,-38.351566
+synthetic:bddd62d8319a24e601a7a50b,LLM,0,-9.847617,-43.945423
+synthetic:e074e087ff922b3eaa5611f0,LLM,0,-56.552567,6.446187
+synthetic:d81073ea5dd1b2c84db07854,LLM,0,-45.064865,-15.684295
+synthetic:9a318206d92125ac5ad4e16e,LLM,0,28.441334,-9.547383
+synthetic:e8a745a10754f93d09886835,LLM,0,-35.81325,-43.19056
+synthetic:51bb9a811b88934b29b8eb66,LLM,0,19.635426,-2.1964798
+synthetic:528dd7914b3161faab14e86b,LLM,0,-77.03363,-5.5215173
+synthetic:69fedcf8a575fb703601d11e,LLM,0,26.917793,-23.190166
+synthetic:0a44de8a0f6011cb3845e756,LLM,0,-15.075396,21.967625
+synthetic:813351ede3c6bec5a9b4e7f8,LLM,0,-37.756977,-10.17776
+synthetic:56c517434fcc95a08aeff74e,LLM,0,-52.00599,-0.4035521
+synthetic:ae7670cf1e48c178b0bc22ee,LLM,0,-15.01811,-39.89741
+synthetic:84ffa0a52c9d1417d2579d0a,LLM,0,-57.440388,20.064308
+synthetic:680141306b2c5e09352f7237,LLM,0,21.696396,-2.4813945
+synthetic:5dac0976b2241a3e439b2c89,LLM,0,-32.073837,31.887793
+synthetic:3ff64165f22ee2dd08170c01,LLM,0,-59.52498,-2.4207745
+synthetic:1c11170e38bdeb5fa9a23540,LLM,0,-58.815643,-24.356026
+synthetic:d3da12406fb45526589e1897,LLM,0,-22.763382,-22.968777
+synthetic:a7a1426bd71f2fa0706ea7e4,LLM,0,-5.5273876,6.7661314
+synthetic:ef6e924e803e9671dfa8070f,LLM,0,-74.19088,-16.483461
+synthetic:7c4f8620c5f5146b4fb1c5a8,LLM,0,49.23582,-13.083545
+synthetic:952cb8abe71385087c4e98b3,LLM,0,12.181008,-11.102609
+synthetic:8de19a31764237371bbdbc2a,LLM,0,33.922028,13.164566
+synthetic:9c6d1e53e93f9499c7f107cb,LLM,0,58.974873,-33.175453
+synthetic:4034704df7c7c4ece2a57a59,LLM,0,-62.532215,23.631598
+synthetic:71e404f2e03f60a5b3087458,LLM,0,14.189919,-32.48796
+synthetic:796ee518efdce362b876058c,LLM,0,7.7242265,-34.654552
+synthetic:9d1efd490416d35c8bb38b5c,LLM,0,-33.85383,-2.8130999
+synthetic:864087a01eaac05df2518261,LLM,0,-0.71713334,-35.20484
+synthetic:60a0cb7767a0827aeb5b48c8,LLM,0,-58.907265,12.571594
+synthetic:47811bf679537d441d03c580,LLM,0,-43.762836,34.95585
+synthetic:41dfbfac9c7a82235417b4c8,LLM,0,50.05175,-16.071905
+synthetic:647c6b1cc1ddc8a42c497d44,LLM,0,-37.08662,-35.51682
+synthetic:19e38951e522b1686fbb1164,LLM,0,-41.33552,-31.165655
+synthetic:abbd10665042bf31d165a99b,LLM,0,-55.25226,-36.420025
+synthetic:2b6ed9378cfa42bc825b9bdf,LLM,0,-70.2571,-15.931375
+synthetic:e482662200d5532d2ed9bb77,LLM,0,-37.861275,-49.336826
+synthetic:94871508ff6d2b3ad48ef1b9,LLM,0,13.078117,36.536564
+synthetic:86a5dafe8d324ae877267873,LLM,0,-53.859467,3.6531763
+synthetic:bde9a76209472d7fe96daea8,LLM,0,-10.76393,-49.482574
+synthetic:6a4fbf1f66645e734425aef7,LLM,0,-14.783436,24.148872
+synthetic:4c5f680397d2294cdfbbcd21,LLM,0,-48.414635,27.05285
+synthetic:9a38821fc7e0aa56d064b3c9,LLM,0,-6.952087,-21.761295
+synthetic:d0fc28106167b1e7ebc7f2c2,LLM,0,-20.868422,8.843602
+synthetic:dbab0ea5a4409ca9fdcadfcb,LLM,0,-65.12043,-0.20202388
+synthetic:8027fc2155856ba70d9133ce,LLM,0,-56.70071,-1.9339687
+synthetic:3be3da290a165ad7024ed9c6,LLM,0,-6.782385,-14.600651
+synthetic:2b201543f2dccf72337f0578,LLM,0,22.54251,-4.1534095
+synthetic:18056c6d676092bac1110763,LLM,0,18.432037,32.442757
+synthetic:57e2f8d6006702f1c9a70f85,LLM,0,-64.52885,-10.4864235
+synthetic:26dcbba2142dced2255a1612,LLM,0,4.4424834,-54.644855
+synthetic:a90a4d218a356275e7a9ecf3,LLM,0,32.05774,-31.51942
+synthetic:b124be75651ca3aa94af694d,LLM,0,-13.583164,-41.930668
+synthetic:36529dadde9c0e2ad4818e11,LLM,0,-59.814224,26.88477
+synthetic:9c6f8c2c62de57cc257cba26,LLM,0,-32.676716,-34.629635
+synthetic:74c41ebd345c218c5a2f8e41,LLM,0,-54.91229,19.355421
+synthetic:8dd46e68caf09091994989b5,LLM,0,-64.61199,-9.799959
+synthetic:ddcdbbc4bdec0f7563abff9a,LLM,0,3.747914,-15.042644
+synthetic:fea902a4d8d1b2fd1288cbd1,LLM,0,-6.9526167,-56.83371
+synthetic:f6c5f319c75be019bc5d52c8,LLM,0,-3.510966,22.887823
+synthetic:d5530e032a3a63c99ec91dc8,LLM,0,-41.91488,21.581726
+synthetic:6c6489085c0caab9cb875aa4,LLM,0,-39.28357,-27.626402
+synthetic:5d24a2a557d861eb620a50a9,LLM,0,-71.57519,-20.104967
+synthetic:db24e2351c05e3819e971ef3,LLM,0,-47.403008,-15.9455805
+synthetic:230756a85485cf57e0ae48cc,LLM,0,-4.985686,-45.974415
+synthetic:d39f133ddd53e0b527f3614c,LLM,0,-10.610777,5.8175263
+synthetic:eab9cccc9d1beb2f8782aeb7,LLM,0,-23.482395,-32.87936
+synthetic:9d763bcf448e2673b886aa0a,LLM,0,-76.95778,-14.981158
+synthetic:9fb78d2181b07bd2eafd810d,LLM,0,-58.966633,24.782291
+synthetic:ac7ab978d01adfbade1a83e3,LLM,0,1.8834158,5.498757
+synthetic:48052193579048b900e7bcac,LLM,0,-6.205418,-32.403313
+synthetic:663166c9077a147daf7bc2f3,LLM,0,34.555702,37.968098
+synthetic:c5a2e3c02bd4070bcfe6916c,LLM,0,-31.23002,-26.272827
+synthetic:9e5d1341cf1687272cb01bf6,LLM,0,51.239178,-13.774146
+synthetic:be578222615060f6b32f7636,LLM,0,-47.364708,-30.448523
+synthetic:8b68f2e0c9f07a44379aa6d7,LLM,0,64.36511,-31.446726
+synthetic:7b824b77e5942cff1d0c47d2,LLM,0,-19.535837,-31.625563
+synthetic:6bb6f60eb9eb98b7e8b357b1,LLM,0,-17.280401,-33.32955
+synthetic:992c26aff50dd8260d0dc680,LLM,0,-34.283787,14.498832
+synthetic:6a0494a671dc1c065b47849c,LLM,0,-14.887424,-21.85967
+synthetic:0baf9991ba87cf3c1022f863,LLM,0,-36.621788,-8.158073
+synthetic:d1f7a1eca82ccd49d8b90b36,LLM,0,-39.522697,-36.50922
+synthetic:151d221b2d4c11d64aa87e4f,LLM,0,-48.01114,-6.434344
+synthetic:3be162c78dfa0a0c2224e71c,LLM,0,-23.42974,-38.91887
+synthetic:6ab5ad79440f5bc6db7eb59d,LLM,0,-72.36705,-2.5928798
+synthetic:3cda5cde1f3ea8769f610580,LLM,0,-44.832806,-43.16755
+synthetic:4d81bc3796c4f775cfc4582a,LLM,0,-55.851887,-18.466341
+synthetic:c4b19af45108dddee1a94b02,LLM,0,-24.272879,-18.030676
+synthetic:2d9c66dfde2eccbe7001d643,LLM,0,-70.9135,3.2855787
+synthetic:e066f45e8a5531f9a5ec3101,LLM,0,-60.245613,-6.710952
+synthetic:8d1d04418978fe37d2528311,LLM,0,-23.131865,26.942112
+synthetic:93c008265dcada113984ced1,LLM,0,-33.70421,10.19711
+synthetic:a921a8e15163a1bbcd707142,LLM,0,16.013327,-18.150854
+synthetic:772902f96aa5e39181af27fc,LLM,0,-17.50901,-19.310144
+synthetic:f76da70fe4d492a452a88013,LLM,0,-29.499159,-17.88809
+synthetic:38a96cdaac38aa28833dc215,LLM,0,-68.0141,-17.755432
+synthetic:2856e768a761cc15dae5864f,LLM,0,-42.8697,-12.460968
+synthetic:55c40e993b43b8b603dbb7b7,LLM,0,-26.751816,-6.4040046
+synthetic:c2e3e2caca27e8f815d418a6,LLM,0,-2.717426,-5.940217
+synthetic:c77ba3141317792ebbb5d4e3,LLM,0,-29.17224,-35.645557
+synthetic:7139813d55148585a6bd1777,LLM,0,54.573574,-34.1017
+synthetic:268da2da691cb0fa3f7ceef9,LLM,0,-1.3471619,-9.00499
+synthetic:01ff713d1d57eb1f23749522,LLM,0,0.3193936,-0.15074557
+synthetic:12e38394198d115ee2bd973b,LLM,0,-64.69016,-25.312962
+synthetic:633eccfe0236f9bb7831d0cf,LLM,0,-17.441357,5.70763
+synthetic:f78f1fd5cd2de106af75e9a1,LLM,0,-14.549547,-29.920254
+synthetic:61eb5493f58596bdc2036ec0,LLM,0,-3.667968,-21.044
+synthetic:60066fcae40aea6e23158a11,LLM,0,-19.320574,38.210686
+synthetic:87d42222e4565bc9bc88c12b,LLM,0,29.274996,-16.300571
+synthetic:bac8ea1e1199bdcab9b0f51d,LLM,0,-1.0890012,41.99221
+synthetic:e9199db6f50e1d46da51ccc2,LLM,0,-60.48631,25.40546
+synthetic:be99641cb2e6b388e131f0f0,LLM,0,-35.2272,-27.403088
+synthetic:f9a77680fe585e05ef0f59c3,LLM,0,-55.568733,-12.957887
+synthetic:c5c660ff9427ca6b3f66f243,LLM,0,-2.6784582,-1.9055262
+synthetic:57539e2b9e82c79c4f3fc275,LLM,0,-67.481125,-2.7069292
+synthetic:b101e65214b18c4e5bca29eb,LLM,0,-32.47326,-54.33034
+synthetic:b2d4ff88527d29e641d1f0ba,LLM,0,-55.49748,27.878185
+synthetic:247dbe084331a77b7690b7a4,LLM,0,4.282415,-6.335279
+synthetic:590213097bb5c4ce62ab3788,LLM,0,-13.66104,-51.139835
+synthetic:f74d70a34df599d250119ded,LLM,0,-0.45031482,-34.150455
+synthetic:3fda9ec71023c89e6f371070,LLM,0,-29.211927,-22.340105
+synthetic:0b8339849a6912c1b736b908,LLM,0,-18.741186,-54.34762
+synthetic:a2ede67c3c8f6112e5a4ea24,LLM,0,60.92088,-33.058464
+synthetic:c5d707235d89ce5ddffd00b9,LLM,0,-37.04197,17.552551
+synthetic:27552f54c0cc27dc766fa208,LLM,0,-30.277874,-42.81103
+synthetic:a7f1f2be837e5e5c06ee54b9,LLM,0,-50.138844,-36.7224
+synthetic:d181ada60b6e655ff3424e61,LLM,0,-28.926262,-38.963326
+synthetic:bbdfb69f543f4fd345820fde,LLM,0,-56.045914,8.662428
+synthetic:8ef651a422a017b1e6b22c4a,LLM,0,-8.1781845,19.07951
+synthetic:75df5aa069d65c13aaa04fbd,LLM,0,-37.4432,-17.15859
+synthetic:c60cd4aeaabf146189b5e8e3,LLM,0,-61.346447,-14.297278
+synthetic:90b86d796db513fa1c911ff6,LLM,0,-20.044168,15.970566
+synthetic:2da6b09bf514baa49286c638,LLM,0,-64.962814,-17.468231
+synthetic:c672963c17ee1dbf33adeea2,LLM,0,-36.459633,-2.9730434
+synthetic:5aa0224b40b243ab6544754a,LLM,0,12.003824,-15.801735
+synthetic:7a51ec5ae3b2b508c4cd7ced,LLM,0,20.820625,-6.1857886
+synthetic:d6512ceea32fe47547e3b796,LLM,0,-26.903563,-14.919729
+synthetic:93e486240bbc05ca85e29d65,LLM,0,-26.162136,-26.23097
+synthetic:a35fe4e384e705d3fc017760,LLM,0,-12.070613,-36.43467
+synthetic:39c0ce69c084d3f6c0c484ba,LLM,0,-22.16281,-29.449673
+synthetic:30f8bf085a3befeb78ea4d7e,LLM,0,-60.562996,21.328972
+synthetic:204e69faa5df86edba8c0f85,LLM,0,-54.326767,5.729903
+synthetic:adef7731365912840ddb2b7e,LLM,0,-0.6424361,-18.349255
+synthetic:6d4d3e61b92b282d07ad92cd,LLM,0,-72.82256,-13.862238
+synthetic:4e5531dcd785fe03d3fdd8f8,LLM,0,4.349947,-18.939085
+synthetic:91f21203083bd4b79579d6d4,LLM,0,-29.462847,-26.838442
+synthetic:effcd3812068565b356494b0,LLM,0,-6.159715,-17.691559
+synthetic:5e48fd71c766e185efea01af,LLM,0,-44.107445,-18.425842
+synthetic:1a1fe6a2f4e49a4bdb838c5e,LLM,0,-77.374626,1.7395984
+synthetic:991132b7f2436fcbac68f056,LLM,0,-29.60009,-8.394404
+synthetic:8c435cd79ee2f8c6b8395593,LLM,0,-31.04043,-34.67479
+synthetic:de74d19c1d6af7e449a04960,LLM,0,16.784658,-17.297789
+synthetic:8892d6ba8588afdec84af271,LLM,0,-46.134834,-20.149319
+synthetic:ee07f0c086cc407e42fe6103,LLM,0,-43.981384,2.0338173
+synthetic:0efc9addc237582a542f40a0,LLM,0,-38.67625,0.06676824
+synthetic:f4259a9db54e749a2cb45e09,LLM,0,-75.16657,-8.063075
+synthetic:54b4af4bef6fefcb4e2569e7,LLM,0,0.08644559,-13.477177
+synthetic:fb099e1d2bd891c754c9a506,LLM,0,5.908309,-27.961157
+synthetic:10eaaaf491753dd4047a5455,LLM,0,-25.266117,-28.166529
+synthetic:8c21a39b6ceb707dbca032b2,LLM,0,-24.750673,21.571262
+synthetic:af5edcf2b0a8d0e15a3212ae,LLM,0,-47.554966,5.775852
+synthetic:b2e33629bc7d18544474f5a6,LLM,0,-18.720894,-28.70559
+synthetic:2436ec151777df80d241a307,LLM,0,0.7444708,23.309618
+synthetic:dcfeb535150c462d4024e184,LLM,0,-37.447163,-23.094902
+synthetic:7163d7fbf7909ed588804e43,LLM,0,-65.81071,-7.4592443
+synthetic:d615a088e15470f89490a6d1,LLM,0,-69.95737,-12.776342
+synthetic:f439c7a47e78cf3a8822abf6,LLM,0,23.603376,-18.962591
+synthetic:a004af576646ceead6991b3c,LLM,0,-2.4148173,18.950209
+synthetic:e0bb4145f1c7ae128938b473,LLM,0,-64.01262,5.1443577
+synthetic:885268cf04c7affe65db2547,LLM,0,-66.32062,-11.094789
+synthetic:3a98e35d72939d94aed7e8ec,LLM,0,-40.402077,-3.3832488
+synthetic:ef08d5211b4860584c1760b3,LLM,0,-41.31064,8.075967
+synthetic:c4097279864dd409e59ce298,LLM,0,-19.038725,41.436882
+synthetic:c4d3e66308fe0187460f5a75,LLM,0,-13.126753,-15.2099285
+synthetic:8a5127be81303a0ad703aa88,LLM,0,56.608814,-35.772686
+synthetic:7e63da9e8d359ebcbce85030,LLM,0,-73.51624,-24.834291
+synthetic:ab75499fdb7984ce0f205a8e,LLM,0,8.091267,-15.122694
+synthetic:4db2b0ca0d4cf3b886b31b18,LLM,0,7.0007377,5.6047063
+synthetic:6a53327ad38eb1e43a63cc74,LLM,0,5.7908916,-22.306942
+synthetic:0a594fa989611f8d2301a111,LLM,0,-9.4345665,-18.395254
+synthetic:a95b351a04f1535af762550e,LLM,0,0.79360324,-31.919817
+synthetic:6fd75391ba10ccf8adbde7a2,LLM,0,-27.760935,-30.028526
+synthetic:e1c918d96f287ea5babf1812,LLM,0,-27.37429,-50.42062
+synthetic:2aa59ea74d9b79bdbb5b3fe7,LLM,0,-31.118944,4.6195393
+synthetic:77bbac11611a1e77f6768349,LLM,0,-60.595978,-8.829706
+synthetic:f1adb0bfcf3f25b9ec5e2c36,LLM,0,-28.973217,9.193402
+synthetic:23d5ab9c8dcc00f4c4f31d24,LLM,0,-47.84914,-1.7258571
+synthetic:db8962a3e5f7215e74c0f17b,LLM,0,-21.883358,-26.759521
+synthetic:a39139768814e2c7d67ab701,LLM,0,-2.3958426,-22.810736
+synthetic:0c6522d5cfcb4d34b4750af7,LLM,0,-33.587772,-12.404631
+synthetic:57fd9048f15921bcb251f277,LLM,0,-13.823333,42.564556
+synthetic:75d8d93b7fbd916d5ea515e4,LLM,0,-73.029,-6.4525056
+synthetic:0c8299c7b3f484496fe1a055,LLM,0,-9.424524,35.191296
+synthetic:b42a2a45b299cb5c1584070f,LLM,0,-6.7528577,-2.5532675
+synthetic:066d71ae90778282b309111a,LLM,0,-33.72121,-21.662012
+synthetic:f462d1282b0e0b3ba111e119,LLM,0,2.111807,-21.6999
+synthetic:a706bf66e6400b4403e73f9a,LLM,0,-49.369442,-19.578266
+synthetic:a72d93dbfc154203f638bb84,LLM,0,-15.504016,3.5803957
+synthetic:512e992c8474aa08ec329fc9,LLM,0,8.154799,28.792854
+synthetic:de541dde50e5af4eff7e344e,LLM,0,-30.975557,-13.177361
+synthetic:11c01ef6f02f803da500a026,LLM,0,-30.686926,22.17079
+synthetic:376d0564bc186dd0af402de5,LLM,0,-41.320408,-24.297033
+synthetic:6904027d1bcae6f10d009e98,LLM,0,-9.032114,-6.337084
+synthetic:a836822064b293ae6bf1e509,LLM,0,-18.609205,-22.814396
+synthetic:64e99db15c197c29d5949741,LLM,0,-14.141735,-28.122652
+synthetic:da90aea7ec8849c33aaeb817,LLM,0,-9.874923,-14.404704
+synthetic:cd6ef5663707c82c4d096fe1,LLM,0,-25.241812,15.800365
+synthetic:60f706c18b850b0887c7dc95,LLM,0,-6.632128,-35.711163
+synthetic:4c333ed3162575b20c71ff14,LLM,0,-58.83648,-21.570227
+synthetic:83e681e32d4b4bcc87cb3a33,LLM,0,-33.705654,-0.03987568
+synthetic:08ce2fe559b88e037c2e10be,LLM,0,-39.027546,-20.17897
+synthetic:e7ae3b7921d2d739cc4cb927,LLM,0,-34.856533,-5.88387
+synthetic:367437c74afd78cf26b84be5,LLM,0,59.53831,-36.76968
+synthetic:8fe29b22c48b51e0a1b54541,LLM,0,-46.81752,-25.25514
+synthetic:ab8ac261d7f30a239f41708c,LLM,0,-10.2905245,10.801296
+synthetic:13c16c1718da18f903f9b217,LLM,0,-26.480713,-20.885523
+synthetic:009c1f798356d67729f16d15,LLM,0,-20.929016,-19.736502
+synthetic:3215edb3291fab38dc2c0e54,LLM,0,-29.519178,-4.661448
+synthetic:dc7078a92eb120eca61435c4,LLM,1,17.830666,-42.94678
+synthetic:8052ebb869fde913bc26fbf6,LLM,1,73.59783,6.7678266
+synthetic:c29c6611b8f5f554ef1e6f77,LLM,1,58.49501,-28.364958
+synthetic:438e8ed205c8005338c57fe6,LLM,1,34.503586,-10.467085
+synthetic:051bf85862039b04da3269b2,LLM,1,35.13363,-28.059278
+synthetic:5bd3e51cf5af6eb012f39e7b,LLM,1,53.493774,47.951942
+synthetic:f6953e3a26b27d046321f398,LLM,1,53.27695,-0.3179003
+synthetic:0fa037bbb420bff52cc0ca78,LLM,1,22.522146,35.23634
+synthetic:092e3878e016ce814a81cccb,LLM,1,73.2381,4.5022144
+synthetic:b27fd11c2056dd82d4c778bc,LLM,1,56.815502,9.905505
+synthetic:8b0a220e912ba149485994de,LLM,1,58.658215,21.149965
+synthetic:a66017a696e881e2bf81eed6,LLM,1,49.947147,31.18584
+synthetic:05feda1f8630be9f8d38bbfd,LLM,1,53.90801,18.7797
+synthetic:36bf9ca0a88f8380d4629b3a,LLM,1,34.71739,41.922607
+synthetic:e745b89e03db82603dd5298f,LLM,1,57.78123,-24.265486
+synthetic:2aec90dcc1866efe81bf5b64,LLM,1,24.594694,27.132534
+synthetic:63710c255a3da525628c26bc,LLM,1,57.825005,46.49253
+synthetic:20eac70d070f9d38ee8d6f65,LLM,1,56.248848,9.274084
+synthetic:5b3e6b87fe4e9a3b33fb5e53,LLM,1,54.980267,2.085841
+synthetic:188155b752b4d9d7de4dfea0,LLM,1,57.061245,-27.725922
+synthetic:226586451f1bbd24fdfbef06,LLM,1,17.821226,1.8512362
+synthetic:5ba60a3a85555edcc0c7a09f,LLM,1,76.35874,7.0895486
+synthetic:b729060cf381332a1925a7de,LLM,1,57.466038,4.5564146
+synthetic:6edc271a9a82bb3a96a926d8,LLM,1,57.80082,18.48216
+synthetic:9166ee3ffe1f04d5ea508a39,LLM,1,45.34144,40.13654
+synthetic:865c416570c5f0b05beec402,LLM,1,22.035791,-26.854565
+synthetic:ebeeda22769274f07b74ee91,LLM,1,59.26973,-20.48618
+synthetic:7f284bf57c321bdbc77de752,LLM,1,31.395597,38.459568
+synthetic:0e8f629bcdee3f6ad93755c7,LLM,1,63.765625,44.637505
+synthetic:c4ad77ed58a3d14a689a63cd,LLM,1,57.191093,-26.249815
+synthetic:6146084ef0d0e06d8b4719ca,LLM,1,22.040825,0.70107144
+synthetic:51c30906763686f90dc8e4da,LLM,1,50.51882,2.1592472
+synthetic:8439e8596211aff62d2edcfc,LLM,1,22.844713,39.48222
+synthetic:09956d9595591a757344813a,LLM,1,54.660786,2.8514452
+synthetic:a0ecb518ce315b4c602dfc85,LLM,1,-39.06389,-42.8401
+synthetic:d8b33e7604230d9f73596367,LLM,1,45.777412,-7.514938
+synthetic:7aca2fec4c772a5f679451bd,LLM,1,70.84348,0.9905687
+synthetic:d3636daee6670d6df9b54f62,LLM,1,45.435078,21.106503
+synthetic:b47f24656c30f76f2346bf4f,LLM,1,43.496014,30.612354
+synthetic:0e4428b71a098b27bbc420a3,LLM,1,5.2683296,15.250528
+synthetic:8316930cade45298b50f7cad,LLM,1,49.782135,1.6732576
+synthetic:4222788a23831e33b95f2be6,LLM,1,-42.70179,-41.223705
+synthetic:5280f2eec6a3a756c3ac28dd,LLM,1,40.358177,54.71026
+synthetic:da35633a1135d6073351fcad,LLM,1,37.632103,36.532867
+synthetic:bec353692917382d4544e156,LLM,1,58.291412,19.485313
+synthetic:ac0962e9ae518e5af055dd1b,LLM,1,44.92305,45.26633
+synthetic:adfa5ef00c199a6f95797e84,LLM,1,58.001266,36.44598
+synthetic:e1cd7dae1b728cbb6ab0074f,LLM,1,46.758068,9.1382475
+synthetic:1171803c372838aa47c89675,LLM,1,37.62802,55.06093
+synthetic:4f28d9ba64a4f51f05d3c61d,LLM,1,44.593445,28.52636
+synthetic:90ac593178b3118489972db5,LLM,1,34.458405,14.340926
+synthetic:2416fbd99ddbaa07fa9a9b66,LLM,1,26.74824,24.442598
+synthetic:d6c30bd2ca7ac7090d283edd,LLM,1,38.078285,28.158209
+synthetic:bc6c95af4285b4682c4e33bd,LLM,1,55.90372,18.537493
+synthetic:dab53d81a1c720edcda1eff6,LLM,1,63.624195,35.78142
+synthetic:474c1ae2c5b06067724f88bc,LLM,1,11.643921,19.65296
+synthetic:127a483b31f144dc7867748c,LLM,1,59.462833,-26.701378
+synthetic:2a3d2024de76945214533f82,LLM,1,33.44333,37.86086
+synthetic:0b36e08bde6b13b981a99fef,LLM,1,-15.11943,35.206787
+synthetic:d40b8aae4e717e1b001b8846,LLM,1,40.97452,-0.58108
+synthetic:b11e469b6be6f1b11c0ee739,LLM,1,48.531784,49.823006
+synthetic:949a7160bf8322f179143367,LLM,1,49.94147,19.48391
+synthetic:17d71156e10c5459a68c9ed9,LLM,1,34.612465,35.971313
+synthetic:bb93cb12d4a7c8de345e99f0,LLM,1,64.84807,38.071316
+synthetic:979ac3740831db6b3969be26,LLM,1,36.682423,3.887354
+synthetic:a3c2e3ae8b816fcc49513e65,LLM,1,72.88129,0.6349299
+synthetic:1738251ef11b14b4bbadd314,LLM,1,63.04623,39.04692
+synthetic:4d4ae3c76cd6152edb100270,LLM,1,38.047993,-2.9268727
+synthetic:1dccbd41382b6b811fb82fcf,LLM,1,7.160216,12.204497
+synthetic:cb4bee8f891c3b71eb6a9868,LLM,1,66.71331,37.155205
+synthetic:a60a511ddd97244bb794e643,LLM,1,43.40664,20.532
+synthetic:3bf781c90a7ebc3b5aea285a,LLM,1,45.99808,8.324109
+synthetic:d4ae798e6c357e7fff0450a7,LLM,1,20.041433,-31.814417
+synthetic:50a65bf6093dda9e72f16301,LLM,1,50.03994,48.517624
+synthetic:5d84f1c57412915be486fe99,LLM,1,56.749985,-2.2044826
+synthetic:4fa35b7328c1d315c2755b31,LLM,1,53.463684,13.457053
+synthetic:dd388897c9cbe9542f963729,LLM,1,70.175804,6.3834014
+synthetic:1eb41bbddd410a1e2540ccfe,LLM,1,21.903793,32.472385
+synthetic:9e0f77c619b9870f5c941a14,LLM,1,59.698284,20.865751
+synthetic:ce22ccd7dbf2a7d65b399006,LLM,1,42.13536,-39.520073
+synthetic:0921fb23d324f14f79d77cae,LLM,1,34.760548,42.549843
+synthetic:0ed4a29e1e9eb6538c423e5f,LLM,1,14.033484,-12.629487
+synthetic:ad8bdcade8d1f1a60182bf04,LLM,1,62.852055,32.27848
+synthetic:a0d83be49842d895ef2822db,LLM,1,-0.02186253,44.723198
+synthetic:f19d9f7a949eb36b965834eb,LLM,1,61.374607,38.764698
+synthetic:8c386fd8d26acc1429c6917e,LLM,1,59.74756,22.070297
+synthetic:c0ccfe96fe4b0b1350b82c2a,LLM,1,25.214487,-34.075058
+synthetic:cd51e2a92195025623edafef,LLM,1,60.424877,-26.39944
+synthetic:47c0395842627ef06f4d34ef,LLM,1,34.301308,1.7294531
+synthetic:17b49a580fa8adcafc001640,LLM,1,-18.431791,44.818127
+synthetic:6a114b8a52eb087acd806211,LLM,1,53.61129,18.712914
+synthetic:cd5383ab69e2bc21ded44f57,LLM,1,22.43803,24.401237
+synthetic:d5a1eef4f3ff83777db8c8b7,LLM,1,-0.7705641,19.62764
+synthetic:3e11aaaba75f1a3aba70dba5,LLM,1,15.2361965,-9.085284
+synthetic:cccaf9c401b0202df9e4c389,LLM,1,-49.52638,-8.625174
+synthetic:f12a7489e4fd55f908dd8cfe,LLM,1,72.56893,10.384411
+synthetic:d01c6bf4bc060c9b28ee9884,LLM,1,56.48392,25.867598
+synthetic:42b5a8f7866720b338d9d351,LLM,1,9.148628,40.948666
+synthetic:79be306a3f3242d79a980684,LLM,1,35.9853,14.5471115
+synthetic:0826ff0607a5fcc5209846d2,LLM,1,38.423294,18.548943
+synthetic:a4fb2e6f8978c1f9f2843b05,LLM,1,58.69757,22.011623
+synthetic:682ccf4153822813e08636d6,LLM,1,-15.1311245,1.0688633
+synthetic:cdcda71acdce0394217c7f23,LLM,1,-22.150515,33.07074
+synthetic:f8816e42265ba386110e7613,LLM,1,54.18512,-23.774723
+synthetic:ca3cdfdbe09241881da6c3de,LLM,1,8.124383,14.762446
+synthetic:fe18daafe6f2639255143443,LLM,1,42.11757,40.006363
+synthetic:aef62d8eb9a01a2ecac43165,LLM,1,22.707787,45.601017
+synthetic:353e1f88c319819f4faa46cd,LLM,1,53.59587,-28.845036
+synthetic:064a06b882e0d88a34648bac,LLM,1,60.128666,-28.341087
+synthetic:4b547269ff8d4d7abe5ddfec,LLM,1,43.561184,40.9652
+synthetic:ccc8a64223fb002842ac6597,LLM,1,68.09402,16.549938
+synthetic:bfbad50c35f2ceaddb3dc618,LLM,1,38.34805,-29.761866
+synthetic:923cdaa9b2b27d57b8e78509,LLM,1,14.278759,42.626762
+synthetic:aa066f8cc3ff76c84a5a294d,LLM,1,48.79104,6.43728
+synthetic:d166737d61f3f62bb9c5d3ff,LLM,1,42.56569,45.82722
+synthetic:595c4286af7c3abd12aa9ab9,LLM,1,-5.8330045,27.021841
+synthetic:e85e0e034118b0e2e23fa75d,LLM,1,-14.153121,46.828262
+synthetic:be0970d111db9fca2adaf1c7,LLM,1,42.15575,-11.879315
+synthetic:8bfb1a7891e703a9d4b0e6b9,LLM,1,54.871704,13.347638
+synthetic:8c263737cf18805e8c3182dc,LLM,1,17.108221,51.723125
+synthetic:1a766babf90be023c30cf459,LLM,1,43.608223,34.61702
+synthetic:50893f494e53d024dab51c53,LLM,1,61.357586,8.32429
+synthetic:d5f06dc65d4a8020893d2295,LLM,1,31.783932,11.583012
+synthetic:f60f2c2d216937fafb440554,LLM,1,23.030289,22.97509
+synthetic:d39bd4a597c3545644ceee3c,LLM,1,-18.490858,-44.921448
+synthetic:cb734255e78ba38fa5831a09,LLM,1,58.482475,0.08538138
+synthetic:021b20c330f8087cf835c03c,LLM,1,-28.464903,1.6971868
+synthetic:0b1c67e3d5af971170edc215,LLM,1,63.05767,43.58451
+synthetic:27a559376c8bf5e9347a463c,LLM,1,28.482328,39.373577
+synthetic:595f10f2079d2ba914166fdc,LLM,1,39.411186,33.024384
+synthetic:46ad42d2f319952bfb309be1,LLM,1,36.108505,-12.681356
+synthetic:2f980bf3080fa9da93877081,LLM,1,52.737606,-2.562091
+synthetic:df812285bd5542991c83bdbb,LLM,1,33.448452,-9.090128
+synthetic:f838d197059711569e111b22,LLM,1,61.417465,18.137177
+synthetic:4720647ae3a11236191c8309,LLM,1,49.07361,-11.661462
+synthetic:f0c4053b6c85683f847028e6,LLM,1,41.991932,19.154554
+synthetic:e74b9472cb9375f826bc6c32,LLM,1,57.951344,2.7266388
+synthetic:a692e4e695e9c5717bddf395,LLM,1,36.042942,-26.788725
+synthetic:825729497839a4237a7b6cbb,LLM,1,52.210567,17.150595
+synthetic:3ef111c666197e5e5dcd5761,LLM,1,41.00033,24.936188
+synthetic:fd437eb7c97b3403df636509,LLM,1,32.728832,43.8531
+synthetic:8310ddb2d9e6982a78cb9f7a,LLM,1,10.172336,22.272633
+synthetic:945a2a81a457f025f2557bca,LLM,1,16.614485,-4.583716
+synthetic:bbf9aa31742a2b12218c9530,LLM,1,-44.837986,-11.487789
+synthetic:eebe2f2fe0ed8a3de5bb1ca5,LLM,1,63.8981,14.30813
+synthetic:4699a4e59e123773db61f60e,LLM,1,59.79082,37.35681
+synthetic:131c02993bacad589f8acb6f,LLM,1,56.77395,2.4280674
+synthetic:bed365f9f49fd3a7ff94fee1,LLM,1,60.722214,23.642887
+synthetic:736f195f4709b5b92db0496a,LLM,1,59.484726,12.466023
+synthetic:ccb1c6d57732345844612952,LLM,1,48.906734,10.7495365
+synthetic:1176fb7885948236a5a4db00,LLM,1,59.71892,8.09315
+synthetic:8cdcceb2a79c3fd86b8e49ca,LLM,1,33.554672,-6.1696677
+synthetic:20284ab7dd1637ece3a49362,LLM,1,64.22396,23.158226
+synthetic:87b8c8361c65f2e46d71acaa,LLM,1,55.712494,-2.1724427
+synthetic:0f5356bd780649fea03b02a6,LLM,1,50.565514,3.2108097
+synthetic:ab53ff2161f27056379bafb8,LLM,1,6.1848755,24.120369
+synthetic:7d65169e9117b9e39f7a540f,LLM,1,55.446693,35.12907
+synthetic:c8c5d8c81f5a97afac469c05,LLM,1,45.26618,11.559883
+synthetic:62a2fac9de661f8327bf0ffa,LLM,1,-3.568751,-12.355783
+synthetic:665762bc03d32c0e0ed0e909,LLM,1,20.653835,18.085062
+synthetic:0488f9961d729fb072102fca,LLM,1,63.799694,18.146479
+synthetic:f4f91efde0dc4ab2f0750753,LLM,1,39.05537,14.259329
+synthetic:53c93450013a03fc2564d3d5,LLM,1,74.34037,7.271445
+synthetic:f01c5818ed87bd8e000b15e2,LLM,1,40.750225,3.0649889
+synthetic:94d8ee4c21603374ae399fc9,LLM,1,25.524323,4.4644737
+synthetic:70d3f99c82070dc0e0bf03a9,LLM,1,-2.5757163,34.934673
+synthetic:b3d75df9a14d6be0590303ce,LLM,1,61.915215,-2.2069755
+synthetic:70ceccfdedbf653d4028171d,LLM,1,30.121456,9.328154
+synthetic:0658522b67e6a2b0441223c9,LLM,1,49.80365,43.64734
+synthetic:c20062c342cd88d176a179a6,LLM,1,66.66986,-5.696067
+synthetic:8afa1f8ff9c72363bc6d614f,LLM,1,0.66939455,46.7627
+synthetic:2e954022564b358b287b45d9,LLM,1,30.298386,1.4080869
+synthetic:6212cc32dbac8f8244a3a09d,LLM,1,38.80954,36.11481
+synthetic:f07e55a7a73c6d61c9b92f62,LLM,1,27.710968,7.783497
+synthetic:a0f95298320057fd2b0892ea,LLM,1,3.4835148,-38.737946
+synthetic:bb3c79ca187325d0ae305380,LLM,1,58.67815,45.64206
+synthetic:91615293853a132f4d9c14be,LLM,1,31.383617,-27.076471
+synthetic:e2e1904331320a7e529e4e0a,LLM,1,55.53659,-27.469015
+synthetic:81ce7a8579609230f4672e5d,LLM,1,75.130714,4.735351
+synthetic:d82001788a3047118bf4b071,LLM,1,10.138902,-24.872162
+synthetic:eafc10348f019e497dcd6137,LLM,1,-48.804752,2.6219919
+synthetic:99baa620c195723896b4ca37,LLM,1,24.18904,-11.936282
+synthetic:6813d2ed730111ff087887fd,LLM,1,25.668953,19.917715
+synthetic:a3ff098eb087686b29488fb2,LLM,1,53.637943,2.4855707
+synthetic:cd02439fc513e553a04ca7e0,LLM,1,22.81885,3.2722256
+synthetic:26f0ab0d0ecb1f6ea47c6d01,LLM,1,36.935448,40.559105
+synthetic:27bab026cf4fe7563b19ffd3,LLM,1,27.78135,-41.4862
+synthetic:e7411af7bfd38cf1bf106c91,LLM,1,51.26796,-1.8117625
+synthetic:cdbccfa103327f1ed902fd7e,LLM,1,44.980618,47.90242
+synthetic:4c28ec044612c9e9c6139cdb,LLM,1,23.515606,37.39481
+synthetic:ea77575e86bdbbdcfdc4ed24,LLM,1,58.103363,-21.680792
+synthetic:13e9dee3a9334ba5cfeb79d4,LLM,1,50.538177,7.9264493
+synthetic:1ad6e872ceb992034c7726bc,LLM,1,68.01608,11.604589
+synthetic:be2362fc4086135e2b863f81,LLM,1,-48.464188,39.94734
+synthetic:a25f232a98fec709405672a6,LLM,1,32.07066,30.403605
+synthetic:ae5570d190af7c76cd6b993c,LLM,1,54.205307,4.263976
+synthetic:e8df54c4ddfa8ae3d4f408d0,LLM,1,21.145351,23.19641
+synthetic:176fcb4edee64a330df66d3e,LLM,1,-19.79329,31.910826
+synthetic:28e795e37e7075427b9bb1d5,LLM,1,-45.027348,11.516739
+synthetic:50c03362a484bcc0194a61aa,LLM,1,30.251139,20.312237
+synthetic:a706125dc2ff9ad01c464f59,LLM,1,44.585648,-1.4868569
+synthetic:5663f5413950e69ad2c4ff57,LLM,1,37.100605,17.763779
+synthetic:4f0398167b4f8aab9a6a03f3,LLM,1,-12.574419,29.189724
+synthetic:59120016ccdfc3fe8ce8a621,LLM,1,4.488874,1.8611405
+synthetic:1d8a197a373f0c3109d2b1e1,LLM,1,57.70177,-10.6461525
+synthetic:4b7fe8e129f3a827d50bc296,LLM,1,2.2102582,-9.576732
+synthetic:b3a98a2bf89df185761f3632,LLM,1,27.643631,-39.91547
+synthetic:d940ab69344098ef7d70cb54,LLM,1,50.627865,-33.24269
+synthetic:15805f879e73d2534c11cfd3,LLM,1,37.56384,32.237644
+synthetic:81e807495be4890d40a91d0c,LLM,1,48.591736,1.3419516
+synthetic:ffe1a8e7b625b75cd71ba24f,LLM,1,63.60413,-8.516082
+synthetic:79fe96005db064d4cb477deb,LLM,1,38.32724,-7.576427
+synthetic:1f0c64b64c9b2d0121c83474,LLM,1,17.44615,58.084717
+synthetic:24b6066331a1253c5063911f,LLM,1,59.117702,-3.191803
+synthetic:94e2fa547941524ccfbdcdc8,LLM,1,11.819389,33.401176
+synthetic:07a049a43d718d958e4b7a12,LLM,1,51.75155,37.360367
+synthetic:751b82e99bebc72cc85c0d95,LLM,1,19.71907,46.389297
+synthetic:b38f40ce289f93be8d135512,LLM,1,66.06287,39.80382
+synthetic:08f295f67152741f609f5847,LLM,1,-53.451656,12.1134615
+synthetic:fe130b9c4a3ba4f4d189fc4d,LLM,1,26.124514,41.625404
+synthetic:54382f7ee3251ed5ae6951eb,LLM,1,-13.19008,-18.704908
+synthetic:d48077c60b57cfacc38197bb,LLM,1,59.165806,-30.25578
+synthetic:b5078259b7b6f4ad2a65e5f2,LLM,1,-33.009346,41.515717
+synthetic:8e96eded8b69df160e257e09,LLM,1,6.6124372,8.646182
+synthetic:bc35981804dc7cfaa5a13992,LLM,1,1.8926487,42.17426
+synthetic:23e132222280aeebcac19846,LLM,1,8.228689,-42.193428
+synthetic:d13435d4e694870a611e573d,LLM,1,43.489727,-16.154701
+synthetic:f3d3414a1e8539201f0a9bd7,LLM,1,10.648279,-18.25229
+synthetic:7973a2a61538ad3a8e51159d,LLM,1,-79.04808,6.2958174
+synthetic:ef63d991c4f64f48df4583cb,LLM,1,53.68362,-5.701973
+synthetic:85efe9b2c53b2edd15c9cfcc,LLM,1,26.147566,0.93836486
+synthetic:f375a1934b432e055c38a6ea,LLM,1,59.00226,-24.307705
+synthetic:340d52e2c5f5b4b4bffe5ef2,LLM,1,24.83393,41.936954
+synthetic:73ff18baef60fb80d72403e4,LLM,1,4.658087,30.117075
+synthetic:99f17eb7b4056613fce9e497,LLM,1,50.780807,-5.050028
+synthetic:cb270aa013f26515cab25265,LLM,1,32.01097,14.878714
+synthetic:4f82141a3af6c63788b70932,LLM,1,14.964004,-27.526049
+synthetic:addee3c0bcb05d23a88e0afb,LLM,1,29.468641,47.788292
+synthetic:84c48e4095c53ee043fa5885,LLM,1,64.88095,28.228163
+synthetic:37ea37cb9e0f7a0d21c1d98e,LLM,1,47.73118,51.280106
+synthetic:4df2e1d103453f5d2a2c68a7,LLM,1,5.781777,-33.085472
+synthetic:36ca3c7d7602620afb933552,LLM,1,19.324965,-13.499306
+synthetic:f2d3fef20a410777ed6491f6,LLM,1,-41.651344,15.231005
+synthetic:fc13bc0128e3d33f98381202,LLM,1,10.868622,46.49742
+synthetic:5b1f55ebe49992d272ddcd38,LLM,1,40.017693,49.103115
+synthetic:f0f5ad2ccb7112ec677f09a1,LLM,1,33.829052,22.3907
+synthetic:a3155aaf2af9a05cc745d0d9,LLM,1,58.378155,-27.301754
+synthetic:0b66f226cb7c0b0bdcabfeeb,LLM,1,1.6196525,-40.84327
+synthetic:4288e9dfb9fe65bcea4092e1,LLM,1,15.135795,28.255796
+synthetic:7767cc909f04594e5f49cced,LLM,1,17.12543,47.013508

@@ -1,0 +1,29 @@
+{
+  "shared_source_ids": 200,
+  "only_participant_1": [],
+  "only_participant_2": [],
+  "text_mismatch_ids": [],
+  "matching_labels": 199,
+  "differing_labels": 1,
+  "percentage_agreement": 0.995,
+  "percentage_disagreement": 0.005,
+  "cohens_kappa": 0.99,
+  "agreement_matrix": {
+    "Отрицательный": {
+      "Отрицательный": 100,
+      "Положительный": 0
+    },
+    "Положительный": {
+      "Отрицательный": 1,
+      "Положительный": 99
+    }
+  },
+  "disagreements": [
+    {
+      "source_id": "otzyvru:15",
+      "text": "Я живу в г.Геленджику в Краснодарском крае. Недавно у нас открыли McDonald's. Плюсы: +Добрый персонал +Чистые туалеты +Современная система +Красиво +Вкусно Минусы: -Народ часто лезет вперёд тебя -Небольшие столики",
+      "participant_1_label": "Положительный",
+      "participant_2_label": "Отрицательный"
+    }
+  ]
+}

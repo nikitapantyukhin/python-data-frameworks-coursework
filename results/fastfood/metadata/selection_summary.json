@@ -1,0 +1,137 @@
+{
+  "source_rows": 500000,
+  "brand_match_rule": "normalized_name_whitelist+exact_fastfood_rubric",
+  "matched_rows": 2808,
+  "matched_name_counts": {
+    "Burger King": {
+      "Бургер Кинг": 540
+    },
+    "KFC": {
+      "KFC": 702,
+      "KFC shell Ржавки": 1,
+      "KFC Авто": 104
+    },
+    "Rostic's": {
+      "ROSTIC'S Авто": 1,
+      "Rostic's": 49,
+      "Rostic's Авто": 4
+    },
+    "Вкусно — и точка": {
+      "Вкусно — и точка": 1181,
+      "Вкусно — и точка. Авто": 224,
+      "Вкусно — и точка. Киоск": 2
+    }
+  },
+  "matched_rating_counts": {
+    "Вкусно — и точка": {
+      "1": 282,
+      "2": 80,
+      "3": 151,
+      "4": 168,
+      "5": 726
+    },
+    "Burger King": {
+      "1": 97,
+      "2": 30,
+      "3": 45,
+      "4": 82,
+      "5": 286
+    },
+    "KFC": {
+      "0": 1,
+      "1": 170,
+      "2": 71,
+      "3": 75,
+      "4": 103,
+      "5": 387
+    },
+    "Rostic's": {
+      "1": 8,
+      "2": 6,
+      "3": 4,
+      "4": 4,
+      "5": 32
+    }
+  },
+  "usable_rows_before_dedup": 2532,
+  "label_conflict_groups": 0,
+  "cross_brand_duplicate_groups": 0,
+  "normalized_duplicate_extra": 0,
+  "manual_normalized_overlap_rows_removed": 0,
+  "eligible_rows": 2532,
+  "eligible_class_counts": {
+    "Вкусно — и точка": {
+      "0": 362,
+      "1": 894
+    },
+    "Burger King": {
+      "0": 127,
+      "1": 368
+    },
+    "KFC": {
+      "0": 241,
+      "1": 490
+    },
+    "Rostic's": {
+      "0": 14,
+      "1": 36
+    }
+  },
+  "eligible_rating_counts": {
+    "Вкусно — и точка": {
+      "1": 282,
+      "2": 80,
+      "4": 168,
+      "5": 726
+    },
+    "Burger King": {
+      "1": 97,
+      "2": 30,
+      "4": 82,
+      "5": 286
+    },
+    "KFC": {
+      "1": 170,
+      "2": 71,
+      "4": 103,
+      "5": 387
+    },
+    "Rostic's": {
+      "1": 8,
+      "2": 6,
+      "4": 4,
+      "5": 32
+    }
+  },
+  "source": "data/raw/geo_reviews/data/train-00000-of-00001-49261e4e5a35a5a0.parquet",
+  "random_seed": 20261118,
+  "sample_rows": 1000,
+  "sample_quotas_per_label": {
+    "KFC": 180,
+    "Burger King": 127,
+    "Вкусно — и точка": 179,
+    "Rostic's": 14
+  },
+  "sample_class_counts": {
+    "0": 500,
+    "1": 500
+  },
+  "sample_brand_class_counts": {
+    "KFC": {
+      "0": 180,
+      "1": 180
+    },
+    "Burger King": {
+      "0": 127,
+      "1": 127
+    },
+    "Вкусно — и точка": {
+      "0": 179,
+      "1": 179
+    },
+    "Rostic's": {
+      "0": 14,
+      "1": 14
+    }
+  }
+}

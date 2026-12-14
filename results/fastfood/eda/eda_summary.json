@@ -1,0 +1,74 @@
+{
+  "sample_rows": 1000,
+  "brand_counts": {
+    "KFC": 360,
+    "Вкусно — и точка": 358,
+    "Burger King": 254,
+    "Rostic's": 28
+  },
+  "brand_class_counts": {
+    "KFC": {
+      "0": 180,
+      "1": 180
+    },
+    "Burger King": {
+      "0": 127,
+      "1": 127
+    },
+    "Вкусно — и точка": {
+      "0": 179,
+      "1": 179
+    },
+    "Rostic's": {
+      "0": 14,
+      "1": 14
+    }
+  },
+  "rating_counts": {
+    "1": 367,
+    "2": 133,
+    "4": 102,
+    "5": 398
+  },
+  "length_chars_by_brand": {
+    "KFC": {
+      "min": 14,
+      "median": 191.0,
+      "mean": 260.6972222222222,
+      "max": 1444
+    },
+    "Burger King": {
+      "min": 14,
+      "median": 215.5,
+      "mean": 283.3267716535433,
+      "max": 1872
+    },
+    "Вкусно — и точка": {
+      "min": 14,
+      "median": 214.5,
+      "mean": 277.68435754189943,
+      "max": 1033
+    },
+    "Rostic's": {
+      "min": 83,
+      "median": 277.0,
+      "mean": 315.60714285714283,
+      "max": 1066
+    }
+  },
+  "original_split_counts": {
+    "train": 700,
+    "validation": 150,
+    "test": 150
+  },
+  "manual_split_counts": {
+    "train": 900,
+    "validation": 150,
+    "test": 150
+  },
+  "otzyvru_brand_counts": {
+    "Burger King": 70,
+    "KFC": 70,
+    "McDonald's": 60
+  }
+}

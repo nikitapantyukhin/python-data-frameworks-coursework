@@ -1,0 +1,60 @@
+{
+  "main": {
+    "Geometric": {
+      "fid": 20.39815014329315,
+      "n_reference": 1224,
+      "n_comparison": 1224,
+      "seconds": 25.544518381007947
+    },
+    "Photometric": {
+      "fid": 3.0407450748851943,
+      "n_reference": 1224,
+      "n_comparison": 1224,
+      "seconds": 18.997109769989038
+    },
+    "Synthetic": {
+      "fid": 11.561935556874005,
+      "n_reference": 1224,
+      "n_comparison": 1224,
+      "seconds": 22.156808178988285
+    },
+    "Original baseline": {
+      "fid": 58.21611652774709,
+      "n_reference": 880,
+      "n_comparison": 880,
+      "seconds": 19.59559890499804
+    }
+  },
+  "repeats": [
+    {
+      "seed": 20261206,
+      "images": 500,
+      "values": {
+        "Geometric": 35.57723213394968,
+        "Photometric": 4.7874461679678575,
+        "Synthetic": 19.21940438954971,
+        "Original baseline": 86.85950560273909
+      }
+    },
+    {
+      "seed": 20261207,
+      "images": 500,
+      "values": {
+        "Geometric": 35.063756750841776,
+        "Photometric": 4.721277150788012,
+        "Synthetic": 20.0520879253707,
+        "Original baseline": 87.39681813139958
+      }
+    },
+    {
+      "seed": 20261208,
+      "images": 500,
+      "values": {
+        "Geometric": 35.341047252934516,
+        "Photometric": 4.787256650378879,
+        "Synthetic": 20.04335414941653,
+        "Original baseline": 86.93171797763983
+      }
+    }
+  ]
+}

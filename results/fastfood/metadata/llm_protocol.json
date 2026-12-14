@@ -1,0 +1,17 @@
+{
+  "tool": "Codex desktop assistant",
+  "model": "GPT-6 (system identity; exact serving variant unavailable)",
+  "prompt": "Перефразируй каждый русский пользовательский отзыв естественным языком. Сохрани смысл, тональность, существенные детали, отрицания, числа, названия и факты; ничего не придумывай. Не исправляй слабую метку по рейтингу. Меняй формулировки и структуру, избегай шаблонов и дословного копирования. Верни JSONL с parent_source_id и text. Источники — исключительно Original train.",
+  "external_generation_services": false,
+  "seed_for_selection": 20261118,
+  "generation_mode": "Direct assistant authoring in the existing chat; prompt is a working instruction summary, not an API request.",
+  "user_request_file": "llm_user_request.txt",
+  "user_request_sha256": "034f660c73d92b4eba7936b47d8abc3850471bd8ab21bdec5d91320185ae2557",
+  "selection": "Shortest train reviews within each class; one variant per selected source. Length bias disclosed.",
+  "excluded_sources": [
+    "geo:196231"
+  ],
+  "planned_rows": 500,
+  "batch_size": 25,
+  "timing": "Batch import UTC timestamps recorded; exact model inference time unavailable."
+}

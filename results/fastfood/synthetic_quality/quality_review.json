@@ -1,0 +1,148 @@
+{
+  "reviewer": "Codex assistant; not independent human evaluation",
+  "groups": {
+    "Synonym": {
+      "pairs": 50,
+      "unique_parents": 50,
+      "method_label_counts": {
+        "Synonym:0": 25,
+        "Synonym:1": 25
+      },
+      "scores": {
+        "meaning": {
+          "2": 50
+        },
+        "facts": {
+          "2": 50
+        },
+        "sentiment": {
+          "2": 50
+        },
+        "negation": {
+          "2": 50
+        },
+        "grammar": {
+          "1": 45,
+          "2": 5
+        },
+        "naturalness": {
+          "0": 2,
+          "1": 8,
+          "2": 40
+        },
+        "change": {
+          "1": 50
+        }
+      },
+      "source_label_assessment": {
+        "match": 45,
+        "ambiguous": 3,
+        "mismatch": 2
+      },
+      "generation_issues": {
+        "none": 47,
+        "language_only": 3
+      },
+      "invented_details": 0,
+      "invented_details_uncertain": 0
+    },
+    "LLM": {
+      "pairs": 50,
+      "unique_parents": 50,
+      "method_label_counts": {
+        "LLM:0": 25,
+        "LLM:1": 25
+      },
+      "scores": {
+        "meaning": {
+          "2": 50
+        },
+        "facts": {
+          "1": 6,
+          "2": 44
+        },
+        "sentiment": {
+          "2": 50
+        },
+        "negation": {
+          "2": 50
+        },
+        "grammar": {
+          "1": 8,
+          "2": 42
+        },
+        "naturalness": {
+          "1": 2,
+          "2": 48
+        },
+        "change": {
+          "2": 50
+        }
+      },
+      "source_label_assessment": {
+        "match": 48,
+        "mismatch": 1,
+        "ambiguous": 1
+      },
+      "generation_issues": {
+        "none": 42,
+        "meaning_or_facts": 3,
+        "uncertain": 3,
+        "language_only": 2
+      },
+      "invented_details": 1,
+      "invented_details_uncertain": 3
+    },
+    "Synthetic": {
+      "pairs": 100,
+      "unique_parents": 97,
+      "method_label_counts": {
+        "LLM:0": 25,
+        "LLM:1": 25,
+        "Synonym:0": 25,
+        "Synonym:1": 25
+      },
+      "scores": {
+        "meaning": {
+          "2": 100
+        },
+        "facts": {
+          "1": 6,
+          "2": 94
+        },
+        "sentiment": {
+          "2": 100
+        },
+        "negation": {
+          "2": 100
+        },
+        "grammar": {
+          "1": 53,
+          "2": 47
+        },
+        "naturalness": {
+          "0": 2,
+          "1": 10,
+          "2": 88
+        },
+        "change": {
+          "1": 50,
+          "2": 50
+        }
+      },
+      "source_label_assessment": {
+        "match": 93,
+        "ambiguous": 4,
+        "mismatch": 3
+      },
+      "generation_issues": {
+        "none": 89,
+        "language_only": 5,
+        "meaning_or_facts": 3,
+        "uncertain": 3
+      },
+      "invented_details": 1,
+      "invented_details_uncertain": 3
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "rows": 500000,
+  "missing_names": 970,
+  "empty_texts": 0,
+  "full_duplicate_extras": 1,
+  "text_duplicate_extras": 115,
+  "rating_counts": {
+    "0": 200,
+    "1": 34351,
+    "2": 12088,
+    "3": 21686,
+    "4": 41160,
+    "5": 390515
+  }
+}

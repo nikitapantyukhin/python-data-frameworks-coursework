@@ -1,0 +1,133 @@
+{
+  "Geometric": {
+    "pairs": 50,
+    "object_classes": [
+      "dislike",
+      "fist",
+      "like",
+      "palm"
+    ],
+    "multi_object_pairs": 0,
+    "multiclass_pairs": 0,
+    "scores": {
+      "gesture": {
+        "1": 2,
+        "2": 48
+      },
+      "visibility": {
+        "1": 17,
+        "2": 33
+      },
+      "boxes": {
+        "2": 50
+      },
+      "objects": {
+        "2": 50
+      },
+      "defects": {
+        "1": 24,
+        "2": 26
+      },
+      "naturalness": {
+        "1": 24,
+        "2": 26
+      },
+      "change": {
+        "1": 10,
+        "2": 40
+      }
+    },
+    "issue_origins": {
+      "new": 17,
+      "none": 14,
+      "inherited": 12,
+      "mixed": 7
+    }
+  },
+  "Photometric": {
+    "pairs": 50,
+    "object_classes": [
+      "dislike",
+      "fist",
+      "like",
+      "palm"
+    ],
+    "multi_object_pairs": 0,
+    "multiclass_pairs": 0,
+    "scores": {
+      "gesture": {
+        "1": 4,
+        "2": 46
+      },
+      "visibility": {
+        "1": 19,
+        "2": 31
+      },
+      "boxes": {
+        "2": 50
+      },
+      "objects": {
+        "2": 50
+      },
+      "defects": {
+        "2": 50
+      },
+      "naturalness": {
+        "2": 50
+      },
+      "change": {
+        "1": 38,
+        "2": 12
+      }
+    },
+    "issue_origins": {
+      "none": 29,
+      "inherited": 21
+    }
+  },
+  "Synthetic": {
+    "pairs": 100,
+    "object_classes": [
+      "dislike",
+      "fist",
+      "like",
+      "palm"
+    ],
+    "multi_object_pairs": 0,
+    "multiclass_pairs": 0,
+    "scores": {
+      "gesture": {
+        "1": 6,
+        "2": 94
+      },
+      "visibility": {
+        "1": 36,
+        "2": 64
+      },
+      "boxes": {
+        "2": 100
+      },
+      "objects": {
+        "2": 100
+      },
+      "defects": {
+        "1": 24,
+        "2": 76
+      },
+      "naturalness": {
+        "1": 24,
+        "2": 76
+      },
+      "change": {
+        "1": 48,
+        "2": 52
+      }
+    },
+    "issue_origins": {
+      "none": 43,
+      "inherited": 33,
+      "new": 17,
+      "mixed": 7
+    }
+  }
+}

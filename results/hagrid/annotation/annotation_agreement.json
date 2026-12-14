@@ -1,0 +1,3472 @@
+{
+  "shared_source_ids": 200,
+  "only_participant_1": [],
+  "only_participant_2": [],
+  "same_image_urls": 200,
+  "class_multiset_agreement_tasks": 200,
+  "single_label_tasks": 200,
+  "single_label_class_matches": 200,
+  "single_label_class_mismatches": 0,
+  "percentage_agreement": 1.0,
+  "percentage_disagreement": 0.0,
+  "cohens_kappa": 1.0,
+  "class_agreement_matrix": {
+    "like": {
+      "like": 50,
+      "dislike": 0,
+      "palm": 0,
+      "fist": 0
+    },
+    "dislike": {
+      "like": 0,
+      "dislike": 50,
+      "palm": 0,
+      "fist": 0
+    },
+    "palm": {
+      "like": 0,
+      "dislike": 0,
+      "palm": 50,
+      "fist": 0
+    },
+    "fist": {
+      "like": 0,
+      "dislike": 0,
+      "palm": 0,
+      "fist": 50
+    }
+  },
+  "matched_boxes": 200,
+  "exact_box_matches": 0,
+  "differing_box_matches": 200,
+  "unmatched_boxes_participant_1": 0,
+  "unmatched_boxes_participant_2": 0,
+  "iou_min": 0.9127881675179678,
+  "iou_max": 0.9989798011452308,
+  "iou_mean": 0.9541687108132191,
+  "iou_median": 0.9551513964661578,
+  "iou_std_population": 0.018437131692355314,
+  "iou_at_least_0_5": 200,
+  "iou_at_least_0_75": 200,
+  "iou_at_least_0_9": 200,
+  "iou_at_least_0_95": 113,
+  "iou_thresholds": {
+    "0.50": {
+      "count": 200,
+      "share": 1.0
+    },
+    "0.75": {
+      "count": 200,
+      "share": 1.0
+    },
+    "0.90": {
+      "count": 200,
+      "share": 1.0
+    },
+    "0.95": {
+      "count": 113,
+      "share": 0.565
+    }
+  },
+  "iou_by_class": {
+    "like": {
+      "count": 50,
+      "mean": 0.9532399600590267,
+      "median": 0.9557917947760726,
+      "min": 0.9127881675179678,
+      "max": 0.9975292127096741,
+      "std_population": 0.017603264371318764
+    },
+    "dislike": {
+      "count": 50,
+      "mean": 0.9528915197128515,
+      "median": 0.9550105905068365,
+      "min": 0.9197406647359418,
+      "max": 0.9878985856377096,
+      "std_population": 0.017191114505859483
+    },
+    "palm": {
+      "count": 50,
+      "mean": 0.9516676145246797,
+      "median": 0.949446904834615,
+      "min": 0.9163230419367857,
+      "max": 0.9987568332839798,
+      "std_population": 0.019285869693355596
+    },
+    "fist": {
+      "count": 50,
+      "mean": 0.9588757489563183,
+      "median": 0.9566762210335343,
+      "min": 0.9198399012079636,
+      "max": 0.9989798011452308,
+      "std_population": 0.018747045368814757
+    }
+  },
+  "iou_values": [
+    0.9590305566601675,
+    0.9633955232196771,
+    0.929377582864851,
+    0.9975292127096741,
+    0.9197406647359418,
+    0.966361545754137,
+    0.946853061882997,
+    0.9561942544015967,
+    0.9544053621241066,
+    0.9698085967929848,
+    0.9569023129799773,
+    0.9450948565482669,
+    0.9502283339377322,
+    0.9322128547118044,
+    0.9678213964413449,
+    0.9846709363629986,
+    0.9625624796949142,
+    0.9547583533564156,
+    0.948646269168348,
+    0.9840836943195778,
+    0.9353120421354068,
+    0.9440601159802245,
+    0.9632957957778654,
+    0.9587075344412782,
+    0.9503293048112983,
+    0.9127881675179678,
+    0.9367247432128107,
+    0.9722343908680359,
+    0.9615079176108271,
+    0.994401740920926,
+    0.962655940913295,
+    0.974847757477003,
+    0.9699358005361208,
+    0.9637163340885871,
+    0.9768156615728439,
+    0.9231181934795046,
+    0.9564459272287957,
+    0.9637773788356755,
+    0.945425904915299,
+    0.9435141556376849,
+    0.9643390164650524,
+    0.955652531171388,
+    0.92937409277873,
+    0.9705648311134711,
+    0.9278521685699449,
+    0.9437457202373694,
+    0.9549959396646401,
+    0.9447048419425121,
+    0.9707595288058491,
+    0.9835070713577643,
+    0.9388135421152934,
+    0.9568974511650232,
+    0.9702314044801147,
+    0.9534257064732131,
+    0.9610119261128423,
+    0.9682465122571987,
+    0.9381236456542696,
+    0.957103137428392,
+    0.983279086815359,
+    0.9774987047189148,
+    0.9905426604526608,
+    0.9987568332839798,
+    0.9263894009536663,
+    0.9515433453468712,
+    0.9463660369468093,
+    0.9615204728247873,
+    0.9867600869582983,
+    0.9258360150934835,
+    0.9494358716645449,
+    0.9295512800618395,
+    0.9363891443096971,
+    0.9441698226526818,
+    0.9980024787371227,
+    0.9435968591389108,
+    0.9511792311853231,
+    0.9563163942328774,
+    0.9572819655279451,
+    0.9396277934116876,
+    0.9359642197606992,
+    0.9732496565422819,
+    0.9878985856377096,
+    0.9756111149142136,
+    0.9689189838133019,
+    0.9685406466282442,
+    0.9555268744600615,
+    0.9529569650467412,
+    0.9565004397062318,
+    0.9220114422322618,
+    0.9484215949660783,
+    0.9415298037379307,
+    0.9639525002962838,
+    0.9696845512823201,
+    0.930517669218718,
+    0.9305730501292652,
+    0.9849802055833056,
+    0.9418231141633204,
+    0.9457265245499966,
+    0.9439049492180889,
+    0.926020611476677,
+    0.9836317675151881,
+    0.9703150341949403,
+    0.9636822694791707,
+    0.9440759785239108,
+    0.9404091354559171,
+    0.9488367360660521,
+    0.9662056038193061,
+    0.9207925454672805,
+    0.9401533270797401,
+    0.9457784737793736,
+    0.9560567150920836,
+    0.936558858520163,
+    0.939391123204067,
+    0.9303041312027465,
+    0.9588761514845291,
+    0.9291330325017957,
+    0.9521808514186672,
+    0.9443236289209301,
+    0.9748650966135342,
+    0.9531017255369447,
+    0.964333008560987,
+    0.9727270810154661,
+    0.9594976948073092,
+    0.9613886915856449,
+    0.9226309864620614,
+    0.9553068532676753,
+    0.9546478102394874,
+    0.9734389651298821,
+    0.9862968292564499,
+    0.9291227948385448,
+    0.9462284522220551,
+    0.9740684883079915,
+    0.9163230419367857,
+    0.9734285577762465,
+    0.9494689462715209,
+    0.9412934604474716,
+    0.9989798011452308,
+    0.9640541003384133,
+    0.9667803853769935,
+    0.9371709474721924,
+    0.9717984747919881,
+    0.978365226414068,
+    0.9400462713785444,
+    0.9793470884546924,
+    0.9584092864372359,
+    0.9340142286904964,
+    0.9731516955746925,
+    0.9621076309270251,
+    0.9656551302163452,
+    0.9409363906901067,
+    0.9413460695910947,
+    0.9591053679801796,
+    0.9250743043466916,
+    0.9477272942863474,
+    0.9273964325372829,
+    0.9477145784839069,
+    0.9561802023735879,
+    0.9499243033629762,
+    0.9569065148382729,
+    0.9776148524228139,
+    0.9793344543691598,
+    0.9575349410859292,
+    0.9418481726763654,
+    0.9534120139087323,
+    0.9651219355598156,
+    0.9679081516104139,
+    0.9303038443495586,
+    0.9279812705979056,
+    0.9459399672767558,
+    0.9198399012079636,
+    0.9663208218506045,
+    0.964160337259608,
+    0.9734044405176012,
+    0.9442302190159381,
+    0.9598522352947044,
+    0.9451341576987039,
+    0.9274349053367592,
+    0.9704870293839304,
+    0.9556718069531053,
+    0.9389620371472999,
+    0.9489585499145093,
+    0.9553733707741855,
+    0.9772672801625427,
+    0.9350451117969009,
+    0.9406901181349754,
+    0.9630475056519873,
+    0.9464113130416284,
+    0.9228633113320719,
+    0.9647996811261265,
+    0.9826673874881717,
+    0.9300802779889977,
+    0.9369242904259307,
+    0.9278541730519528,
+    0.9487297847658878,
+    0.9457130378561833,
+    0.9570221463407068,
+    0.975706939767838,
+    0.9674109449577347,
+    0.9468264090744138,
+    0.9276161600169222,
+    0.9321725876369621
+  ],
+  "lowest_iou_tasks": [
+    {
+      "source_id": "hagrid_manual:026",
+      "image": "/data/local-files/?d=images/image_026.jpeg",
+      "participant_1_classes": [
+        "like"
+      ],
+      "participant_2_classes": [
+        "like"
+      ],
+      "iou_min": 0.9127881675179678,
+      "iou_mean": 0.9127881675179678,
+      "exact_boxes": 0,
+      "matched_boxes": 1,
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:132",
+      "image": "/data/local-files/?d=images/image_132.jpg",
+      "participant_1_classes": [
+        "palm"
+      ],
+      "participant_2_classes": [
+        "palm"
+      ],
+      "iou_min": 0.9163230419367857,
+      "iou_mean": 0.9163230419367857,
+      "exact_boxes": 0,
+      "matched_boxes": 1,
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:005",
+      "image": "/data/local-files/?d=images/image_005.jpg",
+      "participant_1_classes": [
+        "dislike"
+      ],
+      "participant_2_classes": [
+        "dislike"
+      ],
+      "iou_min": 0.9197406647359418,
+      "iou_mean": 0.9197406647359418,
+      "exact_boxes": 0,
+      "matched_boxes": 1,
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:169",
+      "image": "/data/local-files/?d=images/image_169.jpeg",
+      "participant_1_classes": [
+        "fist"
+      ],
+      "participant_2_classes": [
+        "fist"
+      ],
+      "iou_min": 0.9198399012079636,
+      "iou_mean": 0.9198399012079636,
+      "exact_boxes": 0,
+      "matched_boxes": 1,
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:107",
+      "image": "/data/local-files/?d=images/image_107.jpg",
+      "participant_1_classes": [
+        "like"
+      ],
+      "participant_2_classes": [
+        "like"
+      ],
+      "iou_min": 0.9207925454672805,
+      "iou_mean": 0.9207925454672805,
+      "exact_boxes": 0,
+      "matched_boxes": 1,
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:088",
+      "image": "/data/local-files/?d=images/image_088.jpg",
+      "participant_1_classes": [
+        "dislike"
+      ],
+      "participant_2_classes": [
+        "dislike"
+      ],
+      "iou_min": 0.9220114422322618,
+      "iou_mean": 0.9220114422322618,
+      "exact_boxes": 0,
+      "matched_boxes": 1,
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:124",
+      "image": "/data/local-files/?d=images/image_124.jpeg",
+      "participant_1_classes": [
+        "fist"
+      ],
+      "participant_2_classes": [
+        "fist"
+      ],
+      "iou_min": 0.9226309864620614,
+      "iou_mean": 0.9226309864620614,
+      "exact_boxes": 0,
+      "matched_boxes": 1,
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:187",
+      "image": "/data/local-files/?d=images/image_187.jpg",
+      "participant_1_classes": [
+        "palm"
+      ],
+      "participant_2_classes": [
+        "palm"
+      ],
+      "iou_min": 0.9228633113320719,
+      "iou_mean": 0.9228633113320719,
+      "exact_boxes": 0,
+      "matched_boxes": 1,
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:036",
+      "image": "/data/local-files/?d=images/image_036.jpg",
+      "participant_1_classes": [
+        "palm"
+      ],
+      "participant_2_classes": [
+        "palm"
+      ],
+      "iou_min": 0.9231181934795046,
+      "iou_mean": 0.9231181934795046,
+      "exact_boxes": 0,
+      "matched_boxes": 1,
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:152",
+      "image": "/data/local-files/?d=images/image_152.jpg",
+      "participant_1_classes": [
+        "like"
+      ],
+      "participant_2_classes": [
+        "like"
+      ],
+      "iou_min": 0.9250743043466916,
+      "iou_mean": 0.9250743043466916,
+      "exact_boxes": 0,
+      "matched_boxes": 1,
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    }
+  ],
+  "differing_tasks": [
+    {
+      "source_id": "hagrid_manual:001",
+      "image": "/data/local-files/?d=images/image_001.jpg",
+      "participant_1_classes": [
+        "palm"
+      ],
+      "participant_2_classes": [
+        "palm"
+      ],
+      "matched_ious": [
+        0.9590305566601675
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:002",
+      "image": "/data/local-files/?d=images/image_002.jpg",
+      "participant_1_classes": [
+        "fist"
+      ],
+      "participant_2_classes": [
+        "fist"
+      ],
+      "matched_ious": [
+        0.9633955232196771
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:003",
+      "image": "/data/local-files/?d=images/image_003.jpg",
+      "participant_1_classes": [
+        "dislike"
+      ],
+      "participant_2_classes": [
+        "dislike"
+      ],
+      "matched_ious": [
+        0.929377582864851
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:004",
+      "image": "/data/local-files/?d=images/image_004.jpeg",
+      "participant_1_classes": [
+        "like"
+      ],
+      "participant_2_classes": [
+        "like"
+      ],
+      "matched_ious": [
+        0.9975292127096741
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:005",
+      "image": "/data/local-files/?d=images/image_005.jpg",
+      "participant_1_classes": [
+        "dislike"
+      ],
+      "participant_2_classes": [
+        "dislike"
+      ],
+      "matched_ious": [
+        0.9197406647359418
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:006",
+      "image": "/data/local-files/?d=images/image_006.jpg",
+      "participant_1_classes": [
+        "palm"
+      ],
+      "participant_2_classes": [
+        "palm"
+      ],
+      "matched_ious": [
+        0.966361545754137
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:007",
+      "image": "/data/local-files/?d=images/image_007.jpg",
+      "participant_1_classes": [
+        "like"
+      ],
+      "participant_2_classes": [
+        "like"
+      ],
+      "matched_ious": [
+        0.946853061882997
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:008",
+      "image": "/data/local-files/?d=images/image_008.jpg",
+      "participant_1_classes": [
+        "like"
+      ],
+      "participant_2_classes": [
+        "like"
+      ],
+      "matched_ious": [
+        0.9561942544015967
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:009",
+      "image": "/data/local-files/?d=images/image_009.jpg",
+      "participant_1_classes": [
+        "palm"
+      ],
+      "participant_2_classes": [
+        "palm"
+      ],
+      "matched_ious": [
+        0.9544053621241066
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:010",
+      "image": "/data/local-files/?d=images/image_010.jpg",
+      "participant_1_classes": [
+        "fist"
+      ],
+      "participant_2_classes": [
+        "fist"
+      ],
+      "matched_ious": [
+        0.9698085967929848
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:011",
+      "image": "/data/local-files/?d=images/image_011.jpg",
+      "participant_1_classes": [
+        "like"
+      ],
+      "participant_2_classes": [
+        "like"
+      ],
+      "matched_ious": [
+        0.9569023129799773
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:012",
+      "image": "/data/local-files/?d=images/image_012.jpg",
+      "participant_1_classes": [
+        "dislike"
+      ],
+      "participant_2_classes": [
+        "dislike"
+      ],
+      "matched_ious": [
+        0.9450948565482669
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:013",
+      "image": "/data/local-files/?d=images/image_013.jpg",
+      "participant_1_classes": [
+        "fist"
+      ],
+      "participant_2_classes": [
+        "fist"
+      ],
+      "matched_ious": [
+        0.9502283339377322
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:014",
+      "image": "/data/local-files/?d=images/image_014.jpg",
+      "participant_1_classes": [
+        "like"
+      ],
+      "participant_2_classes": [
+        "like"
+      ],
+      "matched_ious": [
+        0.9322128547118044
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:015",
+      "image": "/data/local-files/?d=images/image_015.jpg",
+      "participant_1_classes": [
+        "fist"
+      ],
+      "participant_2_classes": [
+        "fist"
+      ],
+      "matched_ious": [
+        0.9678213964413449
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:016",
+      "image": "/data/local-files/?d=images/image_016.jpg",
+      "participant_1_classes": [
+        "palm"
+      ],
+      "participant_2_classes": [
+        "palm"
+      ],
+      "matched_ious": [
+        0.9846709363629986
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:017",
+      "image": "/data/local-files/?d=images/image_017.jpeg",
+      "participant_1_classes": [
+        "palm"
+      ],
+      "participant_2_classes": [
+        "palm"
+      ],
+      "matched_ious": [
+        0.9625624796949142
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:018",
+      "image": "/data/local-files/?d=images/image_018.jpg",
+      "participant_1_classes": [
+        "palm"
+      ],
+      "participant_2_classes": [
+        "palm"
+      ],
+      "matched_ious": [
+        0.9547583533564156
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:019",
+      "image": "/data/local-files/?d=images/image_019.jpg",
+      "participant_1_classes": [
+        "fist"
+      ],
+      "participant_2_classes": [
+        "fist"
+      ],
+      "matched_ious": [
+        0.948646269168348
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:020",
+      "image": "/data/local-files/?d=images/image_020.jpg",
+      "participant_1_classes": [
+        "fist"
+      ],
+      "participant_2_classes": [
+        "fist"
+      ],
+      "matched_ious": [
+        0.9840836943195778
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:021",
+      "image": "/data/local-files/?d=images/image_021.jpg",
+      "participant_1_classes": [
+        "palm"
+      ],
+      "participant_2_classes": [
+        "palm"
+      ],
+      "matched_ious": [
+        0.9353120421354068
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:022",
+      "image": "/data/local-files/?d=images/image_022.jpg",
+      "participant_1_classes": [
+        "dislike"
+      ],
+      "participant_2_classes": [
+        "dislike"
+      ],
+      "matched_ious": [
+        0.9440601159802245
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:023",
+      "image": "/data/local-files/?d=images/image_023.jpg",
+      "participant_1_classes": [
+        "like"
+      ],
+      "participant_2_classes": [
+        "like"
+      ],
+      "matched_ious": [
+        0.9632957957778654
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:024",
+      "image": "/data/local-files/?d=images/image_024.jpg",
+      "participant_1_classes": [
+        "fist"
+      ],
+      "participant_2_classes": [
+        "fist"
+      ],
+      "matched_ious": [
+        0.9587075344412782
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:025",
+      "image": "/data/local-files/?d=images/image_025.jpg",
+      "participant_1_classes": [
+        "dislike"
+      ],
+      "participant_2_classes": [
+        "dislike"
+      ],
+      "matched_ious": [
+        0.9503293048112983
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:026",
+      "image": "/data/local-files/?d=images/image_026.jpeg",
+      "participant_1_classes": [
+        "like"
+      ],
+      "participant_2_classes": [
+        "like"
+      ],
+      "matched_ious": [
+        0.9127881675179678
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:027",
+      "image": "/data/local-files/?d=images/image_027.jpg",
+      "participant_1_classes": [
+        "palm"
+      ],
+      "participant_2_classes": [
+        "palm"
+      ],
+      "matched_ious": [
+        0.9367247432128107
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:028",
+      "image": "/data/local-files/?d=images/image_028.jpeg",
+      "participant_1_classes": [
+        "fist"
+      ],
+      "participant_2_classes": [
+        "fist"
+      ],
+      "matched_ious": [
+        0.9722343908680359
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:029",
+      "image": "/data/local-files/?d=images/image_029.jpg",
+      "participant_1_classes": [
+        "like"
+      ],
+      "participant_2_classes": [
+        "like"
+      ],
+      "matched_ious": [
+        0.9615079176108271
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:030",
+      "image": "/data/local-files/?d=images/image_030.jpeg",
+      "participant_1_classes": [
+        "fist"
+      ],
+      "participant_2_classes": [
+        "fist"
+      ],
+      "matched_ious": [
+        0.994401740920926
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:031",
+      "image": "/data/local-files/?d=images/image_031.jpg",
+      "participant_1_classes": [
+        "like"
+      ],
+      "participant_2_classes": [
+        "like"
+      ],
+      "matched_ious": [
+        0.962655940913295
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:032",
+      "image": "/data/local-files/?d=images/image_032.jpg",
+      "participant_1_classes": [
+        "dislike"
+      ],
+      "participant_2_classes": [
+        "dislike"
+      ],
+      "matched_ious": [
+        0.974847757477003
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:033",
+      "image": "/data/local-files/?d=images/image_033.jpg",
+      "participant_1_classes": [
+        "fist"
+      ],
+      "participant_2_classes": [
+        "fist"
+      ],
+      "matched_ious": [
+        0.9699358005361208
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:034",
+      "image": "/data/local-files/?d=images/image_034.jpg",
+      "participant_1_classes": [
+        "dislike"
+      ],
+      "participant_2_classes": [
+        "dislike"
+      ],
+      "matched_ious": [
+        0.9637163340885871
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:035",
+      "image": "/data/local-files/?d=images/image_035.jpg",
+      "participant_1_classes": [
+        "fist"
+      ],
+      "participant_2_classes": [
+        "fist"
+      ],
+      "matched_ious": [
+        0.9768156615728439
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:036",
+      "image": "/data/local-files/?d=images/image_036.jpg",
+      "participant_1_classes": [
+        "palm"
+      ],
+      "participant_2_classes": [
+        "palm"
+      ],
+      "matched_ious": [
+        0.9231181934795046
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:037",
+      "image": "/data/local-files/?d=images/image_037.jpg",
+      "participant_1_classes": [
+        "fist"
+      ],
+      "participant_2_classes": [
+        "fist"
+      ],
+      "matched_ious": [
+        0.9564459272287957
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:038",
+      "image": "/data/local-files/?d=images/image_038.jpg",
+      "participant_1_classes": [
+        "like"
+      ],
+      "participant_2_classes": [
+        "like"
+      ],
+      "matched_ious": [
+        0.9637773788356755
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:039",
+      "image": "/data/local-files/?d=images/image_039.jpg",
+      "participant_1_classes": [
+        "dislike"
+      ],
+      "participant_2_classes": [
+        "dislike"
+      ],
+      "matched_ious": [
+        0.945425904915299
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:040",
+      "image": "/data/local-files/?d=images/image_040.jpg",
+      "participant_1_classes": [
+        "fist"
+      ],
+      "participant_2_classes": [
+        "fist"
+      ],
+      "matched_ious": [
+        0.9435141556376849
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:041",
+      "image": "/data/local-files/?d=images/image_041.jpeg",
+      "participant_1_classes": [
+        "palm"
+      ],
+      "participant_2_classes": [
+        "palm"
+      ],
+      "matched_ious": [
+        0.9643390164650524
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:042",
+      "image": "/data/local-files/?d=images/image_042.jpg",
+      "participant_1_classes": [
+        "fist"
+      ],
+      "participant_2_classes": [
+        "fist"
+      ],
+      "matched_ious": [
+        0.955652531171388
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:043",
+      "image": "/data/local-files/?d=images/image_043.jpg",
+      "participant_1_classes": [
+        "dislike"
+      ],
+      "participant_2_classes": [
+        "dislike"
+      ],
+      "matched_ious": [
+        0.92937409277873
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:044",
+      "image": "/data/local-files/?d=images/image_044.jpg",
+      "participant_1_classes": [
+        "dislike"
+      ],
+      "participant_2_classes": [
+        "dislike"
+      ],
+      "matched_ious": [
+        0.9705648311134711
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:045",
+      "image": "/data/local-files/?d=images/image_045.jpg",
+      "participant_1_classes": [
+        "dislike"
+      ],
+      "participant_2_classes": [
+        "dislike"
+      ],
+      "matched_ious": [
+        0.9278521685699449
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:046",
+      "image": "/data/local-files/?d=images/image_046.jpg",
+      "participant_1_classes": [
+        "dislike"
+      ],
+      "participant_2_classes": [
+        "dislike"
+      ],
+      "matched_ious": [
+        0.9437457202373694
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:047",
+      "image": "/data/local-files/?d=images/image_047.jpeg",
+      "participant_1_classes": [
+        "fist"
+      ],
+      "participant_2_classes": [
+        "fist"
+      ],
+      "matched_ious": [
+        0.9549959396646401
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:048",
+      "image": "/data/local-files/?d=images/image_048.jpg",
+      "participant_1_classes": [
+        "palm"
+      ],
+      "participant_2_classes": [
+        "palm"
+      ],
+      "matched_ious": [
+        0.9447048419425121
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:049",
+      "image": "/data/local-files/?d=images/image_049.jpeg",
+      "participant_1_classes": [
+        "dislike"
+      ],
+      "participant_2_classes": [
+        "dislike"
+      ],
+      "matched_ious": [
+        0.9707595288058491
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:050",
+      "image": "/data/local-files/?d=images/image_050.jpg",
+      "participant_1_classes": [
+        "like"
+      ],
+      "participant_2_classes": [
+        "like"
+      ],
+      "matched_ious": [
+        0.9835070713577643
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:051",
+      "image": "/data/local-files/?d=images/image_051.jpg",
+      "participant_1_classes": [
+        "dislike"
+      ],
+      "participant_2_classes": [
+        "dislike"
+      ],
+      "matched_ious": [
+        0.9388135421152934
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:052",
+      "image": "/data/local-files/?d=images/image_052.jpg",
+      "participant_1_classes": [
+        "dislike"
+      ],
+      "participant_2_classes": [
+        "dislike"
+      ],
+      "matched_ious": [
+        0.9568974511650232
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:053",
+      "image": "/data/local-files/?d=images/image_053.jpeg",
+      "participant_1_classes": [
+        "palm"
+      ],
+      "participant_2_classes": [
+        "palm"
+      ],
+      "matched_ious": [
+        0.9702314044801147
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:054",
+      "image": "/data/local-files/?d=images/image_054.jpg",
+      "participant_1_classes": [
+        "fist"
+      ],
+      "participant_2_classes": [
+        "fist"
+      ],
+      "matched_ious": [
+        0.9534257064732131
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:055",
+      "image": "/data/local-files/?d=images/image_055.jpeg",
+      "participant_1_classes": [
+        "like"
+      ],
+      "participant_2_classes": [
+        "like"
+      ],
+      "matched_ious": [
+        0.9610119261128423
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:056",
+      "image": "/data/local-files/?d=images/image_056.jpg",
+      "participant_1_classes": [
+        "dislike"
+      ],
+      "participant_2_classes": [
+        "dislike"
+      ],
+      "matched_ious": [
+        0.9682465122571987
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:057",
+      "image": "/data/local-files/?d=images/image_057.jpeg",
+      "participant_1_classes": [
+        "palm"
+      ],
+      "participant_2_classes": [
+        "palm"
+      ],
+      "matched_ious": [
+        0.9381236456542696
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:058",
+      "image": "/data/local-files/?d=images/image_058.jpg",
+      "participant_1_classes": [
+        "like"
+      ],
+      "participant_2_classes": [
+        "like"
+      ],
+      "matched_ious": [
+        0.957103137428392
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:059",
+      "image": "/data/local-files/?d=images/image_059.jpg",
+      "participant_1_classes": [
+        "fist"
+      ],
+      "participant_2_classes": [
+        "fist"
+      ],
+      "matched_ious": [
+        0.983279086815359
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:060",
+      "image": "/data/local-files/?d=images/image_060.jpg",
+      "participant_1_classes": [
+        "palm"
+      ],
+      "participant_2_classes": [
+        "palm"
+      ],
+      "matched_ious": [
+        0.9774987047189148
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:061",
+      "image": "/data/local-files/?d=images/image_061.jpg",
+      "participant_1_classes": [
+        "fist"
+      ],
+      "participant_2_classes": [
+        "fist"
+      ],
+      "matched_ious": [
+        0.9905426604526608
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:062",
+      "image": "/data/local-files/?d=images/image_062.jpeg",
+      "participant_1_classes": [
+        "palm"
+      ],
+      "participant_2_classes": [
+        "palm"
+      ],
+      "matched_ious": [
+        0.9987568332839798
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:063",
+      "image": "/data/local-files/?d=images/image_063.jpeg",
+      "participant_1_classes": [
+        "dislike"
+      ],
+      "participant_2_classes": [
+        "dislike"
+      ],
+      "matched_ious": [
+        0.9263894009536663
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:064",
+      "image": "/data/local-files/?d=images/image_064.jpg",
+      "participant_1_classes": [
+        "like"
+      ],
+      "participant_2_classes": [
+        "like"
+      ],
+      "matched_ious": [
+        0.9515433453468712
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:065",
+      "image": "/data/local-files/?d=images/image_065.jpg",
+      "participant_1_classes": [
+        "dislike"
+      ],
+      "participant_2_classes": [
+        "dislike"
+      ],
+      "matched_ious": [
+        0.9463660369468093
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:066",
+      "image": "/data/local-files/?d=images/image_066.jpeg",
+      "participant_1_classes": [
+        "dislike"
+      ],
+      "participant_2_classes": [
+        "dislike"
+      ],
+      "matched_ious": [
+        0.9615204728247873
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:067",
+      "image": "/data/local-files/?d=images/image_067.jpg",
+      "participant_1_classes": [
+        "like"
+      ],
+      "participant_2_classes": [
+        "like"
+      ],
+      "matched_ious": [
+        0.9867600869582983
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:068",
+      "image": "/data/local-files/?d=images/image_068.jpg",
+      "participant_1_classes": [
+        "like"
+      ],
+      "participant_2_classes": [
+        "like"
+      ],
+      "matched_ious": [
+        0.9258360150934835
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:069",
+      "image": "/data/local-files/?d=images/image_069.jpg",
+      "participant_1_classes": [
+        "fist"
+      ],
+      "participant_2_classes": [
+        "fist"
+      ],
+      "matched_ious": [
+        0.9494358716645449
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:070",
+      "image": "/data/local-files/?d=images/image_070.jpg",
+      "participant_1_classes": [
+        "fist"
+      ],
+      "participant_2_classes": [
+        "fist"
+      ],
+      "matched_ious": [
+        0.9295512800618395
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:071",
+      "image": "/data/local-files/?d=images/image_071.jpg",
+      "participant_1_classes": [
+        "palm"
+      ],
+      "participant_2_classes": [
+        "palm"
+      ],
+      "matched_ious": [
+        0.9363891443096971
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:072",
+      "image": "/data/local-files/?d=images/image_072.jpg",
+      "participant_1_classes": [
+        "like"
+      ],
+      "participant_2_classes": [
+        "like"
+      ],
+      "matched_ious": [
+        0.9441698226526818
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:073",
+      "image": "/data/local-files/?d=images/image_073.jpeg",
+      "participant_1_classes": [
+        "fist"
+      ],
+      "participant_2_classes": [
+        "fist"
+      ],
+      "matched_ious": [
+        0.9980024787371227
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:074",
+      "image": "/data/local-files/?d=images/image_074.jpg",
+      "participant_1_classes": [
+        "palm"
+      ],
+      "participant_2_classes": [
+        "palm"
+      ],
+      "matched_ious": [
+        0.9435968591389108
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:075",
+      "image": "/data/local-files/?d=images/image_075.jpg",
+      "participant_1_classes": [
+        "palm"
+      ],
+      "participant_2_classes": [
+        "palm"
+      ],
+      "matched_ious": [
+        0.9511792311853231
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:076",
+      "image": "/data/local-files/?d=images/image_076.jpg",
+      "participant_1_classes": [
+        "fist"
+      ],
+      "participant_2_classes": [
+        "fist"
+      ],
+      "matched_ious": [
+        0.9563163942328774
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:077",
+      "image": "/data/local-files/?d=images/image_077.jpg",
+      "participant_1_classes": [
+        "dislike"
+      ],
+      "participant_2_classes": [
+        "dislike"
+      ],
+      "matched_ious": [
+        0.9572819655279451
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:078",
+      "image": "/data/local-files/?d=images/image_078.jpg",
+      "participant_1_classes": [
+        "palm"
+      ],
+      "participant_2_classes": [
+        "palm"
+      ],
+      "matched_ious": [
+        0.9396277934116876
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:079",
+      "image": "/data/local-files/?d=images/image_079.jpeg",
+      "participant_1_classes": [
+        "dislike"
+      ],
+      "participant_2_classes": [
+        "dislike"
+      ],
+      "matched_ious": [
+        0.9359642197606992
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:080",
+      "image": "/data/local-files/?d=images/image_080.jpg",
+      "participant_1_classes": [
+        "like"
+      ],
+      "participant_2_classes": [
+        "like"
+      ],
+      "matched_ious": [
+        0.9732496565422819
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:081",
+      "image": "/data/local-files/?d=images/image_081.jpg",
+      "participant_1_classes": [
+        "dislike"
+      ],
+      "participant_2_classes": [
+        "dislike"
+      ],
+      "matched_ious": [
+        0.9878985856377096
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:082",
+      "image": "/data/local-files/?d=images/image_082.jpg",
+      "participant_1_classes": [
+        "fist"
+      ],
+      "participant_2_classes": [
+        "fist"
+      ],
+      "matched_ious": [
+        0.9756111149142136
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:083",
+      "image": "/data/local-files/?d=images/image_083.jpg",
+      "participant_1_classes": [
+        "fist"
+      ],
+      "participant_2_classes": [
+        "fist"
+      ],
+      "matched_ious": [
+        0.9689189838133019
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:084",
+      "image": "/data/local-files/?d=images/image_084.jpg",
+      "participant_1_classes": [
+        "dislike"
+      ],
+      "participant_2_classes": [
+        "dislike"
+      ],
+      "matched_ious": [
+        0.9685406466282442
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:085",
+      "image": "/data/local-files/?d=images/image_085.jpg",
+      "participant_1_classes": [
+        "like"
+      ],
+      "participant_2_classes": [
+        "like"
+      ],
+      "matched_ious": [
+        0.9555268744600615
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:086",
+      "image": "/data/local-files/?d=images/image_086.jpg",
+      "participant_1_classes": [
+        "like"
+      ],
+      "participant_2_classes": [
+        "like"
+      ],
+      "matched_ious": [
+        0.9529569650467412
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:087",
+      "image": "/data/local-files/?d=images/image_087.jpg",
+      "participant_1_classes": [
+        "palm"
+      ],
+      "participant_2_classes": [
+        "palm"
+      ],
+      "matched_ious": [
+        0.9565004397062318
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:088",
+      "image": "/data/local-files/?d=images/image_088.jpg",
+      "participant_1_classes": [
+        "dislike"
+      ],
+      "participant_2_classes": [
+        "dislike"
+      ],
+      "matched_ious": [
+        0.9220114422322618
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:089",
+      "image": "/data/local-files/?d=images/image_089.jpg",
+      "participant_1_classes": [
+        "fist"
+      ],
+      "participant_2_classes": [
+        "fist"
+      ],
+      "matched_ious": [
+        0.9484215949660783
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:090",
+      "image": "/data/local-files/?d=images/image_090.jpeg",
+      "participant_1_classes": [
+        "palm"
+      ],
+      "participant_2_classes": [
+        "palm"
+      ],
+      "matched_ious": [
+        0.9415298037379307
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:091",
+      "image": "/data/local-files/?d=images/image_091.jpg",
+      "participant_1_classes": [
+        "palm"
+      ],
+      "participant_2_classes": [
+        "palm"
+      ],
+      "matched_ious": [
+        0.9639525002962838
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:092",
+      "image": "/data/local-files/?d=images/image_092.jpg",
+      "participant_1_classes": [
+        "dislike"
+      ],
+      "participant_2_classes": [
+        "dislike"
+      ],
+      "matched_ious": [
+        0.9696845512823201
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:093",
+      "image": "/data/local-files/?d=images/image_093.jpg",
+      "participant_1_classes": [
+        "like"
+      ],
+      "participant_2_classes": [
+        "like"
+      ],
+      "matched_ious": [
+        0.930517669218718
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:094",
+      "image": "/data/local-files/?d=images/image_094.jpeg",
+      "participant_1_classes": [
+        "palm"
+      ],
+      "participant_2_classes": [
+        "palm"
+      ],
+      "matched_ious": [
+        0.9305730501292652
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:095",
+      "image": "/data/local-files/?d=images/image_095.jpg",
+      "participant_1_classes": [
+        "palm"
+      ],
+      "participant_2_classes": [
+        "palm"
+      ],
+      "matched_ious": [
+        0.9849802055833056
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:096",
+      "image": "/data/local-files/?d=images/image_096.jpg",
+      "participant_1_classes": [
+        "like"
+      ],
+      "participant_2_classes": [
+        "like"
+      ],
+      "matched_ious": [
+        0.9418231141633204
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:097",
+      "image": "/data/local-files/?d=images/image_097.jpg",
+      "participant_1_classes": [
+        "dislike"
+      ],
+      "participant_2_classes": [
+        "dislike"
+      ],
+      "matched_ious": [
+        0.9457265245499966
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:098",
+      "image": "/data/local-files/?d=images/image_098.jpg",
+      "participant_1_classes": [
+        "dislike"
+      ],
+      "participant_2_classes": [
+        "dislike"
+      ],
+      "matched_ious": [
+        0.9439049492180889
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:099",
+      "image": "/data/local-files/?d=images/image_099.jpeg",
+      "participant_1_classes": [
+        "palm"
+      ],
+      "participant_2_classes": [
+        "palm"
+      ],
+      "matched_ious": [
+        0.926020611476677
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:100",
+      "image": "/data/local-files/?d=images/image_100.jpg",
+      "participant_1_classes": [
+        "dislike"
+      ],
+      "participant_2_classes": [
+        "dislike"
+      ],
+      "matched_ious": [
+        0.9836317675151881
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:101",
+      "image": "/data/local-files/?d=images/image_101.jpg",
+      "participant_1_classes": [
+        "like"
+      ],
+      "participant_2_classes": [
+        "like"
+      ],
+      "matched_ious": [
+        0.9703150341949403
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:102",
+      "image": "/data/local-files/?d=images/image_102.jpg",
+      "participant_1_classes": [
+        "dislike"
+      ],
+      "participant_2_classes": [
+        "dislike"
+      ],
+      "matched_ious": [
+        0.9636822694791707
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:103",
+      "image": "/data/local-files/?d=images/image_103.jpeg",
+      "participant_1_classes": [
+        "palm"
+      ],
+      "participant_2_classes": [
+        "palm"
+      ],
+      "matched_ious": [
+        0.9440759785239108
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:104",
+      "image": "/data/local-files/?d=images/image_104.jpg",
+      "participant_1_classes": [
+        "fist"
+      ],
+      "participant_2_classes": [
+        "fist"
+      ],
+      "matched_ious": [
+        0.9404091354559171
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:105",
+      "image": "/data/local-files/?d=images/image_105.jpg",
+      "participant_1_classes": [
+        "like"
+      ],
+      "participant_2_classes": [
+        "like"
+      ],
+      "matched_ious": [
+        0.9488367360660521
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:106",
+      "image": "/data/local-files/?d=images/image_106.jpg",
+      "participant_1_classes": [
+        "palm"
+      ],
+      "participant_2_classes": [
+        "palm"
+      ],
+      "matched_ious": [
+        0.9662056038193061
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:107",
+      "image": "/data/local-files/?d=images/image_107.jpg",
+      "participant_1_classes": [
+        "like"
+      ],
+      "participant_2_classes": [
+        "like"
+      ],
+      "matched_ious": [
+        0.9207925454672805
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:108",
+      "image": "/data/local-files/?d=images/image_108.jpeg",
+      "participant_1_classes": [
+        "like"
+      ],
+      "participant_2_classes": [
+        "like"
+      ],
+      "matched_ious": [
+        0.9401533270797401
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:109",
+      "image": "/data/local-files/?d=images/image_109.jpg",
+      "participant_1_classes": [
+        "like"
+      ],
+      "participant_2_classes": [
+        "like"
+      ],
+      "matched_ious": [
+        0.9457784737793736
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:110",
+      "image": "/data/local-files/?d=images/image_110.jpg",
+      "participant_1_classes": [
+        "like"
+      ],
+      "participant_2_classes": [
+        "like"
+      ],
+      "matched_ious": [
+        0.9560567150920836
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:111",
+      "image": "/data/local-files/?d=images/image_111.jpg",
+      "participant_1_classes": [
+        "palm"
+      ],
+      "participant_2_classes": [
+        "palm"
+      ],
+      "matched_ious": [
+        0.936558858520163
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:112",
+      "image": "/data/local-files/?d=images/image_112.jpg",
+      "participant_1_classes": [
+        "fist"
+      ],
+      "participant_2_classes": [
+        "fist"
+      ],
+      "matched_ious": [
+        0.939391123204067
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:113",
+      "image": "/data/local-files/?d=images/image_113.jpg",
+      "participant_1_classes": [
+        "dislike"
+      ],
+      "participant_2_classes": [
+        "dislike"
+      ],
+      "matched_ious": [
+        0.9303041312027465
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:114",
+      "image": "/data/local-files/?d=images/image_114.jpg",
+      "participant_1_classes": [
+        "like"
+      ],
+      "participant_2_classes": [
+        "like"
+      ],
+      "matched_ious": [
+        0.9588761514845291
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:115",
+      "image": "/data/local-files/?d=images/image_115.jpg",
+      "participant_1_classes": [
+        "fist"
+      ],
+      "participant_2_classes": [
+        "fist"
+      ],
+      "matched_ious": [
+        0.9291330325017957
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:116",
+      "image": "/data/local-files/?d=images/image_116.jpg",
+      "participant_1_classes": [
+        "palm"
+      ],
+      "participant_2_classes": [
+        "palm"
+      ],
+      "matched_ious": [
+        0.9521808514186672
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:117",
+      "image": "/data/local-files/?d=images/image_117.jpg",
+      "participant_1_classes": [
+        "fist"
+      ],
+      "participant_2_classes": [
+        "fist"
+      ],
+      "matched_ious": [
+        0.9443236289209301
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:118",
+      "image": "/data/local-files/?d=images/image_118.jpg",
+      "participant_1_classes": [
+        "fist"
+      ],
+      "participant_2_classes": [
+        "fist"
+      ],
+      "matched_ious": [
+        0.9748650966135342
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:119",
+      "image": "/data/local-files/?d=images/image_119.jpg",
+      "participant_1_classes": [
+        "fist"
+      ],
+      "participant_2_classes": [
+        "fist"
+      ],
+      "matched_ious": [
+        0.9531017255369447
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:120",
+      "image": "/data/local-files/?d=images/image_120.jpg",
+      "participant_1_classes": [
+        "dislike"
+      ],
+      "participant_2_classes": [
+        "dislike"
+      ],
+      "matched_ious": [
+        0.964333008560987
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:121",
+      "image": "/data/local-files/?d=images/image_121.jpg",
+      "participant_1_classes": [
+        "like"
+      ],
+      "participant_2_classes": [
+        "like"
+      ],
+      "matched_ious": [
+        0.9727270810154661
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:122",
+      "image": "/data/local-files/?d=images/image_122.jpg",
+      "participant_1_classes": [
+        "like"
+      ],
+      "participant_2_classes": [
+        "like"
+      ],
+      "matched_ious": [
+        0.9594976948073092
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:123",
+      "image": "/data/local-files/?d=images/image_123.jpg",
+      "participant_1_classes": [
+        "dislike"
+      ],
+      "participant_2_classes": [
+        "dislike"
+      ],
+      "matched_ious": [
+        0.9613886915856449
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:124",
+      "image": "/data/local-files/?d=images/image_124.jpeg",
+      "participant_1_classes": [
+        "fist"
+      ],
+      "participant_2_classes": [
+        "fist"
+      ],
+      "matched_ious": [
+        0.9226309864620614
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:125",
+      "image": "/data/local-files/?d=images/image_125.jpg",
+      "participant_1_classes": [
+        "palm"
+      ],
+      "participant_2_classes": [
+        "palm"
+      ],
+      "matched_ious": [
+        0.9553068532676753
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:126",
+      "image": "/data/local-files/?d=images/image_126.jpg",
+      "participant_1_classes": [
+        "dislike"
+      ],
+      "participant_2_classes": [
+        "dislike"
+      ],
+      "matched_ious": [
+        0.9546478102394874
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:127",
+      "image": "/data/local-files/?d=images/image_127.jpg",
+      "participant_1_classes": [
+        "like"
+      ],
+      "participant_2_classes": [
+        "like"
+      ],
+      "matched_ious": [
+        0.9734389651298821
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:128",
+      "image": "/data/local-files/?d=images/image_128.jpg",
+      "participant_1_classes": [
+        "palm"
+      ],
+      "participant_2_classes": [
+        "palm"
+      ],
+      "matched_ious": [
+        0.9862968292564499
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:129",
+      "image": "/data/local-files/?d=images/image_129.jpg",
+      "participant_1_classes": [
+        "like"
+      ],
+      "participant_2_classes": [
+        "like"
+      ],
+      "matched_ious": [
+        0.9291227948385448
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:130",
+      "image": "/data/local-files/?d=images/image_130.jpg",
+      "participant_1_classes": [
+        "like"
+      ],
+      "participant_2_classes": [
+        "like"
+      ],
+      "matched_ious": [
+        0.9462284522220551
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:131",
+      "image": "/data/local-files/?d=images/image_131.jpg",
+      "participant_1_classes": [
+        "fist"
+      ],
+      "participant_2_classes": [
+        "fist"
+      ],
+      "matched_ious": [
+        0.9740684883079915
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:132",
+      "image": "/data/local-files/?d=images/image_132.jpg",
+      "participant_1_classes": [
+        "palm"
+      ],
+      "participant_2_classes": [
+        "palm"
+      ],
+      "matched_ious": [
+        0.9163230419367857
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:133",
+      "image": "/data/local-files/?d=images/image_133.jpg",
+      "participant_1_classes": [
+        "like"
+      ],
+      "participant_2_classes": [
+        "like"
+      ],
+      "matched_ious": [
+        0.9734285577762465
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:134",
+      "image": "/data/local-files/?d=images/image_134.jpg",
+      "participant_1_classes": [
+        "like"
+      ],
+      "participant_2_classes": [
+        "like"
+      ],
+      "matched_ious": [
+        0.9494689462715209
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:135",
+      "image": "/data/local-files/?d=images/image_135.jpg",
+      "participant_1_classes": [
+        "dislike"
+      ],
+      "participant_2_classes": [
+        "dislike"
+      ],
+      "matched_ious": [
+        0.9412934604474716
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:136",
+      "image": "/data/local-files/?d=images/image_136.jpg",
+      "participant_1_classes": [
+        "fist"
+      ],
+      "participant_2_classes": [
+        "fist"
+      ],
+      "matched_ious": [
+        0.9989798011452308
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:137",
+      "image": "/data/local-files/?d=images/image_137.jpg",
+      "participant_1_classes": [
+        "dislike"
+      ],
+      "participant_2_classes": [
+        "dislike"
+      ],
+      "matched_ious": [
+        0.9640541003384133
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:138",
+      "image": "/data/local-files/?d=images/image_138.jpg",
+      "participant_1_classes": [
+        "like"
+      ],
+      "participant_2_classes": [
+        "like"
+      ],
+      "matched_ious": [
+        0.9667803853769935
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:139",
+      "image": "/data/local-files/?d=images/image_139.jpg",
+      "participant_1_classes": [
+        "dislike"
+      ],
+      "participant_2_classes": [
+        "dislike"
+      ],
+      "matched_ious": [
+        0.9371709474721924
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:140",
+      "image": "/data/local-files/?d=images/image_140.jpg",
+      "participant_1_classes": [
+        "like"
+      ],
+      "participant_2_classes": [
+        "like"
+      ],
+      "matched_ious": [
+        0.9717984747919881
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:141",
+      "image": "/data/local-files/?d=images/image_141.jpeg",
+      "participant_1_classes": [
+        "dislike"
+      ],
+      "participant_2_classes": [
+        "dislike"
+      ],
+      "matched_ious": [
+        0.978365226414068
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:142",
+      "image": "/data/local-files/?d=images/image_142.jpg",
+      "participant_1_classes": [
+        "fist"
+      ],
+      "participant_2_classes": [
+        "fist"
+      ],
+      "matched_ious": [
+        0.9400462713785444
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:143",
+      "image": "/data/local-files/?d=images/image_143.jpg",
+      "participant_1_classes": [
+        "palm"
+      ],
+      "participant_2_classes": [
+        "palm"
+      ],
+      "matched_ious": [
+        0.9793470884546924
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:144",
+      "image": "/data/local-files/?d=images/image_144.jpg",
+      "participant_1_classes": [
+        "fist"
+      ],
+      "participant_2_classes": [
+        "fist"
+      ],
+      "matched_ious": [
+        0.9584092864372359
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:145",
+      "image": "/data/local-files/?d=images/image_145.jpeg",
+      "participant_1_classes": [
+        "palm"
+      ],
+      "participant_2_classes": [
+        "palm"
+      ],
+      "matched_ious": [
+        0.9340142286904964
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:146",
+      "image": "/data/local-files/?d=images/image_146.jpg",
+      "participant_1_classes": [
+        "fist"
+      ],
+      "participant_2_classes": [
+        "fist"
+      ],
+      "matched_ious": [
+        0.9731516955746925
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:147",
+      "image": "/data/local-files/?d=images/image_147.jpg",
+      "participant_1_classes": [
+        "palm"
+      ],
+      "participant_2_classes": [
+        "palm"
+      ],
+      "matched_ious": [
+        0.9621076309270251
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:148",
+      "image": "/data/local-files/?d=images/image_148.jpeg",
+      "participant_1_classes": [
+        "like"
+      ],
+      "participant_2_classes": [
+        "like"
+      ],
+      "matched_ious": [
+        0.9656551302163452
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:149",
+      "image": "/data/local-files/?d=images/image_149.jpg",
+      "participant_1_classes": [
+        "like"
+      ],
+      "participant_2_classes": [
+        "like"
+      ],
+      "matched_ious": [
+        0.9409363906901067
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:150",
+      "image": "/data/local-files/?d=images/image_150.jpg",
+      "participant_1_classes": [
+        "palm"
+      ],
+      "participant_2_classes": [
+        "palm"
+      ],
+      "matched_ious": [
+        0.9413460695910947
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:151",
+      "image": "/data/local-files/?d=images/image_151.jpg",
+      "participant_1_classes": [
+        "like"
+      ],
+      "participant_2_classes": [
+        "like"
+      ],
+      "matched_ious": [
+        0.9591053679801796
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:152",
+      "image": "/data/local-files/?d=images/image_152.jpg",
+      "participant_1_classes": [
+        "like"
+      ],
+      "participant_2_classes": [
+        "like"
+      ],
+      "matched_ious": [
+        0.9250743043466916
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:153",
+      "image": "/data/local-files/?d=images/image_153.jpg",
+      "participant_1_classes": [
+        "dislike"
+      ],
+      "participant_2_classes": [
+        "dislike"
+      ],
+      "matched_ious": [
+        0.9477272942863474
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:154",
+      "image": "/data/local-files/?d=images/image_154.jpg",
+      "participant_1_classes": [
+        "palm"
+      ],
+      "participant_2_classes": [
+        "palm"
+      ],
+      "matched_ious": [
+        0.9273964325372829
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:155",
+      "image": "/data/local-files/?d=images/image_155.jpg",
+      "participant_1_classes": [
+        "palm"
+      ],
+      "participant_2_classes": [
+        "palm"
+      ],
+      "matched_ious": [
+        0.9477145784839069
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:156",
+      "image": "/data/local-files/?d=images/image_156.jpeg",
+      "participant_1_classes": [
+        "dislike"
+      ],
+      "participant_2_classes": [
+        "dislike"
+      ],
+      "matched_ious": [
+        0.9561802023735879
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:157",
+      "image": "/data/local-files/?d=images/image_157.jpg",
+      "participant_1_classes": [
+        "dislike"
+      ],
+      "participant_2_classes": [
+        "dislike"
+      ],
+      "matched_ious": [
+        0.9499243033629762
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:158",
+      "image": "/data/local-files/?d=images/image_158.jpg",
+      "participant_1_classes": [
+        "fist"
+      ],
+      "participant_2_classes": [
+        "fist"
+      ],
+      "matched_ious": [
+        0.9569065148382729
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:159",
+      "image": "/data/local-files/?d=images/image_159.jpg",
+      "participant_1_classes": [
+        "fist"
+      ],
+      "participant_2_classes": [
+        "fist"
+      ],
+      "matched_ious": [
+        0.9776148524228139
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:160",
+      "image": "/data/local-files/?d=images/image_160.jpg",
+      "participant_1_classes": [
+        "dislike"
+      ],
+      "participant_2_classes": [
+        "dislike"
+      ],
+      "matched_ious": [
+        0.9793344543691598
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:161",
+      "image": "/data/local-files/?d=images/image_161.jpg",
+      "participant_1_classes": [
+        "fist"
+      ],
+      "participant_2_classes": [
+        "fist"
+      ],
+      "matched_ious": [
+        0.9575349410859292
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:162",
+      "image": "/data/local-files/?d=images/image_162.jpg",
+      "participant_1_classes": [
+        "like"
+      ],
+      "participant_2_classes": [
+        "like"
+      ],
+      "matched_ious": [
+        0.9418481726763654
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:163",
+      "image": "/data/local-files/?d=images/image_163.jpg",
+      "participant_1_classes": [
+        "fist"
+      ],
+      "participant_2_classes": [
+        "fist"
+      ],
+      "matched_ious": [
+        0.9534120139087323
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:164",
+      "image": "/data/local-files/?d=images/image_164.jpg",
+      "participant_1_classes": [
+        "palm"
+      ],
+      "participant_2_classes": [
+        "palm"
+      ],
+      "matched_ious": [
+        0.9651219355598156
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:165",
+      "image": "/data/local-files/?d=images/image_165.jpg",
+      "participant_1_classes": [
+        "palm"
+      ],
+      "participant_2_classes": [
+        "palm"
+      ],
+      "matched_ious": [
+        0.9679081516104139
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:166",
+      "image": "/data/local-files/?d=images/image_166.jpg",
+      "participant_1_classes": [
+        "dislike"
+      ],
+      "participant_2_classes": [
+        "dislike"
+      ],
+      "matched_ious": [
+        0.9303038443495586
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:167",
+      "image": "/data/local-files/?d=images/image_167.jpg",
+      "participant_1_classes": [
+        "palm"
+      ],
+      "participant_2_classes": [
+        "palm"
+      ],
+      "matched_ious": [
+        0.9279812705979056
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:168",
+      "image": "/data/local-files/?d=images/image_168.jpg",
+      "participant_1_classes": [
+        "fist"
+      ],
+      "participant_2_classes": [
+        "fist"
+      ],
+      "matched_ious": [
+        0.9459399672767558
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:169",
+      "image": "/data/local-files/?d=images/image_169.jpeg",
+      "participant_1_classes": [
+        "fist"
+      ],
+      "participant_2_classes": [
+        "fist"
+      ],
+      "matched_ious": [
+        0.9198399012079636
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:170",
+      "image": "/data/local-files/?d=images/image_170.jpeg",
+      "participant_1_classes": [
+        "fist"
+      ],
+      "participant_2_classes": [
+        "fist"
+      ],
+      "matched_ious": [
+        0.9663208218506045
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:171",
+      "image": "/data/local-files/?d=images/image_171.jpg",
+      "participant_1_classes": [
+        "dislike"
+      ],
+      "participant_2_classes": [
+        "dislike"
+      ],
+      "matched_ious": [
+        0.964160337259608
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:172",
+      "image": "/data/local-files/?d=images/image_172.jpg",
+      "participant_1_classes": [
+        "like"
+      ],
+      "participant_2_classes": [
+        "like"
+      ],
+      "matched_ious": [
+        0.9734044405176012
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:173",
+      "image": "/data/local-files/?d=images/image_173.jpg",
+      "participant_1_classes": [
+        "palm"
+      ],
+      "participant_2_classes": [
+        "palm"
+      ],
+      "matched_ious": [
+        0.9442302190159381
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:174",
+      "image": "/data/local-files/?d=images/image_174.jpg",
+      "participant_1_classes": [
+        "like"
+      ],
+      "participant_2_classes": [
+        "like"
+      ],
+      "matched_ious": [
+        0.9598522352947044
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:175",
+      "image": "/data/local-files/?d=images/image_175.jpg",
+      "participant_1_classes": [
+        "palm"
+      ],
+      "participant_2_classes": [
+        "palm"
+      ],
+      "matched_ious": [
+        0.9451341576987039
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:176",
+      "image": "/data/local-files/?d=images/image_176.jpg",
+      "participant_1_classes": [
+        "palm"
+      ],
+      "participant_2_classes": [
+        "palm"
+      ],
+      "matched_ious": [
+        0.9274349053367592
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:177",
+      "image": "/data/local-files/?d=images/image_177.jpeg",
+      "participant_1_classes": [
+        "fist"
+      ],
+      "participant_2_classes": [
+        "fist"
+      ],
+      "matched_ious": [
+        0.9704870293839304
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:178",
+      "image": "/data/local-files/?d=images/image_178.jpg",
+      "participant_1_classes": [
+        "dislike"
+      ],
+      "participant_2_classes": [
+        "dislike"
+      ],
+      "matched_ious": [
+        0.9556718069531053
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:179",
+      "image": "/data/local-files/?d=images/image_179.jpg",
+      "participant_1_classes": [
+        "like"
+      ],
+      "participant_2_classes": [
+        "like"
+      ],
+      "matched_ious": [
+        0.9389620371472999
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:180",
+      "image": "/data/local-files/?d=images/image_180.jpeg",
+      "participant_1_classes": [
+        "fist"
+      ],
+      "participant_2_classes": [
+        "fist"
+      ],
+      "matched_ious": [
+        0.9489585499145093
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:181",
+      "image": "/data/local-files/?d=images/image_181.jpeg",
+      "participant_1_classes": [
+        "dislike"
+      ],
+      "participant_2_classes": [
+        "dislike"
+      ],
+      "matched_ious": [
+        0.9553733707741855
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:182",
+      "image": "/data/local-files/?d=images/image_182.jpg",
+      "participant_1_classes": [
+        "palm"
+      ],
+      "participant_2_classes": [
+        "palm"
+      ],
+      "matched_ious": [
+        0.9772672801625427
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:183",
+      "image": "/data/local-files/?d=images/image_183.jpeg",
+      "participant_1_classes": [
+        "like"
+      ],
+      "participant_2_classes": [
+        "like"
+      ],
+      "matched_ious": [
+        0.9350451117969009
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:184",
+      "image": "/data/local-files/?d=images/image_184.jpg",
+      "participant_1_classes": [
+        "palm"
+      ],
+      "participant_2_classes": [
+        "palm"
+      ],
+      "matched_ious": [
+        0.9406901181349754
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:185",
+      "image": "/data/local-files/?d=images/image_185.jpg",
+      "participant_1_classes": [
+        "palm"
+      ],
+      "participant_2_classes": [
+        "palm"
+      ],
+      "matched_ious": [
+        0.9630475056519873
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:186",
+      "image": "/data/local-files/?d=images/image_186.jpg",
+      "participant_1_classes": [
+        "like"
+      ],
+      "participant_2_classes": [
+        "like"
+      ],
+      "matched_ious": [
+        0.9464113130416284
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:187",
+      "image": "/data/local-files/?d=images/image_187.jpg",
+      "participant_1_classes": [
+        "palm"
+      ],
+      "participant_2_classes": [
+        "palm"
+      ],
+      "matched_ious": [
+        0.9228633113320719
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:188",
+      "image": "/data/local-files/?d=images/image_188.jpg",
+      "participant_1_classes": [
+        "fist"
+      ],
+      "participant_2_classes": [
+        "fist"
+      ],
+      "matched_ious": [
+        0.9647996811261265
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:189",
+      "image": "/data/local-files/?d=images/image_189.jpeg",
+      "participant_1_classes": [
+        "dislike"
+      ],
+      "participant_2_classes": [
+        "dislike"
+      ],
+      "matched_ious": [
+        0.9826673874881717
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:190",
+      "image": "/data/local-files/?d=images/image_190.jpg",
+      "participant_1_classes": [
+        "dislike"
+      ],
+      "participant_2_classes": [
+        "dislike"
+      ],
+      "matched_ious": [
+        0.9300802779889977
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:191",
+      "image": "/data/local-files/?d=images/image_191.jpeg",
+      "participant_1_classes": [
+        "fist"
+      ],
+      "participant_2_classes": [
+        "fist"
+      ],
+      "matched_ious": [
+        0.9369242904259307
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:192",
+      "image": "/data/local-files/?d=images/image_192.jpg",
+      "participant_1_classes": [
+        "like"
+      ],
+      "participant_2_classes": [
+        "like"
+      ],
+      "matched_ious": [
+        0.9278541730519528
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:193",
+      "image": "/data/local-files/?d=images/image_193.jpeg",
+      "participant_1_classes": [
+        "fist"
+      ],
+      "participant_2_classes": [
+        "fist"
+      ],
+      "matched_ious": [
+        0.9487297847658878
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:194",
+      "image": "/data/local-files/?d=images/image_194.jpg",
+      "participant_1_classes": [
+        "dislike"
+      ],
+      "participant_2_classes": [
+        "dislike"
+      ],
+      "matched_ious": [
+        0.9457130378561833
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:195",
+      "image": "/data/local-files/?d=images/image_195.jpg",
+      "participant_1_classes": [
+        "dislike"
+      ],
+      "participant_2_classes": [
+        "dislike"
+      ],
+      "matched_ious": [
+        0.9570221463407068
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:196",
+      "image": "/data/local-files/?d=images/image_196.jpg",
+      "participant_1_classes": [
+        "palm"
+      ],
+      "participant_2_classes": [
+        "palm"
+      ],
+      "matched_ious": [
+        0.975706939767838
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:197",
+      "image": "/data/local-files/?d=images/image_197.jpg",
+      "participant_1_classes": [
+        "dislike"
+      ],
+      "participant_2_classes": [
+        "dislike"
+      ],
+      "matched_ious": [
+        0.9674109449577347
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:198",
+      "image": "/data/local-files/?d=images/image_198.jpg",
+      "participant_1_classes": [
+        "like"
+      ],
+      "participant_2_classes": [
+        "like"
+      ],
+      "matched_ious": [
+        0.9468264090744138
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:199",
+      "image": "/data/local-files/?d=images/image_199.jpg",
+      "participant_1_classes": [
+        "fist"
+      ],
+      "participant_2_classes": [
+        "fist"
+      ],
+      "matched_ious": [
+        0.9276161600169222
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    },
+    {
+      "source_id": "hagrid_manual:200",
+      "image": "/data/local-files/?d=images/image_200.jpg",
+      "participant_1_classes": [
+        "palm"
+      ],
+      "participant_2_classes": [
+        "palm"
+      ],
+      "matched_ious": [
+        0.9321725876369621
+      ],
+      "unmatched_participant_1": 0,
+      "unmatched_participant_2": 0
+    }
+  ],
+  "metadata_overlap": {}
+}
