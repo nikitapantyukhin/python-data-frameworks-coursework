@@ -1,75 +1,72 @@
-# Сравнительный анализ методов обогащения данных
+# Сравнительный анализ обогащения данных
 
-Курсовая работа по дисциплине «Фреймворки для анализа данных на Питоне».
+Курсовая работа по дисциплине «Фреймворки для анализа данных на Python».
 
 **Тема:** «Сравнительный анализ влияния ручного и искусственного обогащения данных на качество и устойчивость обучения моделей машинного обучения».
 
-**Участники:** Смирнов Константин Алексеевич, Пантюхин Никита Олегович. Группа М8О-201БВ-25.
+**Участники:** Смирнов Константин Алексеевич, Пантюхин Никита Олегович.
+**Группа:** М8О-201БВ-25.
 
 ## Цель
 
-Проект сравнивает исходные выборки с ручным, искусственным и совместным обогащением при одинаковых разбиениях и правилах оценки. Рассматриваются русскоязычные отзывы и изображения жестов рук.
+Проверить, как реальные дополнительные примеры, синтетические данные и их сочетание меняют качество, устойчивость и стоимость обучения. Сравнение проведено для русскоязычных отзывов и детекции жестов с общими разбиениями внутри каждого датасета.
 
 ## Датасеты
 
-| Датасет | Задача | Рабочая выборка | Ручное обогащение |
-| --- | --- | ---: | ---: |
-| [Geo Reviews Dataset 2023](https://github.com/yandex/geo-reviews-dataset-2023) | Бинарная тональность отзывов | 1 000 отзывов | 200 отзывов Otzyvru |
-| [HaGRIDv2](https://github.com/hukenovs/hagrid) | Классификация и детекция жестов | 34 000 изображений | 200 изображений [CNGR/CN_Gesture_Recognition](https://huggingface.co/datasets/CNGR/CN_Gesture_Recognition) |
+| Датасет | Задача | Original | Manual | Synthetic |
+|---|---|---:|---:|---:|
+| Fast Food | Классификация тональности | 1000 | 200 | 1000 |
+| HaGRID | Детекция четырёх жестов | 4000 | 200 | 4000 |
 
-Основная текстовая выборка содержит отзывы о KFC, Burger King, «Вкусно — и точка» и Rostic's, сбалансированные по двум классам. Дополнительные изображения HaGRID относятся к классам `like`, `dislike`, `palm` и `fist` — по 50 каждого класса.
+[Источники и получение данных](docs/datasets.md) · [Правила разметки](docs/annotation.md) · [Применение LLM](docs/llm_protocol.md)
 
-## Выполненные этапы
+## Методология
 
-- подготовлена и проверена выборка Geo Reviews из 1 000 отзывов;
-- сформированы разбиения `Original` 700/150/150 и `Manual` 900/150/150;
-- проверены актуальные JSON-разметки 200 отзывов Otzyvru: согласие 199/200, Cohen's Kappa 0,990;
-- проверены 34 000 изображений и аннотации подмножества HaGRIDv2;
-- отобраны и проверены двумя участниками 200 дополнительных изображений;
-- сопоставлены актуальные экспорты HaGRID: совпадение классов 200/200, Cohen's Kappa 1,000; средний IoU — 0,954169.
-Искусственное обогащение и обучение моделей ещё не выполнялись.
+Пять вариантов: **A** — Original, **B** — Original + Manual, **C** — Original + Synthetic, **D** — Combined, **E** — Original + 200 Synthetic, контроль объёма B/E.
 
-## Структура
+Модели обучены с нуля: TF-IDF + SGDClassifier для отзывов и YOLO26n для жестов. Проведены пятифолдная групповая кросс-валидация и отдельная оценка итоговых моделей на Test: 60 обучений, 2700 эпох. Синтетические потомки оценочных объектов исключены из Train; TF-IDF обучается только на Original Train своей области.
 
-```text
-configs/     параметры воспроизводимой подготовки
-data/        локальные исходные/производные данные и публикуемые ручные разметки
-docs/        описание датасетов, методология и два codebook
-notebooks/   EDA исходных Geo Reviews и HaGRIDv2
-reports/     итоговые Markdown-отчёты и основные графики
-scripts/     подготовка, EDA и валидация данных
-tests/       модульные тесты основных алгоритмов
-```
+## Основные результаты
 
-## Основные материалы
+Результаты итоговых моделей на исходном Test. Метрики двух задач имеют разный смысл.
 
-- [Датасеты](docs/datasets.md)
-- [Методология](docs/methodology.md)
-- [Codebook отзывов](docs/fastfood_codebook.md)
-- [Codebook жестов](docs/hagrid_codebook.md)
-- [Разметки отзывов: участник 1](data/annotations/fastfood/fastfood_labeled_participant_1.json) и [участник 2](data/annotations/fastfood/fastfood_labeled_participant_2.json)
-- [Разметки HaGRID: участник 1](data/annotations/hagrid/hagrid_labeled_participant_1.json) и [участник 2](data/annotations/hagrid/hagrid_labeled_participant_2.json)
-- [Разведочный анализ](reports/eda_summary.md)
-- [Контроль разметки отзывов](reports/fastfood_manual_annotation_quality.md)
-- [Контроль качества Geo Reviews](reports/geo_brands_quality_audit.md)
-- [Контроль разметки HaGRID](reports/hagrid_manual_annotation_quality.md)
+| Вариант | Fast Food: F1-macro | HaGRID: mAP50–95 |
+|---|---:|---:|
+| A | 91,32% | 54,94% |
+| B | 94,67% | 56,23% |
+| C | 94,00% | **62,44%** |
+| D | **95,33%** | 61,03% |
+| E | 91,99% | 60,03% |
 
-## Воспроизводимость
+![Прирост качества относительно Original](results/figures/combined/01_test_gain.png)
+
+Полная синтетика C улучшила Original в обоих исследованиях. При одинаковом объёме дополнения Fast Food поддерживает Manual B, а HaGRID — Synthetic E. Численные лидеры D и C не означают доказанного превосходства над всеми вариантами: дополнительный выигрыш Combined относительно Synthetic не установлен ни в одном датасете. Интервалы и ограничения разобраны в заключительном ноутбуке.
+
+## Ноутбуки
+
+Изучать работу удобно по порядку. Все ноутбуки содержат выполненные ячейки, таблицы и рисунки; повторное обучение по умолчанию отключено.
+
+| № | Ноутбук | Содержание |
+|---|---|---|
+| 01 | [Fast Food EDA](notebooks/01_fastfood_eda.ipynb) | Отбор, балансировка, тексты и разбиения |
+| 02 | [HaGRID EDA](notebooks/02_hagrid_eda.ipynb) | Четыре жеста, изображения, bbox и группы |
+| 03 | [Ручное обогащение](notebooks/03_manual_enrichment.ipynb) | Два участника, κ, IoU и итоговая разметка |
+| 04 | [Синтетика Fast Food](notebooks/04_fastfood_synthetic.ipynb) | Синонимы, LLM, PPL и t-SNE |
+| 05 | [Синтетика HaGRID](notebooks/05_hagrid_synthetic.ipynb) | Геометрия, фотометрия, bbox, FID и t-SNE |
+| 06 | [Обучение Fast Food](notebooks/06_fastfood_training.ipynb) | TF-IDF, SGD, пилоты, CV и Test |
+| 07 | [Обучение HaGRID](notebooks/07_hagrid_training.ipynb) | YOLO26n, пилоты, CV и Test |
+| 08 | [Устойчивость](notebooks/08_robustness_analysis.ipynb) | Текстовые искажения, шум, яркость и JPEG |
+| 09 | [Сравнительный анализ](notebooks/09_comparative_analysis.ipynb) | Эффекты, интервалы, стоимость и выводы |
+
+## Библиотеки и запуск
+
+Pandas, NumPy, SciPy, scikit-learn, Matplotlib, Pillow и Jupyter. Для моделей и дополнительных вычислений используются PyTorch, Ultralytics, Transformers и pytorch-fid.
 
 ```bash
-python3 -m venv .venv
+python -m venv .venv
 source .venv/bin/activate
-python -m pip install -r requirements.txt
-python -m unittest discover -s tests -v
+pip install -r requirements.txt
+jupyter lab
 ```
 
-После размещения локальных данных выполните:
-
-```bash
-python -m scripts.fastfood.prepare_fastfood_data all
-python -m scripts.fastfood.validate_fastfood_brands
-python -m scripts.fastfood.audit_fastfood_annotations --check-overlap
-python -m scripts.hagrid.analyze_label_studio_exports
-```
-
-[Подробные инструкции](data/README.md) описывают загрузку исходных данных, EDA, подготовку HaGRID и отдельный ручной контроль. Промежуточные CSV/JSON сохраняются в `.local/annotation_analysis/`; в публичном репозитории остаются итоговые отчёты и графики.
+Компактные входы в `results/` позволяют выполнить ноутбуки без полных датасетов и переобучения. Для запуска моделей и повторного извлечения признаков дополнительно установите `requirements-training.txt` и подготовьте локальные данные по [инструкции](docs/datasets.md).
