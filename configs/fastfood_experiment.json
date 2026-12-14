@@ -77,6 +77,19 @@
     "fit_preprocessing_on": "train_only",
     "test_set_used_for_tuning": false
   },
-  "synthetic_data": "not_created",
-  "model": "to_be_agreed_with_instructor"
+  "synthetic_data": {
+    "status": "generated_and_validated",
+    "dataset": "geo_fastfood_brands",
+    "minimum_original_ratio": 1.0,
+    "method_shares": {"synonym_replacement": 0.5, "llm_paraphrasing": 0.5},
+    "target_policy": "ceil(original_rows / 2) per method; train class proportions",
+    "source_split": "original_train_only",
+    "output_dir": "data/synthetic/fastfood",
+    "synonym_lexicon": "configs/fastfood_synonyms.json",
+    "holdout_similarity_threshold": 0.88,
+    "llm_excluded_sources": {
+      "geo:196231": "Неоднозначный оборванный фрагмент «и сегодня не было»; естественное перефразирование требует догадки."
+    }
+  },
+  "model": "TfidfVectorizer + SGDClassifier(loss=log_loss), trained from scratch"
 }

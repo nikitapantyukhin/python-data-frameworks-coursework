@@ -1,0 +1,22 @@
+{
+  "seed": 20261206,
+  "output_dir": ".local/fastfood_synthetic_quality",
+  "model_id": "ai-forever/rugpt3small_based_on_gpt2",
+  "model_revision": "a9307e696cd3c5b7f953ff4cb19d76a4d81821d5",
+  "model_cache": ".local/models",
+  "model_license": "Upstream ru-gpts repository: Apache-2.0; HF card has no separate weights license field",
+  "max_length": 1024,
+  "stride": 512,
+  "batch_size": 8,
+  "max_batch_tokens": 1024,
+  "torch_threads": 2,
+  "word_tfidf": {"ngram_range": [1, 2], "min_df": 1, "max_features": 30000},
+  "char_tfidf": {"ngram_range": [3, 5], "min_df": 2, "max_features": 50000},
+  "mattr_window": 100,
+  "equal_tokens": 5000,
+  "vocabulary_resamples": 100,
+  "bootstrap_resamples": 2000,
+  "svd_components": 50,
+  "tsne": {"perplexity": 30, "max_iter": 1000, "learning_rate": "auto", "init": "pca", "metric": "euclidean", "angle": 0.5},
+  "review_per_method_class": 25
+}

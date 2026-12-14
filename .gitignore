@@ -1,63 +1,43 @@
-# Local environments and Python caches
+# Local environment and caches
 .venv/
 __pycache__/
 *.py[cod]
+.ipynb_checkpoints/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
 .coverage
 htmlcov/
-
-# Jupyter and IDE state
-.ipynb_checkpoints/
 .vscode/
 .idea/
-
-# Secrets and local configuration
 .env
 .env.*
 !.env.example
-
-# Local notes and executed notebooks
 .local/
-/reports/executed_notebooks/
-/reports/tables/
-
-# Source, processed and synthetic datasets
+review/
+# Local data; lightweight public examples and metadata live in results/.
 /data/**
-!/data/README.md
-!/data/raw/
-!/data/raw/geo_reviews/
-!/data/processed/
-!/data/synthetic/
-!/data/annotations/
-!/data/annotations/fastfood/
-!/data/annotations/hagrid/
-!/data/annotations/fastfood/fastfood_labeled_participant_1.json
-!/data/annotations/fastfood/fastfood_labeled_participant_2.json
-!/data/annotations/hagrid/hagrid_labeled_participant_1.json
-!/data/annotations/hagrid/hagrid_labeled_participant_2.json
-!/data/**/.gitkeep
-
-# Potentially large model and experiment artifacts
+!/data/fastfood/
+!/data/hagrid/
+!/data/fastfood/.gitkeep
+!/data/hagrid/.gitkeep
+/dataset/
 /models/
 /artifacts/
 /runs/
+*.pt
+*.pth
+*.ckpt
+*.joblib
 *.zip
 *.tar
 *.tar.gz
 *.tgz
 *.7z
 *.rar
-
-# Temporary operating-system and editor files
 *.log
 *.tmp
 *.bak
 *~
 .DS_Store
 Thumbs.db
-
-# Local image datasets (downloaded separately, not tracked)
-/dataset/
-

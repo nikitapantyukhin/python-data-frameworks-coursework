@@ -1,0 +1,32 @@
+{
+  "seed": 20261206,
+  "output_dir": ".local/hagrid_synthetic_quality",
+  "fid_images": 0,
+  "repeat_images": 500,
+  "repeat_seeds": [
+    20261206,
+    20261207,
+    20261208
+  ],
+  "tsne_per_group": 400,
+  "review_per_method": 50,
+  "device": "auto",
+  "batch_size": 8,
+  "torch_threads": 3,
+  "loader_workers": 2,
+  "statistics_workers": 3,
+  "model_cache": ".local/models/torch",
+  "weights_sha256": "6726825d0af5f729cebd5821db510b11b1cfad8faad88a03f1befd49fb9129b2",
+  "preprocessing": "exif_transpose; RGB uint8 /255; torch bilinear 299x299 align_corners=False antialias=False; model 2*x-1; no crop",
+  "dark_luminance_max": 5,
+  "bright_luminance_min": 250,
+  "pca_components": 50,
+  "tsne": {
+    "perplexity": 30,
+    "max_iter": 1000,
+    "learning_rate": "auto",
+    "init": "pca",
+    "metric": "euclidean",
+    "angle": 0.5
+  }
+}

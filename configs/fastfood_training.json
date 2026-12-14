@@ -1,0 +1,44 @@
+{
+  "status": "frozen_after_fastfood_pilot",
+  "seed": 20261213,
+  "folds": 5,
+  "variants": ["A", "B", "C", "D", "E"],
+  "epochs": 50,
+  "checkpoint": "last_epoch",
+  "early_stopping": false,
+  "fastfood": {
+    "model": "TfidfVectorizer + SGDClassifier(loss=log_loss)",
+    "primary_metric": "f1_macro",
+    "tfidf": {
+      "ngram_range": [1, 2], "min_df": 1, "max_df": 1.0,
+      "max_features": 30000, "lowercase": true, "norm": "l2",
+      "smooth_idf": true, "sublinear_tf": false,
+      "analyzer": "word", "stop_words": null, "strip_accents": null,
+      "token_pattern": "(?u)\\b\\w\\w+\\b", "use_idf": true
+    },
+    "sgd": {
+      "loss": "log_loss", "penalty": "l2", "alpha": 0.0001,
+      "learning_rate": "constant", "eta0": 0.1, "shuffle": false, "average": false
+    },
+    "batch_size": 32,
+    "positive_label": 1,
+    "zero_division": 0,
+    "fit_tfidf_on": "original_training_part_only_shared_across_A_to_E",
+    "epoch_order": "numpy.default_rng(scope.seed).permutation(train_size) per epoch; saved manifest order before permutation",
+    "cpu_threads": {"OPENBLAS_NUM_THREADS": 1, "OMP_NUM_THREADS": 1}
+  },
+  "bootstrap": {"repeats": 2000, "paired": true, "unit": "known_real_test_group", "confidence": 0.95, "seed": 20261213},
+  "robustness": {
+    "seed": 20261213,
+    "fastfood": {"character_typo_fraction": [0.01, 0.03], "token_deletion_fraction": [0.05, 0.1]},
+    "selection": "fixed_before_test_no_test_tuning_same_transforms_for_all_variants",
+    "implementation": "per-ID seeded next-key character replacement among keyboard letters; round(fraction*N); token deletion among whitespace-separated tokens; no minimum edit count"
+  },
+  "selection": {
+    "configuration": "eta01",
+    "scope": "Original Train 700 / fixed Validation 150; no Test evaluation",
+    "pilot_epochs": 100,
+    "tested": ["baseline", "eta01", "eta1", "alpha001"],
+    "rationale": "Stable macro-F1 plateau at epochs 21-58 with eta0=0.1; select checkpoint 50 for lower validation loss within the plateau and margin before degradation. eta0=1 plateau only 3-5, baseline/alpha001 slower. This is a post-pilot judgment, not a preregistered optimum or evidence of statistical superiority."
+  }
+}

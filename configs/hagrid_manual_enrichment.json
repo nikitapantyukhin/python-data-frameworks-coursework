@@ -1,8 +1,132 @@
 {
+  "training_reference": {
+    "status": "accepted_technical_reference_with_assistant_corrections",
+    "participant_file": "data/annotations/hagrid/hagrid_labeled_participant_1.json",
+    "rule": "participant_1_technical_reference_with_assistant_targeted_completeness_corrections",
+    "ready_for_final_manual_combined": true,
+    "visual_review": {
+      "reviewer_role": "assistant",
+      "images_inspected": 200,
+      "independent_human_review": false,
+      "coordinate_space": "EXIF-oriented image, matching Label Studio and OpenCV decoding",
+      "issues": [
+        {
+          "source_id": "hagrid_manual:022",
+          "image_sha256": "006e7b8e3e3d00e0d0acd1896b2a7f886747535bcfa6e9cac5707c206bc5049d",
+          "width": 1280,
+          "height": 720,
+          "added_bbox_xywh": [
+            0.0,
+            0.2513888888888889,
+            0.16796875,
+            0.5138888888888888
+          ],
+          "status": "resolved",
+          "origin": "assistant_targeted_technical_review",
+          "independent_human_annotation": false,
+          "date": "2026-12-13",
+          "coordinate_space": "EXIF-oriented native image",
+          "label": "like",
+          "xyxy_pixels": [
+            0,
+            181,
+            215,
+            551
+          ],
+          "finding": "Upward extended thumb with four curled fingers at left edge; the hand is partially cropped by the image."
+        },
+        {
+          "source_id": "hagrid_manual:068",
+          "image_sha256": "fc4bc7b569be0684ab9e1d870a4bbc4bb32b17350d843201e4efe02d82fb56b7",
+          "width": 976,
+          "height": 1296,
+          "added_bbox_xywh": [
+            0.15881147540983606,
+            0.5339506172839507,
+            0.1834016393442623,
+            0.17592592592592593
+          ],
+          "status": "resolved",
+          "origin": "assistant_targeted_technical_review",
+          "independent_human_annotation": false,
+          "date": "2026-12-13",
+          "coordinate_space": "EXIF-oriented native image",
+          "label": "like",
+          "xyxy_pixels": [
+            155,
+            692,
+            334,
+            920
+          ],
+          "finding": "Second clear thumbs-up on the left of the foreground person; distinct from the original right-side box."
+        },
+        {
+          "source_id": "hagrid_manual:110",
+          "image_sha256": "7261e872f6c8e435f17a303b56b1592f6f5bad6bf0a33c21ce7f961c1c8e6378",
+          "width": 3024,
+          "height": 4032,
+          "added_bbox_xywh": [
+            0.17691798941798942,
+            0.8283730158730159,
+            0.17195767195767195,
+            0.15625
+          ],
+          "status": "resolved",
+          "origin": "assistant_targeted_technical_review",
+          "independent_human_annotation": false,
+          "date": "2026-12-13",
+          "coordinate_space": "EXIF-oriented native image",
+          "label": "fist",
+          "xyxy_pixels": [
+            535,
+            3340,
+            1055,
+            3970
+          ],
+          "finding": "Closed fist at lower left, with curled fingers and thumb lying across them; no extended like/dislike thumb."
+        }
+      ],
+      "targeted_native_resolution_images": 3,
+      "correction_origin": "assistant_technical_check_not_original_independent_human_annotation",
+      "background_observations": {
+        "068": {
+          "roi_xyxy_pixels": [
+            860,
+            650,
+            976,
+            815
+          ],
+          "class_status": "unconfirmed_target_not_labelled",
+          "finding": "Small hand against face; finger configuration is partly occluded/blurred, no unambiguous target gesture asserted."
+        },
+        "110": {
+          "roi_xyxy_pixels": [
+            2050,
+            700,
+            2240,
+            1020
+          ],
+          "class_status": "unconfirmed_target_not_labelled",
+          "finding": "Small background hand at chin; curled versus supporting finger positions cannot be verified confidently from the available pixels."
+        }
+      },
+      "background_decision_note": "Enlargements provided to user; user requested continuation without confirming additional classes. No speculative boxes added. This remains a visibility/completeness limitation, not a human class decision."
+    },
+    "final_training_file": "data/annotations/hagrid/hagrid_training_final.jsonl"
+  },
   "source": {
-    "dataset_url": "https://huggingface.co/datasets/CNGR/CN_Gesture_Recognition",
-    "revision": "f4d9164b6e42175f921579dc11f8654b4f4c7ccc",
-    "license": "MIT"
+    "dataset_url": "https://huggingface.co/datasets/CNGR/YOLO-GR",
+    "revision": "f553ccc7cc78c15f0c887f4212993b3ed2fbb786",
+    "license": "not_specified",
+    "upstream_dataset_url": "https://huggingface.co/datasets/CNGR/CN_Gesture_Recognition",
+    "upstream_license_label": "MIT",
+    "license_checked": "2026-12-12",
+    "redistribution": "confirmed_by_project_user_for_private_coursework_transfer",
+    "transfer_authorization": {
+      "confirmed_by": "project_user",
+      "date": "2026-12-13",
+      "scope": "transfer of used data to second coursework participant; no new license asserted"
+    }
   },
   "selection": {
     "images_per_class": 50,

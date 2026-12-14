@@ -1,0 +1,7 @@
+-r requirements.txt
+torch>=2.14,<3
+torchvision>=0.29,<1
+ultralytics==8.4.236
+transformers>=5.26,<6
+pytorch-fid==0.3.0
+psutil>=7,<8
