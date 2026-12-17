@@ -1,9 +1,9 @@
 {
   "topic": "Сравнительный анализ влияния ручного и искусственного обогащения данных на качество и устойчивость обучения моделей машинного обучения",
-  "cv_trainings": 50,
-  "final_trainings": 10,
-  "trainings": 60,
-  "epochs": 2700,
+  "cv_trainings": 55,
+  "final_trainings": 11,
+  "trainings": 66,
+  "epochs": 3000,
   "seed": 20261213,
   "bootstrap_repeats": 2000,
   "ci": "paired known group percentile 95%, no multiple-comparison correction",
@@ -11,5 +11,8 @@
   "hagrid_device": "GTX 1660 SUPER 6 GiB; Xeon E5-2640 v3",
   "fastfood_series_wall_seconds": 311.749,
   "fastfood_preparation_seconds": 5.448395841000092,
-  "hagrid_accounted_wall_is_lower_bound": true
+  "hagrid_accounted_wall_is_lower_bound": true,
+  "fastfood_variants": 6,
+  "hagrid_variants": 5,
+  "fastfood_F_series_wall_seconds": 74.74584930900073
 }
