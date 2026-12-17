@@ -9,6 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SEED = 20261213
 CLASSES = ('like', 'dislike', 'palm', 'fist')
 VARIANTS = {'A':'Original', 'B':'Manual', 'C':'Synthetic', 'D':'Combined', 'E':'Volume Control'}
+TEXT_VARIANTS = dict(VARIANTS, F='Manual + Volume Control')
 
 def require(condition, message):
     if not condition:

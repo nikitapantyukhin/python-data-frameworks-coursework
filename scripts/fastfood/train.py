@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from pathlib import Path
-import argparse, hashlib, json, os, subprocess, sys, time
+import argparse, hashlib, json, os, shutil, subprocess, sys, time
 import joblib
 import numpy as np
 from scripts import experiments as ex, training
@@ -19,25 +19,48 @@ def fingerprint(settings):
     return hashlib.sha256(json.dumps(settings, sort_keys=True).encode()).hexdigest()
 
 
-def prepare(config=CONFIG, output=OUTPUT, data=None):
+def prepare(config=CONFIG, output=OUTPUT, data=None, base_series=None):
     started = time.perf_counter()
     cfg = dict(config) if isinstance(config,dict) else read(config)
     ex.require(cfg['status'] == 'frozen_after_fastfood_pilot', 'configuration is not frozen')
-    data=Path(data or ROOT/'data/processed/experiments/fastfood').resolve()
-    catalog, plan = run_data(data)
-    for _,scope in scopes(plan):ex.audit_scope(catalog,scope,'fastfood')
-    by_id = {r['source_id']: r for r in catalog}
+    ex.require(cfg['variants'] and set(cfg['variants']) <= set('ABCDEF') and
+               len(cfg['variants']) == len(set(cfg['variants'])), 'invalid selected variants')
     output = new_run_directory(output)
     ex.require(not (output / 'series.json').exists(), 'series already prepared; use its frozen manifest')
+    data=Path(data or ROOT/'data/processed/experiments/fastfood').resolve()
+    catalog, plan = run_data(data)
+    if 'F' in cfg['variants'] and 'F' not in plan['final']['variants']:
+        # A normal new A–F series can consume the frozen legacy five-way plan.
+        from scripts.common import write_jsonl
+        for _, scope in scopes(plan):
+            ex.audit_scope(catalog, scope, 'fastfood')
+            ex.extend_fastfood_scope(catalog, scope)
+        plan.update(variants=dict(ex.VARIANTS, F='Manual + Volume Control'), cv_runs=30, final_runs=6)
+        data = output/'data'
+        write_jsonl(data/'catalog.jsonl', catalog)
+        ex.write_json(data/'plan.json', plan)
+    for _,scope in scopes(plan):ex.audit_scope(catalog,scope,'fastfood')
+    by_id = {r['source_id']: r for r in catalog}
     jobs = []
     representations = {}
     for name, scope in scopes(plan):
         fit_start = time.perf_counter()
         fit_ids = scope['variants']['A']
-        vectorizer = training.fit_representation([by_id[i]['text'] for i in fit_ids], cfg['fastfood']['tfidf'])
         path = output / 'representations' / f'{name}.joblib'
         path.parent.mkdir(parents=True, exist_ok=True)
-        joblib.dump(vectorizer, path)
+        if base_series is None:
+            vectorizer = training.fit_representation([by_id[i]['text'] for i in fit_ids], cfg['fastfood']['tfidf'])
+            joblib.dump(vectorizer, path)
+        else:
+            base = read(Path(base_series) / 'series.json')
+            for key in ['fastfood', 'epochs', 'checkpoint', 'early_stopping', 'seed', 'folds', 'robustness', 'bootstrap']:
+                ex.require(cfg[key] == base['configuration'][key], 'approved protocol differs: ' + key)
+            reference = base['representations'][name]
+            source = Path(base_series) / reference['path']
+            ex.require(reference['fit_ids'] == fit_ids and ex.sha256(source) == reference['sha256'],
+                       'saved Original representation differs')
+            shutil.copyfile(source, path)
+            vectorizer = joblib.load(path)
         representations[name] = {'path': str(path.relative_to(output)), 'sha256': ex.sha256(path),
                                  'fit_ids': fit_ids, 'n_features': len(vectorizer.vocabulary_),
                                  'fit_save_seconds': time.perf_counter() - fit_start,
@@ -46,7 +69,7 @@ def prepare(config=CONFIG, output=OUTPUT, data=None):
         jobs.extend({'name': f'{name}/{variant}', 'scope': name, 'variant': variant,
                      'seed': scope['seed'], 'train_size': len(scope['variants'][variant]),
                      'evaluation_size': len(scope['validation'] if name == 'final' else scope['evaluation'])}
-                    for variant in ex.VARIANTS)
+                    for variant in cfg['variants'])
     manifest = {'status': 'prepared_not_trained', 'configuration': cfg,
                 'configuration_sha256': fingerprint(cfg), 'data_dir':str(data),
                 'data_audit':data_identity(data), 'dataset':'fastfood',
@@ -146,9 +169,11 @@ def main():
     parser.add_argument('--output',type=Path,required=True)
     parser.add_argument('--job')
     parser.add_argument('--data',type=Path)
+    parser.add_argument('--config',type=Path,default=CONFIG)
+    parser.add_argument('--base-series',type=Path)
     args=parser.parse_args()
     ex.require(args.output.resolve()!=(ROOT/'.local/fastfood_main').resolve(),'Исходная серия защищена; выберите новый каталог')
-    if args.action=='prepare':prepare(output=args.output,data=args.data)
+    if args.action=='prepare':prepare(config=args.config,output=args.output,data=args.data,base_series=args.base_series)
     elif args.action=='run':run_series(args.output)
     else:run_one(args.job,args.output)
 

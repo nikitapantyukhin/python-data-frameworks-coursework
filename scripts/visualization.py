@@ -8,7 +8,7 @@ from scripts.common import ROOT, read
 from scripts.compare import collect, DATASETS
 
 FIG=Path('results/figures/combined')
-COLORS=dict(zip('ABCDE',['#2878b5','#d87924','#299b62','#ad5392','#7665be']))
+COLORS=dict(zip('ABCDEF',['#2878b5','#d87924','#299b62','#ad5392','#7665be','#c14641']))
 
 def style():
     plt.rcParams.update({'font.family':'DejaVu Sans','figure.figsize':(9,4),'figure.dpi':110,
@@ -54,7 +54,7 @@ def learning_curves(dataset):
         cv=frame[frame.fold.notna()];final=frame[frame.fold.isna()]
         quality='map50_95_full';train_loss='train/cls_loss';eval_loss='val/cls_loss';label='mAP50–95, %'
     fig,axes=plt.subplots(1,3,figsize=(14,3.8),layout='constrained')
-    for variant in 'ABCDE':
+    for variant in frame.variant.unique():
         selected=cv[cv.variant.eq(variant)].groupby('epoch')[quality].agg(['mean','std'])
         axes[0].plot(selected.index,100*selected['mean'],color=COLORS[variant],label=variant)
         axes[0].fill_between(selected.index,100*(selected['mean']-selected['std']),100*(selected['mean']+selected['std']),color=COLORS[variant],alpha=.10)
@@ -78,12 +78,12 @@ def confusion_matrices(dataset):
     from scripts.common import result_table
     if dataset=='fastfood':
         frame=result_table(dataset,'test_models').set_index('variant')
-        matrices={v:np.array([[frame.loc[v,'tn'],frame.loc[v,'fp']],[frame.loc[v,'fn'],frame.loc[v,'tp']]]) for v in 'ABCDE'}
+        matrices={v:np.array([[frame.loc[v,'tn'],frame.loc[v,'fp']],[frame.loc[v,'fn'],frame.loc[v,'tp']]]) for v in frame.index}
         labels=['0','1']
     else:
         matrices=read(ROOT/'results/hagrid/training/confusion_matrices.json');labels=['like','dislike','palm','fist','фон']
-    fig,axes=plt.subplots(1,5,figsize=(15,3.3),layout='constrained')
-    for ax,v in zip(axes,'ABCDE'):
+    fig,axes=plt.subplots(1,len(matrices),figsize=(3*len(matrices),3.3),layout='constrained')
+    for ax,v in zip(axes,matrices):
         values=np.asarray(matrices[v]);ax.imshow(values,cmap='Blues');ax.set_title(v,color=COLORS[v])
         ax.set_xticks(range(len(labels)),labels,rotation=70,fontsize=7);ax.set_yticks(range(len(labels)),labels,fontsize=7)
         for i,j in np.ndindex(values.shape):ax.text(j,i,str(int(values[i,j])),ha='center',va='center',fontsize=7,color='white' if values[i,j]>values.max()/2 else 'black')
@@ -131,25 +131,26 @@ def plot_comparison(root=ROOT, tables=None, output=None, historical=True):
 
     fig,axes=panels('Изменение Test относительно Original')
     for ax,ds in zip(axes,datasets):
-        for i,v in enumerate('BCDE'):
+        names=list(test.loc[(test.dataset==ds)&(test.variant!='A'),'variant'])
+        for i,v in enumerate(names):
             r=test[(test.dataset==ds)&(test.variant==v)].iloc[0]
             interval=ci[(ci.dataset==ds)&(ci.comparison==f'{v}-A')].iloc[0]
             marker=effects[interval.effect][0]
             ax.bar(i,r.gain_vs_A_pp,color=COLORS[v],alpha=.5,hatch='//' if interval.effect=='uncertain' else '')
             ax.scatter(i,r.gain_vs_A_pp,marker=marker,color=COLORS[v],s=80,zorder=3)
             ax.annotate(f'{r.gain_vs_A_pp:+.2f}',(i,r.gain_vs_A_pp),xytext=(0,8 if r.gain_vs_A_pp>=0 else -15),textcoords='offset points',ha='center')
-        ax.axhline(0,color='black',lw=.8);ax.set_xticks(range(4),list('BCDE'));ax.set_ylabel('Δ основной метрики, п.п.')
+        ax.axhline(0,color='black',lw=.8);ax.set_xticks(range(len(names)),names);ax.set_ylabel('Δ основной метрики, п.п.')
     note='HaGRID: столбцы — архивный AP; тип эффекта — ДИ по восстановленному AP.' if historical else 'ДИ нового запуска; HaGRID использует сохранённые TP-маски валидатора.'
     footer(fig,[Line2D([],[],marker=m,color='black',ls='',label=l) for m,l in effects.values()],note,3)
     save(fig,'01_test_gain')
-    fig,axes=panels('Пять вариантов: CV и Test')
+    fig,axes=panels('Варианты обогащения: CV и Test')
     for ax,ds in zip(axes,datasets):
         c=cv[cv.dataset==ds].set_index('variant');t=test[test.dataset==ds].set_index('variant')
-        for i,v in enumerate('ABCDE'):
+        for i,v in enumerate(t.index):
             if np.isfinite(c.loc[v,'mean']):
                 ax.errorbar(i-.12,c.loc[v,'mean']*100,yerr=c.loc[v,'sample_sd']*100,fmt='o',color=COLORS[v],capsize=4)
             ax.scatter(i+.12,t.loc[v,'score']*100,marker='D',facecolors='none',edgecolors=COLORS[v],s=65)
-        ax.set_xticks(range(5),list('ABCDE'));ax.set_ylabel('Основная метрика, %')
+        ax.set_xticks(range(len(t)),t.index);ax.set_ylabel('Основная метрика, %')
     fig.legend(handles=[Line2D([],[],marker='o',color='black',ls='',label='CV mean ± выборочное SD'),Line2D([],[],marker='D',mfc='none',color='black',ls='',label='Test')],loc='outside lower center',ncol=2)
     save(fig,'02_cv_test')
     fig,axes=panels('Manual и Volume Control: одинаковое число добавленных объектов данных')
@@ -165,7 +166,7 @@ def plot_comparison(root=ROOT, tables=None, output=None, historical=True):
         ax.text(.5,.03,f'B−E Test: {r.archived_delta_pp:+.3f} п.п.\n95% ДИ: [{r.ci95_low_pp:+.3f}; {r.ci95_high_pp:+.3f}]\n'+(('ДИ по восстановленному AP' if historical else 'ДИ по TP-маскам') if ds=='hagrid' else 'ДИ по сохранённому F1'),transform=ax.transAxes,ha='center',fontsize=9)
     fig.legend(handles=[Line2D([],[],marker='o',color='black',ls='',label='CV ± SD'),Line2D([],[],marker='D',color='black',ls='',label='Test')],loc='outside lower center',ncol=2)
     save(fig,'03_equal_volume')
-    fig,axes=panels('Семь парных сравнений: номинальные 95% bootstrap-интервалы')
+    fig,axes=panels('Парные сравнения: номинальные 95% bootstrap-интервалы')
     for ax,ds in zip(axes,datasets):
         s=ci[ci.dataset==ds]
         for i,r in enumerate(s.itertuples()):
@@ -173,25 +174,25 @@ def plot_comparison(root=ROOT, tables=None, output=None, historical=True):
             ax.plot([r.ci95_low_pp,r.ci95_high_pp],[i,i],color=color,lw=2)
             ax.scatter(r.bootstrap_delta_pp,i,color=color,marker=marker,s=65,zorder=3)
             if ds=='hagrid':ax.scatter(r.archived_delta_pp,i,color='black',marker='|',s=90,zorder=4)
-        ax.axvline(0,color='black',lw=.8);ax.set_yticks(range(7),s.comparison);ax.invert_yaxis();ax.set_xlabel('Δ основной метрики, п.п.')
+        ax.axvline(0,color='black',lw=.8);ax.set_yticks(range(len(s)),s.comparison);ax.invert_yaxis();ax.set_xlabel('Δ основной метрики, п.п.')
     fig.legend(handles=[Line2D([],[],marker=m,color='black',ls='',label=l) for m,l in effects.values()]+[Line2D([],[],marker='|',color='black',ls='',label='Архивный AP (HaGRID)' if historical else 'AP валидатора (HaGRID)')],loc='outside lower center',ncol=4 if len(datasets)>1 else 2,fontsize=9)
     save(fig,'04_confidence_intervals')
     fig,axes=panels('Устойчивость: сохранённая доля собственного clean-качества')
     robust=get('robustness')
     for ax,ds in zip(axes,datasets):
         s=robust[(robust.dataset==ds)&(robust.condition!='clean')];conditions=list(dict.fromkeys(s.condition))
-        for v in 'ABCDE':
+        for v in s.variant.unique():
             vals=s[s.variant==v].set_index('condition').loc[conditions,'retained_percent']
             ax.plot(range(len(conditions)),vals,marker='o',ms=4,color=COLORS[v],label=v)
         ax.axhline(100,color='black',lw=.8,ls='--');ax.set_xticks(range(len(conditions)),conditions,rotation=25,ha='right',fontsize=8)
         ax.set_ylabel('100 × качество / clean, %')
-    fig.legend(handles=[Line2D([],[],color=COLORS[v],marker='o',label=v) for v in 'ABCDE'],loc='outside lower center',ncol=5)
+    fig.legend(handles=[Line2D([],[],color=COLORS[v],marker='o',label=v) for v in tables['test_results'].variant.unique()],loc='outside lower center',ncol=6)
     save(fig,'05_robustness_retention')
     fig,axes=panels('Прирост Test и дополнительное время train итоговой модели')
     for ax,ds in zip(axes,datasets):
         c=cost[cost.dataset==ds].set_index('variant');t=test[test.dataset==ds].set_index('variant')
         divisor=1 if ds=='fastfood' else 60
-        for v in 'ABCDE':
+        for v in t.index:
             x=c.loc[v,'extra_final_train_seconds']/divisor;y=t.loc[v,'gain_vs_A_pp']
             effect='uncertain' if v=='A' else ci[(ci.dataset==ds)&(ci.comparison==f'{v}-A')].iloc[0].effect
             ax.scatter(x,y,color=COLORS[v],marker='s' if v=='A' else effects[effect][0],s=85);ax.annotate(v,(x,y),xytext=(5,5),textcoords='offset points')
@@ -200,3 +201,45 @@ def plot_comparison(root=ROOT, tables=None, output=None, historical=True):
         [Line2D([],[],marker='s',color='black',ls='',label='База A')],
         'Один замер; подготовка данных исключена. Между панелями стоимость не ранжируется.',4)
     save(fig,'06_gain_cost')
+
+def fastfood_research_figures(output=None):
+    """All six epoch panels, per-model diagnostics and resource/noise figures."""
+    from scripts.common import result_table
+    folder=Path(output or ROOT/'results/figures/fastfood');folder.mkdir(parents=True,exist_ok=True)
+    style();frame=result_table('fastfood','epoch_metrics');names=list(frame.variant.unique())
+    paths=[]
+    def save(fig,name):
+        path=folder/(name+'.png');fig.savefig(path,dpi=160,bbox_inches='tight');plt.close(fig);paths.append(path)
+    metrics=[('log_loss','Log Loss',1),('accuracy','Accuracy, %',100),('f1_macro','F1-macro, %',100)]
+    for scope,title in [('cv','CV: среднее пяти фолдов ± SD'),('validation','Итоговые модели')]:
+        part=frame[frame.split.eq(scope)]
+        fig,axes=plt.subplots(2,3,figsize=(15,8),layout='constrained')
+        for col,(metric,label,scale) in enumerate(metrics):
+            for row,(prefix,split_label) in enumerate([('train_','Train'),('eval_','Evaluation fold' if scope=='cv' else 'Validation')]):
+                ax=axes[row,col]
+                for v in names:
+                    selected=part[part.variant.eq(v)].groupby('epoch')[prefix+metric].agg(['mean','std'])
+                    ax.plot(selected.index,scale*selected['mean'],color=COLORS[v],label=v)
+                    if scope=='cv':ax.fill_between(selected.index,scale*(selected['mean']-selected['std']),scale*(selected['mean']+selected['std']),color=COLORS[v],alpha=.10)
+                ax.set(title=split_label+' · '+label,xlabel='Эпоха',ylabel=label);ax.grid(alpha=.15)
+        fig.suptitle(title);axes[0,0].legend(ncol=len(names));save(fig,scope+'_six_metrics')
+        for metric,label,scale in [m for m in metrics if m[0] != 'accuracy']:
+            fig,axes=plt.subplots(2,3,figsize=(14,7),layout='constrained')
+            for ax,v in zip(axes.flat,names):
+                for prefix,ls,split_label in [('train_','--','Train'),('eval_','-','Evaluation fold' if scope=='cv' else 'Validation')]:
+                    selected=part[part.variant.eq(v)].groupby('epoch')[prefix+metric].agg(['mean','std'])
+                    ax.plot(selected.index,scale*selected['mean'],ls=ls,color=COLORS[v],label=split_label)
+                    if scope=='cv':ax.fill_between(selected.index,scale*(selected['mean']-selected['std']),scale*(selected['mean']+selected['std']),color=COLORS[v],alpha=.12)
+                ax.set(title=v,xlabel='Эпоха',ylabel=label);ax.legend(fontsize=8);ax.grid(alpha=.15)
+            fig.suptitle(title+' · '+label);save(fig,scope+'_'+metric+'_by_variant')
+    noise=result_table('fastfood','robustness');conditions=list(noise.condition.unique())
+    fig,axes=plt.subplots(2,2,figsize=(14,8),layout='constrained')
+    for ax,key,label,scale in zip(axes.flat,['f1_macro','absolute_drop_pp','relative_drop_percent','log_loss'],
+        ['F1-macro, %','Падение, п.п.','Относительное падение, %','Log Loss'],[100,1,1,1]):
+        for v in names:
+            s=noise[noise.variant.eq(v)].set_index('condition').loc[conditions]
+            ax.plot(range(len(conditions)),scale*s[key],marker='o',label=v,color=COLORS[v])
+        ax.set_xticks(range(len(conditions)),conditions,rotation=25,ha='right',fontsize=8);ax.set_ylabel(label);ax.grid(alpha=.15)
+    axes[0,0].legend(ncol=6);save(fig,'robustness')
+    fig=confusion_matrices('fastfood');save(fig,'test_confusion')
+    return paths

@@ -31,7 +31,8 @@ def collect(sources=None):
         else:
             finals=costs[costs.fold.isna()].set_index('variant')
             train_key='train_seconds';wall_key='accounted_process_seconds'
-        for variant in 'ABCDE':
+        names = list(test.index)
+        for variant in names:
             values=cv.loc[cv.variant.eq(variant),metric]
             tables['cv_summary'].append(dict(dataset=ds,variant=variant,metric=metric,
                 mean=values.mean(),sample_sd=sample_sd(values) if len(values)>1 else np.nan,
@@ -49,7 +50,7 @@ def collect(sources=None):
         repeats=table(ds,'bootstrap_replicates')
         points=test[metric].to_dict()
         if ds=='hagrid':points=table(ds,'ap_reconstruction').set_index('variant').reconstructed_map50_95.to_dict()
-        ci=paired_intervals(repeats[list('ABCDE')],points)
+        ci=paired_intervals(repeats[names],points)
         saved=table(ds,'bootstrap_intervals').set_index('comparison')
         for r in ci.to_dict('records'):
             a,b=r['comparison'].split('-')
@@ -82,10 +83,11 @@ def analyse(sources, output, figures=True):
 def validate_results():
     tables=collect()
     for ds,(_,metric,_) in DATASETS.items():
-        require(len(result_table(ds,'cv_runs'))==25,'Неполная CV')
-        require(len(result_table(ds,'test_models'))==5,'Неполный Test')
+        count = 6 if ds == 'fastfood' else 5
+        require(len(result_table(ds,'cv_runs'))==5*count,'Неполная CV')
+        require(len(result_table(ds,'test_models'))==count,'Неполный Test')
         epochs=result_table(ds,'epoch_metrics')
-        require(len(epochs)==(1500 if ds=='fastfood' else 1200),'Неполная история эпох')
+        require(len(epochs)==(1800 if ds=='fastfood' else 1200),'Неполная история эпох')
         require(len(result_table(ds,'bootstrap_replicates'))==2000,'Неполный bootstrap')
     return tables
 
@@ -110,7 +112,7 @@ def main():
     if args.figures:
         from scripts.visualization import plot_comparison
         plot_comparison()
-    print('Сверены 60 обучений, 2700 эпох и 14 интервалов; таблицы сохранены в results/combined/.')
+    print('Сверены 66 обучений, 3000 эпох и 19 интервалов; таблицы сохранены в results/combined/.')
 
 
 if __name__=='__main__':main()

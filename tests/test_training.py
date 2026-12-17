@@ -232,10 +232,10 @@ class NewTextSeriesTests(unittest.TestCase):
         from scripts.fastfood import evaluate
         from scripts.compare import analyse
         tables=analyse({'fastfood':self.analysis},self.base/'comparison',figures=False)
-        self.assertEqual(len(tables['confidence_intervals']),7)
-        self.assertEqual(len(tables['robustness']),25)
+        self.assertEqual(len(tables['confidence_intervals']),12)
+        self.assertEqual(len(tables['robustness']),30)
         self.assertEqual(set(tables['test_results'].dataset),{'fastfood'})
-        for v in 'ABCDE':
+        for v in 'ABCDEF':
             pred=evaluate.predictions(v,self.output)
             self.assertTrue(all(x.startswith('smoke_fastfood_test_') for x in pred['source_ids']))
             model=joblib.load(self.output/'final'/v/'model.joblib')
@@ -314,3 +314,78 @@ class NewDetectorSeriesTests(unittest.TestCase):
             path.write_bytes(before+b'changed')
             with self.assertRaisesRegex(ValueError,'checkpoint'):train.completed(self.output)
         finally:path.write_bytes(before)
+
+class RealFastFoodExtensionTests(unittest.TestCase):
+    def test_per_class_F_preserves_evaluation_scopes_without_test_duplicates(self):
+        from scripts.common import result_table
+        frame=result_table('fastfood','per_class')
+        selected=frame[frame.variant.eq('F')]
+        self.assertEqual(len(selected),12)
+        self.assertEqual(set(selected.split),{'cv','validation'})
+        self.assertFalse(selected.scope.isna().any())
+        for row in selected.itertuples():self.assertEqual(row.scope,row.run.split('/')[0])
+
+    def test_six_completed_real_F_runs_and_frozen_hyperparameters(self):
+        from scripts.common import result_table
+        receipt=read(ROOT/'results/fastfood/metadata/extension_F.json')
+        self.assertEqual(len(receipt['jobs']),6)
+        self.assertEqual(receipt['status'],'completed_with_test')
+        self.assertEqual({j['train_size'] for j in receipt['jobs']},{960,1100})
+        cfg=read(ROOT/'configs/fastfood_training.json')
+        self.assertEqual(receipt['configuration']['fastfood'],cfg['fastfood'])
+        self.assertEqual(receipt['configuration']['epochs'],50)
+        epochs=result_table('fastfood','epoch_metrics')
+        self.assertEqual(epochs[epochs.variant.eq('F')].groupby('run').size().tolist(),[50]*6)
+        for r in receipt['representations'].values():self.assertEqual(len(r['sha256']),64)
+
+    def test_real_membership_reuses_saved_B_and_E_without_leakage(self):
+        from scripts.common import result_table
+        members=pd.read_csv(ROOT/'results/fastfood/metadata/F_membership.csv').fillna('')
+        split=result_table('fastfood','split_manifest').fillna('')
+        original=split[split.source.eq('original')].set_index('source_id')
+        for scope,part in members.groupby('scope'):
+            self.assertFalse(part.source_id.duplicated().any())
+            self.assertEqual(part.source.value_counts()['manual'],200)
+            self.assertEqual(part.source.value_counts()['synthetic'],200)
+            synthetic=part[part.source.eq('synthetic')]
+            self.assertEqual(synthetic.groupby(['label','method']).size().tolist(),[50]*4)
+            self.assertTrue(set(synthetic.parent_source_id)<=set(part[part.source.eq('original')].source_id))
+            blocked=split[split.source.eq('original') & ~split.source_id.isin(part.source_id)]
+            self.assertFalse(set(part.cv_group_id)&set(blocked.cv_group_id))
+        output=ROOT/'.local/repeats/fastfood_F'
+        if output.exists():
+            from scripts.fastfood import train
+            train.completed(output,train.checked_series(output))
+            catalog,plan=train.series_data(output)
+            for _,scope in train.scopes(plan):
+                self.assertEqual(scope['variants']['F'],scope['variants']['B']+[i for i in scope['variants']['E'] if i not in set(scope['variants']['A'])])
+
+    def test_nominal_CV_intervals_and_F_test_are_reproducible(self):
+        from scipy.stats import t
+        from scripts.common import result_table
+        cv=result_table('fastfood','cv_runs')
+        summary=pd.read_csv(ROOT/'results/fastfood/statistics/cv_summary.csv')
+        for row in summary.itertuples():
+            values=cv[cv.variant.eq(row.variant)][row.metric]
+            margin=t.ppf(.975,4)*values.std(ddof=1)/np.sqrt(5)
+            self.assertAlmostEqual(row.ci95_low,values.mean()-margin,places=13)
+            self.assertAlmostEqual(row.ci95_high,values.mean()+margin,places=13)
+        from scripts.fastfood.evaluate import test_metrics
+        self.assertAlmostEqual(test_metrics()['F']['f1_macro'],.9399973332148096,places=12)
+
+class TextPlanCompatibilityTests(unittest.TestCase):
+    def test_new_six_variant_series_can_consume_frozen_legacy_plan(self):
+        from scripts.fastfood import train
+        from scripts import experiments as ex
+        from scripts.common import run_data,write_json,sha256
+        with tempfile.TemporaryDirectory() as d:
+            folder=Path(d);data=technical_data('fastfood',folder/'data',cv=True)
+            catalog,plan=run_data(data)
+            for _,scope in train.scopes(plan):
+                del scope['variants']['F'];del scope['statistics']['F']
+                scope['audit']=ex.audit_scope(catalog,scope,'fastfood')
+            write_json(data/'plan.json',plan);before=sha256(data/'plan.json')
+            manifest=train.prepare(output=folder/'models',data=data)
+            self.assertEqual(len(manifest['jobs']),18)
+            self.assertEqual(sha256(data/'plan.json'),before)
+            self.assertNotEqual(Path(manifest['data_dir']),data)

@@ -131,7 +131,7 @@ class DetectionStatisticsTests(unittest.TestCase):
 class SummaryTests(unittest.TestCase):
     def test_all_saved_metrics_and_intervals(self):
         from scripts.compare import validate_results
-        tables=validate_results();self.assertEqual(len(tables['confidence_intervals']),14)
+        tables=validate_results();self.assertEqual(len(tables['confidence_intervals']),19)
         lookup=tables['confidence_intervals'].set_index(['dataset','comparison'])
         self.assertEqual(lookup.loc[('fastfood','B-E'),'effect'],'positive')
         self.assertEqual(lookup.loc[('hagrid','B-E'),'effect'],'negative')
@@ -298,3 +298,33 @@ class QualityRecomputationTests(unittest.TestCase):
             self.assertEqual(images.iloc[0].hand_bright_fraction,1)
             self.assertEqual(boxes.iloc[0].area,.5)
             self.assertFalse(images.iloc[0].validation_errors)
+
+class SixModelBootstrapTests(unittest.TestCase):
+    def test_point_dictionary_order_does_not_change_intervals(self):
+        points={v:float(i)/10 for i,v in enumerate('ABCDEF')}
+        scores=np.array([list(points.values()),list(points.values())])
+        expected=a.paired_intervals(scores,points)
+        reversed_points=dict(reversed(list(points.items())))
+        pd.testing.assert_frame_equal(expected,a.paired_intervals(scores,reversed_points))
+        frame=pd.DataFrame(scores,columns=list(points))
+        pd.testing.assert_frame_equal(expected,a.paired_intervals(frame[list(reversed_points)],reversed_points))
+
+    def test_required_comparisons_and_saved_F_draws_recompute(self):
+        from sklearn.metrics import f1_score
+        from scripts.fastfood.evaluate import predictions
+        from scripts.metrics import paired_intervals
+        with np.load(ROOT/'results/fastfood/statistics/bootstrap_samples_AF.npz') as data:
+            draws=data['group_draws'];groups=data['group_keys'];scores=data['f1_macro']
+        records={v:predictions(v) for v in 'ABCDEF'}
+        points={v:a.text_metrics(p['labels'],p['probabilities'])['f1_macro'] for v,p in records.items()}
+        intervals=paired_intervals(scores,points)
+        self.assertEqual(set(intervals.comparison),{'B-A','C-A','D-A','E-A','B-E','D-C','D-B','F-A','F-B','F-E','D-F','C-E'})
+        for col,v in enumerate('ABCDEF'):
+            p=records[v];indices=[np.flatnonzero(p['group_ids']==g) for g in groups]
+            for i,draw in enumerate(draws[:20]):
+                selected=np.concatenate([indices[k] for k in draw])
+                actual=f1_score(p['labels'][selected],p['probabilities'][selected].argmax(axis=1),average='macro',labels=[0,1],zero_division=0)
+                self.assertAlmostEqual(actual,scores[i,col],places=14)
+        with np.load(ROOT/'results/fastfood/statistics/bootstrap_samples.npz') as old:
+            np.testing.assert_array_equal(draws,old['group_draws'])
+            np.testing.assert_allclose(scores[:,:5],old['f1_macro'],atol=1e-15,rtol=0)

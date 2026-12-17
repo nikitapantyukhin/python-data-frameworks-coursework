@@ -213,14 +213,22 @@ def interval_effect(low, high):
 def paired_intervals(scores, points):
     import pandas as pd
     values=np.asarray(scores)
-    require(values.ndim==2 and values.shape[1]==5, 'Нужны общие повторы пяти моделей')
+    # Arrays retain the historical alphabetical column convention; a frame
+    # declares its own column order. Dictionary insertion order is irrelevant.
+    names = list(scores.columns) if hasattr(scores, 'columns') else sorted(points)
+    require(set(names) == set(points) and set(names) in [set('ABCDE'), set('ABCDEF'), {'F'}],
+            'Unexpected model columns')
+    require(values.ndim==2 and values.shape[1]==len(names), 'Нужны общие повторы моделей')
+    pairs = [p for p in PAIRS if set(p) <= set(names)]
+    if 'F' in names and 'A' in names:
+        pairs += [('F','A'),('F','B'),('F','E'),('D','F'),('C','E')]
     rows=[]
-    for a,b in PAIRS:
-        delta=100*(values[:,ord(a)-65]-values[:,ord(b)-65])
+    for a,b in pairs:
+        delta=100*(values[:,names.index(a)]-values[:,names.index(b)])
         low,high=np.quantile(delta,[.025,.975],method='linear')
         rows.append(dict(comparison=f'{a}-{b}',delta_pp=100*(points[a]-points[b]),
                          ci95_low_pp=low,ci95_high_pp=high,effect=interval_effect(low,high)))
-    return pd.DataFrame(rows)
+    return pd.DataFrame(rows, columns=['comparison','delta_pp','ci95_low_pp','ci95_high_pp','effect'])
 
 def bbox_iou_xywh(a,b):
     x=max(0,min(a[0]+a[2],b[0]+b[2])-max(a[0],b[0]))

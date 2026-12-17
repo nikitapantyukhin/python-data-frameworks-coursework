@@ -2,7 +2,7 @@
   "status": "frozen_after_fastfood_pilot",
   "seed": 20261213,
   "folds": 5,
-  "variants": ["A", "B", "C", "D", "E"],
+  "variants": ["A", "B", "C", "D", "E", "F"],
   "epochs": 50,
   "checkpoint": "last_epoch",
   "early_stopping": false,

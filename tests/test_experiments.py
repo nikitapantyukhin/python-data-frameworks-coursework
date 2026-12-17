@@ -67,10 +67,19 @@ class ControlTests(unittest.TestCase):
             ex.select_control([dict(source_id="x", label=9, method="a")], 1, (0, 1), ("a",), 42)
 
 class LeakageTests(unittest.TestCase):
-    def test_all_five_compositions_and_equal_volume(self):
+    def test_all_six_text_compositions_and_equal_volume(self):
         catalog, scope = scope_fixture()
-        self.assertEqual({k: len(v) for k, v in scope["variants"].items()}, dict(A=6, B=8, C=18, D=20, E=8))
+        self.assertEqual({k: len(v) for k, v in scope["variants"].items()}, dict(A=6, B=8, C=18, D=20, E=8, F=10))
         self.assertTrue(ex.audit_scope(catalog, scope, "fastfood")["passed"])
+
+    def test_F_reuses_B_and_E_exactly_and_rejects_another_subset(self):
+        catalog, scope = scope_fixture()
+        base = set(scope['variants']['A'])
+        self.assertEqual(scope['variants']['F'], scope['variants']['B'] + [i for i in scope['variants']['E'] if i not in base])
+        other = next(i for i in scope['variants']['C'] if i not in scope['variants']['F'])
+        scope['variants']['F'][-1] = other
+        with self.assertRaisesRegex(ValueError, 'exact ordered'):
+            ex.audit_scope(catalog, scope, 'fastfood')
 
     def test_held_out_parent_derivatives_removed(self):
         catalog, scope = scope_fixture()

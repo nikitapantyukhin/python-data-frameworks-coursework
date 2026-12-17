@@ -126,9 +126,22 @@ def statistics(rows):
     return result
 
 
-def variants(real, manual, synthetic, control):
-    return {"A": real, "B": real + manual, "C": real + synthetic,
-            "D": real + manual + synthetic, "E": real + control}
+def variants(real, manual, synthetic, control, dataset=None):
+    parts = {"A": real, "B": real + manual, "C": real + synthetic,
+             "D": real + manual + synthetic, "E": real + control}
+    if dataset == 'fastfood':
+        parts['F'] = real + manual + control
+    return parts
+
+
+def extend_fastfood_scope(catalog, scope):
+    """Append the saved E supplement to B, preserving both saved orders."""
+    base = set(scope['variants']['A'])
+    scope['variants']['F'] = scope['variants']['B'] + [i for i in scope['variants']['E'] if i not in base]
+    by_id = {r['source_id']: r for r in catalog}
+    scope['statistics']['F'] = statistics([by_id[i] for i in scope['variants']['F']])
+    scope['audit'] = audit_scope(catalog, scope, 'fastfood')
+    return scope
 
 
 def audit_scope(catalog, scope, dataset):
@@ -136,7 +149,8 @@ def audit_scope(catalog, scope, dataset):
     by_id = {r["source_id"]: r for r in catalog}
     require(len(by_id) == len(catalog), "duplicate catalog ID")
     ids = scope["variants"]
-    require(set(ids) == set(VARIANTS), "expected five variants")
+    require(set(ids) == set(VARIANTS) or
+            (dataset == 'fastfood' and set(ids) == set('ABCDEF')), "invalid dataset variants")
     eval_ids = scope["evaluation"]
     require(len(eval_ids) == len(set(eval_ids)), "duplicate evaluation IDs")
     evaluation = [by_id[i] for i in eval_ids]
@@ -152,6 +166,9 @@ def audit_scope(catalog, scope, dataset):
     control = set(ids["E"]) - real
     require(set(ids["B"]) == real | manual and set(ids["D"]) == real | manual | synthetic, "variant composition mismatch")
     require(control <= synthetic and len(control) == len(manual), "volume control mismatch")
+    if 'F' in ids:
+        require(ids['F'] == ids['B'] + [i for i in ids['E'] if i not in real],
+                'F must reuse the exact ordered B manual and E synthetic supplements')
     eligible_manual = {r["source_id"] for r in catalog if r["source"] == "manual" and r["cv_group_id"] not in blocked_groups}
     eligible_synthetic = {r["source_id"] for r in catalog if r["source"] == "synthetic" and r["parent_source_id"] in real and r["cv_group_id"] not in blocked_groups}
     require(manual == eligible_manual and synthetic == eligible_synthetic, "incomplete/invalid eligible supplements")
@@ -171,7 +188,7 @@ def audit_scope(catalog, scope, dataset):
     require(all(by_id[i]["source"] == "manual" and by_id[i]["split"] == "train" for i in manual), "invalid H source")
     expected_control = select_control([by_id[i] for i in sorted(synthetic)], len(manual), classes, methods, scope["seed"])
     require(control == {r["source_id"] for r in expected_control}, "control does not reproduce saved random seed")
-    return {"passed": True, "checked_variants": 5, "evaluation_size": len(evaluation),
+    return {"passed": True, "checked_variants": len(ids), "evaluation_size": len(evaluation),
             "H": len(manual), "S": len(synthetic), "S_control": len(control),
             "excluded_synthetic": sum(r["source"] == "synthetic" for r in catalog) - len(synthetic),
             "evaluation_sha256": hashlib.sha256("\n".join(eval_ids).encode()).hexdigest(),
@@ -184,7 +201,7 @@ def make_scope(catalog, real, evaluation, holdout, classes, methods, seed, datas
     manual = [r for r in catalog if r["source"] == "manual" and r["cv_group_id"] not in blocked]
     synthetic = [r for r in catalog if r["source"] == "synthetic" and r["parent_source_id"] in parent_ids and r["cv_group_id"] not in blocked]
     control = select_control(synthetic, len(manual), classes, methods, seed)
-    parts = variants(real, manual, synthetic, control)
+    parts = variants(real, manual, synthetic, control, dataset)
     scope = {"seed": seed, "evaluation": [r["source_id"] for r in evaluation],
              "excluded_holdout": [r["source_id"] for r in holdout],
              "variants": {k: [r["source_id"] for r in v] for k, v in parts.items()},
@@ -232,10 +249,11 @@ def build_plan(dataset, output, seed=SEED):
                      "data/processed/hagrid_manual_enrichment/manifests/manual_selection_manifest.csv", "configs/hagrid_manual_enrichment.json"])
     if dataset == "hagrid" and (ROOT / "data/annotations/hagrid/hagrid_training_final.jsonl").exists():
         source_paths += ["data/annotations/hagrid/" + name for name in ("hagrid_training_final.jsonl", "hagrid_training_final_metadata.json", "original_agreement.json")]
-    plan = {"dataset": dataset, "seed": seed, "variants": VARIANTS, "info": info,
+    names = dict(VARIANTS, F='Manual + Volume Control') if dataset == 'fastfood' else VARIANTS
+    plan = {"dataset": dataset, "seed": seed, "variants": names, "info": info,
             "input_sha256": {p: sha256(ROOT / p) for p in source_paths},
             "classes": list(classes), "methods": list(methods), "final": final, "cv": cv,
-            "cv_runs": 25, "final_runs": 5, "model_metrics_computed": False}
+            "cv_runs": 5 * len(names), "final_runs": len(names), "model_metrics_computed": False}
     destination = Path(output) / dataset
     write_jsonl(destination / "catalog.jsonl", catalog)
     write_json(destination / "plan.json", plan)
