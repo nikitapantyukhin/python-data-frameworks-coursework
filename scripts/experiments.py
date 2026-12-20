@@ -9,7 +9,7 @@ from PIL import Image, ImageOps
 from scripts.common import ROOT, SEED, CLASSES, VARIANTS, require, read_jsonl, write_json, write_jsonl, sha256, load_catalog
 
 OUTPUT = ROOT/'data/processed/experiments'
-MANUAL_RULE = 'participant_1_technical_reference_with_assistant_targeted_completeness_corrections'
+from scripts.hagrid.prepare import MANUAL_RULE
 def dedup_key(text):
     # Text-only dependency must not be required by the HaGRID transfer kit.
     from scripts.fastfood.augment import dedup_key as implementation
@@ -146,6 +146,12 @@ def extend_fastfood_scope(catalog, scope):
 
 def audit_scope(catalog, scope, dataset):
     """Check stored compositions independently, including complete eligibility."""
+    if dataset == 'hagrid' and scope.get('protocol_version') == 'hagrid_v2_mixed':
+        from scripts.hagrid.mixed import audit_scope as audit_mixed_scope
+        return audit_mixed_scope(catalog, scope)
+    if dataset == 'hagrid' and scope.get('protocol_version') == 'hagrid_v2':
+        from scripts.hagrid.protocol import audit_scope as audit_v2_scope
+        return audit_v2_scope(catalog, scope)
     by_id = {r["source_id"]: r for r in catalog}
     require(len(by_id) == len(catalog), "duplicate catalog ID")
     ids = scope["variants"]
@@ -357,7 +363,7 @@ def materialize_yolo(output=OUTPUT):
                        "val": validation, "test": evaluation, "names": dict(enumerate(CLASSES)), "nc": 4,
                        "experiment_plan": str((destination / "plan.json").absolute()),
                        "experiment_scope": name, "experiment_variant": variant,
-                       "manual_reference_status": "accepted_technical_reference" if variant in ("B", "D") else "not_used"})
+                       "manual_reference_status": MANUAL_RULE if variant in ("B", "D") else "not_used"})
     require(all(p.is_symlink() for p in (view / "images").iterdir()), "physical copies found")
     return {"shared_image_symlinks": len(catalog), "physical_image_copies": 0, "machine_local_view": relative(view)}
 
@@ -404,8 +410,89 @@ def verify_yolo_data(output=OUTPUT):
     return result
 
 def load_hagrid():
+    from scripts.hagrid.prepare import build_manual_annotations
     catalog,plan=load_catalog('hagrid')
-    return tuple([r.copy() for r in catalog if r['source']==source] for source in ['original','manual','synthetic'])+(plan['info'],)
+    return ([r.copy() for r in catalog if r['source']=='original'], build_manual_annotations(),
+            [r.copy() for r in catalog if r['source']=='synthetic'], dict(plan['info'],manual_rule=MANUAL_RULE))
+
+
+def finalize_hagrid_manual(backup):
+    """Synchronize Manual only; backup preserves the inputs of historical A–E runs.
+
+    Explicit entry point: finalize_hagrid_manual(Path('.local/<existing backup>')).
+    Reusing the same backup is idempotent and keeps every saved split unchanged.
+    """
+    from copy import deepcopy
+    from scripts.hagrid.prepare import build_manual_annotations
+    from scripts.hagrid.quality import refresh_manual_statistics, replace_manual_csv
+    backup=Path(backup).resolve();snapshot=backup/'files'
+    require(backup.is_relative_to(ROOT/'.local') and snapshot.is_dir(), 'Existing local backup required')
+    folder=OUTPUT/'hagrid'
+    old_catalog=read_jsonl(snapshot/'data/processed/experiments/hagrid/catalog.jsonl')
+    old_plan=json.loads((snapshot/'data/processed/experiments/hagrid/plan.json').read_text())
+    old_metadata=json.loads((snapshot/'data/annotations/hagrid/hagrid_training_final_metadata.json').read_text())
+    config_path=ROOT/'configs/hagrid_manual_enrichment.json'
+    config=json.loads(config_path.read_text())
+    manual=build_manual_annotations()
+    by_id={r['source_id']:r for r in manual}
+    catalog=[by_id[r['source_id']] if r['source']=='manual' else r for r in old_catalog]
+    current,current_plan=load_catalog('hagrid')
+    require([r for r in current if r['source']!='manual']==[r for r in old_catalog if r['source']!='manual'],
+            'Original/Synthetic changed since backup')
+    require(current_plan['final']==old_plan['final'] and current_plan['cv']==old_plan['cv'], 'Saved splits changed')
+    historical={name:{'path':relative(snapshot/'data/processed/experiments/hagrid'/name),
+                      'sha256':sha256(snapshot/'data/processed/experiments/hagrid'/name)}
+                for name in ['catalog.jsonl','plan.json']}
+    reference=config['training_reference']
+    reference.pop('participant_file',None)
+    reference.update(status='averaged_participant_boxes_with_separate_technical_additions',rule=MANUAL_RULE,
+        participant_files=config['label_studio']['participant_files'],
+        aggregation={'coordinates':'normalized top-left xywh in EXIF-oriented image','operation':'(bbox_1 + bbox_2) / 2',
+                     'matching':'source_id and class; one-to-one maximum total IoU; minimum IoU 0.5',
+                     'paired_objects':200,'separate_technical_additions':3},
+        historical_experiment_inputs=historical)
+    write_json(config_path,config)
+    final_path=ROOT/reference['final_training_file']
+    write_jsonl(final_path,manual)
+    write_jsonl(ROOT/'annotation/hagrid/final.jsonl',manual)
+    metadata=deepcopy(old_metadata)
+    inventory='200 manual images / 203 target objects; 200 means of paired participant boxes plus 3 separate assistant technical additions'
+    metadata.update(manual_rule=MANUAL_RULE,training_reference=deepcopy(reference),object_inventory=inventory,
+                    final_annotations_sha256=sha256(final_path),historical_experiment_inputs=historical)
+    metadata_path=ROOT/'data/annotations/hagrid/hagrid_training_final_metadata.json'
+    write_json(metadata_path,metadata)
+    plan=deepcopy(old_plan)
+    plan['info'].update(manual_rule=MANUAL_RULE,training_reference=deepcopy(reference),object_inventory=inventory,
+                        historical_experiment_inputs=historical)
+    for path in plan['input_sha256']:plan['input_sha256'][path]=sha256(ROOT/path)
+    write_jsonl(folder/'catalog.jsonl',catalog)
+    write_json(folder/'plan.json',plan)
+    for row in manual:write_yolo_label(folder/'labels'/(safe_name(row['source_id'])+'.txt'),row)
+    for path in (folder/'yolo').glob('*/*.yaml'):
+        if path.stem in ('B','D'):
+            data=json.loads(path.read_text());data['manual_reference_status']=MANUAL_RULE
+            write_json(path,data)
+    # Counts, class labels, all variant memberships and evaluation lists stay fixed.
+    write_json(folder/'audit.json',check_dataset('hagrid'))
+    records=[]
+    for r in manual:
+        boxes=np.asarray(r['bboxes'])
+        records.append({**{k:r.get(k,'') for k in ['source_id','source','method','label','split','width','height','user_id']},
+            'objects':len(boxes),'bbox_width':float(boxes[:,2].mean()),'bbox_height':float(boxes[:,3].mean()),
+            'bbox_area':float((boxes[:,2]*boxes[:,3]).mean()),
+            'bbox_center_x':float((boxes[:,0]+boxes[:,2]/2).mean()),'bbox_center_y':float((boxes[:,1]+boxes[:,3]/2).mean())})
+    replace_manual_csv(ROOT/'results/hagrid/metadata/image_metadata.csv',records)
+    examples_path=ROOT/'results/hagrid/metadata/image_examples.json'
+    examples=json.loads(examples_path.read_text())
+    for example in examples:
+        if example['kind']=='manual':
+            row=by_id[example['source_id']]
+            example.update(labels=row['labels'],bboxes=row['bboxes'],annotation_rule=MANUAL_RULE)
+    write_json(examples_path,examples)
+    refresh_manual_statistics(manual,snapshot)
+    return {'images':len(manual),'objects':sum(len(r['bboxes']) for r in manual),
+            'manual_rule':MANUAL_RULE,'historical_experiment_inputs':historical,
+            'catalog_sha256':sha256(folder/'catalog.jsonl'),'plan_sha256':sha256(folder/'plan.json')}
 
 def saved_design(dataset):
     from scripts.common import read

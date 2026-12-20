@@ -1,8 +1,7 @@
 {
   "training_reference": {
-    "status": "accepted_technical_reference_with_assistant_corrections",
-    "participant_file": "data/annotations/hagrid/hagrid_labeled_participant_1.json",
-    "rule": "participant_1_technical_reference_with_assistant_targeted_completeness_corrections",
+    "status": "averaged_participant_boxes_with_separate_technical_additions",
+    "rule": "mean_of_two_participants_with_separate_technical_additions",
     "ready_for_final_manual_combined": true,
     "visual_review": {
       "reviewer_role": "assistant",
@@ -112,7 +111,28 @@
       },
       "background_decision_note": "Enlargements provided to user; user requested continuation without confirming additional classes. No speculative boxes added. This remains a visibility/completeness limitation, not a human class decision."
     },
-    "final_training_file": "data/annotations/hagrid/hagrid_training_final.jsonl"
+    "final_training_file": "data/annotations/hagrid/hagrid_training_final.jsonl",
+    "participant_files": [
+      "data/annotations/hagrid/hagrid_labeled_participant_1.json",
+      "data/annotations/hagrid/hagrid_labeled_participant_2.json"
+    ],
+    "aggregation": {
+      "coordinates": "normalized top-left xywh in EXIF-oriented image",
+      "operation": "(bbox_1 + bbox_2) / 2",
+      "matching": "source_id and class; one-to-one maximum total IoU; minimum IoU 0.5",
+      "paired_objects": 200,
+      "separate_technical_additions": 3
+    },
+    "historical_experiment_inputs": {
+      "catalog.jsonl": {
+        "path": ".local/hagrid_manual_mean_backup_20261217_214629/files/data/processed/experiments/hagrid/catalog.jsonl",
+        "sha256": "30b1febabe94e3faaf65f73c9b15a417a0f4b42f25681b3192c010fbe95e131b"
+      },
+      "plan.json": {
+        "path": ".local/hagrid_manual_mean_backup_20261217_214629/files/data/processed/experiments/hagrid/plan.json",
+        "sha256": "50a856954330585983894a87de4a4557e23b478eda9f07c11584ac5baa9ce8d0"
+      }
+    }
   },
   "source": {
     "dataset_url": "https://huggingface.co/datasets/CNGR/YOLO-GR",

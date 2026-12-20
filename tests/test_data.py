@@ -166,3 +166,171 @@ class SavedDataTests(unittest.TestCase):
         frame=result_table('hagrid','image_metadata')
         self.assertTrue(frame.bbox_area.gt(0).all());self.assertTrue(frame.bbox_area.le(1).all())
         self.assertTrue(frame.bbox_center_x.between(0,1).all());self.assertTrue(frame.bbox_center_y.between(0,1).all())
+
+
+@unittest.skipUnless((ROOT/'data/annotations/hagrid/hagrid_training_final_metadata.json').exists(),
+                     'Full local HaGRID data and historical snapshot required')
+class HaGRIDManualMeanTests(unittest.TestCase):
+    """Annotation/data checks only: no training, inference or experiment metrics."""
+    @classmethod
+    def setUpClass(cls):
+        from scripts.hagrid.prepare import build_manual_annotations
+        cls.final=read_jsonl(ROOT/'annotation/hagrid/final.jsonl')
+        cls.rebuilt=build_manual_annotations()
+        cls.by_id={r['source_id']:r for r in cls.final}
+        cls.exports=[annotation_boxes(ROOT/f'annotation/hagrid/participant_{i}.json') for i in [1,2]]
+        cls.metadata=read(ROOT/'data/annotations/hagrid/hagrid_training_final_metadata.json')
+        historical=cls.metadata['historical_experiment_inputs']
+        cls.snapshot=ROOT/historical['catalog.jsonl']['path'].split('/files/')[0]/'files'
+        cls.old_catalog=read_jsonl(cls.snapshot/'data/processed/experiments/hagrid/catalog.jsonl')
+        cls.old_plan=read(cls.snapshot/'data/processed/experiments/hagrid/plan.json')
+
+    def test_all_200_pairs_are_arithmetic_means(self):
+        from scripts.hagrid.prepare import match_annotation_boxes
+        pairs=match_annotation_boxes(*self.exports)
+        self.assertEqual(len(pairs),200)
+        for a,b,iou in pairs:
+            self.assertGreater(iou,.9)
+            row=self.by_id[a['source_id']]
+            self.assertEqual(row['bboxes'][0],[(x+y)/2 for x,y in zip(a['bbox'],b['bbox'])])
+            provenance=row['annotation_provenance'][0]
+            self.assertEqual(provenance['origin'],'arithmetic_mean_of_two_participants')
+            self.assertEqual(provenance['exports'],self.metadata['exports'])
+            self.assertEqual(provenance['participant_bboxes_xywh'],[a['bbox'],b['bbox']])
+
+    def test_all_203_boxes_and_exif_dimensions_are_valid(self):
+        from scripts.experiments import xywh_to_yolo
+        self.assertEqual(len(self.final),200)
+        self.assertEqual(sum(len(r['bboxes']) for r in self.final),203)
+        self.assertEqual(Counter(c for r in self.final for c in r['labels']),dict(like=52,dislike=50,palm=50,fist=51))
+        dimensions=[{r['source_id']:(r['width'],r['height']) for r in annotation_boxes(
+            ROOT/f'annotation/hagrid/participant_{i}.json',include_metadata=True)} for i in [1,2]]
+        for row in self.final:
+            with Image.open(ROOT/row['path']) as image:
+                orientation=int(image.getexif().get(274,1))
+                size=image.size[::-1] if orientation in (5,6,7,8) else image.size
+            self.assertEqual(size,(row['width'],row['height']))
+            for export in dimensions:self.assertEqual(export[row['source_id']],size)
+            self.assertEqual(len(row['bboxes']),len(row['labels']))
+            self.assertEqual(row['yolo_boxes'],[[('like','dislike','palm','fist').index(c),*xywh_to_yolo(b)]
+                for c,b in zip(row['labels'],row['bboxes'])])
+
+    def test_three_technical_boxes_and_provenance_are_unchanged(self):
+        old={r['source_id']:r for r in self.old_catalog if r['source']=='manual'}
+        multi=[r for r in self.final if len(r['bboxes'])>1]
+        self.assertEqual({r['source_id'] for r in multi},{'hagrid_manual:'+n for n in ['022','068','110']})
+        for row in multi:
+            prior=old[row['source_id']]
+            self.assertEqual(row['bboxes'][1:],prior['bboxes'][1:])
+            self.assertEqual(row['annotation_provenance'][1:],prior['annotation_provenance'][1:])
+            self.assertFalse(row['annotation_provenance'][1]['independent_human_annotation'])
+
+    def test_sources_and_all_manual_photographs_are_unchanged(self):
+        from scripts.common import sha256
+        expected=['0cb7a7ffefdbb38f0c9518146c8d8ebe936693e590ed9d398dab9af838ee1539',
+                  'fe29c25ef72451196ef8ff55df51f99e9406236b9643f56d3339804c9a4400ca']
+        for i,digest in enumerate(expected,1):
+            self.assertEqual(sha256(ROOT/f'annotation/hagrid/participant_{i}.json'),digest)
+            self.assertEqual(sha256(ROOT/f'data/annotations/hagrid/hagrid_labeled_participant_{i}.json'),digest)
+        for row in self.old_catalog:
+            if row['source']=='manual':self.assertEqual(sha256(ROOT/row['path']),row['sha256'])
+
+    def test_jsonl_catalog_and_yolo_files_are_synchronized(self):
+        from scripts.experiments import safe_name
+        self.assertEqual((ROOT/'annotation/hagrid/final.jsonl').read_bytes(),
+                         (ROOT/'data/annotations/hagrid/hagrid_training_final.jsonl').read_bytes())
+        manual=[r for r in read_jsonl(ROOT/'data/processed/experiments/hagrid/catalog.jsonl') if r['source']=='manual']
+        self.assertEqual(manual,self.final)
+        for row in manual:
+            path=ROOT/'data/processed/experiments/hagrid/labels'/(safe_name(row['source_id'])+'.txt')
+            actual=[[float(v) for v in line.split()] for line in path.read_text().splitlines()]
+            np.testing.assert_allclose(actual,row['yolo_boxes'],atol=1e-9,rtol=0)
+
+    def test_rebuilding_uses_exports_and_is_order_independent(self):
+        from scripts.hagrid.prepare import build_manual_annotations, match_annotation_boxes
+        self.assertEqual(self.rebuilt,self.final)
+        templates=deepcopy(list(reversed(self.final)))
+        for row in templates:row['bboxes']=[[0,0,.1,.1]];row['annotation_provenance']=[]
+        self.assertEqual(build_manual_annotations(template_rows=templates),self.final)
+        expected=match_annotation_boxes(*self.exports)
+        self.assertEqual(match_annotation_boxes(list(reversed(self.exports[0])),list(reversed(self.exports[1]))),expected)
+
+    def test_multiple_same_class_objects_are_matched_by_iou(self):
+        from scripts.hagrid.prepare import match_annotation_boxes
+        def box(x):return dict(source_id='photo',label='like',bbox=[x,.1,.2,.3])
+        pairs=match_annotation_boxes([box(.1),box(.6)],[box(.61),box(.11)])
+        self.assertEqual([(a['bbox'][0],b['bbox'][0]) for a,b,_ in pairs],[(.1,.11),(.6,.61)])
+
+    def test_missing_objects_classes_and_low_iou_require_review(self):
+        from scripts.hagrid.prepare import match_annotation_boxes
+        left=[dict(source_id='a',label='like',bbox=[0,0,.2,.2])]
+        for right in [[],[dict(left[0],source_id='b')],[dict(left[0],label='fist')],
+                      [left[0],left[0]],[dict(left[0],bbox=[.8,.8,.2,.2])]]:
+            with self.subTest(right=right),self.assertRaises(ValueError):match_annotation_boxes(left,right)
+
+    def test_original_synthetic_groups_splits_and_historical_bindings_are_unchanged(self):
+        from scripts.common import sha256
+        catalog=read_jsonl(ROOT/'data/processed/experiments/hagrid/catalog.jsonl')
+        self.assertEqual([r for r in catalog if r['source']!='manual'],[r for r in self.old_catalog if r['source']!='manual'])
+        old={r['source_id']:r for r in self.old_catalog}
+        for row in self.final:
+            for key in ['source_id','path','sha256','pixel_sha256','primary_class','label','group_id','cv_group_id','split']:
+                self.assertEqual(row[key],old[row['source_id']][key])
+        plan=read(ROOT/'data/processed/experiments/hagrid/plan.json')
+        for key in ['cv','final']:self.assertEqual(plan[key],self.old_plan[key])
+        for path in ['data/processed/hagrid_experiment/original.jsonl','data/synthetic/hagrid/annotations.jsonl']:
+            self.assertEqual(sha256(ROOT/path),self.old_plan['input_sha256'][path])
+        for entry in self.metadata['historical_experiment_inputs'].values():self.assertEqual(sha256(ROOT/entry['path']),entry['sha256'])
+        for path in (ROOT/'.local/hagrid_main_import/20261214_134855/results/main').glob('*/identity.json'):
+            identity=read(path)
+            self.assertEqual(identity['catalog_sha256'],self.metadata['historical_experiment_inputs']['catalog.jsonl']['sha256'])
+            for sid,_,boxes in identity['train']:self.assertEqual(boxes,old[sid]['yolo_boxes'])
+
+    def test_hand_statistics_cache_invalidates_only_changed_annotations(self):
+        from scripts.hagrid.quality import statistics_record_signature, partition_statistics_cache, load_config
+        config=load_config();rows=deepcopy(self.final[:2])
+        saved=[dict(source_id=r['source_id'],annotation_signature=statistics_record_signature(r,config)) for r in rows]
+        kept,pending=partition_statistics_cache(rows,saved,config)
+        self.assertEqual(len(kept),2);self.assertEqual(pending,[])
+        rows[0]['bboxes'][0][0]+=.001
+        kept,pending=partition_statistics_cache(rows,saved,config)
+        self.assertEqual([r['source_id'] for r in pending],[rows[0]['source_id']])
+        self.assertEqual([r['source_id'] for r in kept],[rows[1]['source_id']])
+        self.assertNotEqual(statistics_record_signature(rows[1],config),
+                            statistics_record_signature(rows[1],dict(config,dark_luminance_max=6)))
+        self.assertEqual(len(partition_statistics_cache(rows,[{'source_id':r['source_id']} for r in rows],config)[1]),2)
+
+    def test_cached_roi_values_change_with_boxes_without_changing_full_image_statistics(self):
+        from scripts.hagrid.quality import hand_characteristics, visual_characteristics, load_config
+        image=Image.new('RGB',(20,10),'black');image.paste('white',(10,0,20,10));config=load_config()
+        full=visual_characteristics(image,config)
+        self.assertEqual(hand_characteristics(image,[[0,0,.5,1]],config)['hand_brightness'],0)
+        self.assertEqual(hand_characteristics(image,[[.5,0,.5,1]],config)['hand_brightness'],1)
+        self.assertEqual(visual_characteristics(image,config),full)
+
+    def test_saved_descriptions_and_cache_signatures_match_current_manual(self):
+        from scripts.hagrid.quality import bbox_records, describe, statistics_record_signature, load_config
+        boxes=bbox_records([dict(r,dataset='Manual') for r in self.final])
+        summary=read(ROOT/'results/hagrid/synthetic_quality/image_quality.json')['Manual']
+        for key in summary['bbox']:self.assertEqual(summary['bbox'][key],describe(boxes[key]))
+        ledger={r['source_id']:r for r in read_jsonl(ROOT/'.local/hagrid_synthetic_quality/image_statistics.jsonl')}
+        for row in self.final:self.assertEqual(ledger[row['source_id']]['annotation_signature'],statistics_record_signature(row,load_config()))
+
+    def test_stale_cached_roi_is_replaced_without_duplicate_ids(self):
+        from scripts.hagrid.quality import statistics_job, partition_statistics_cache, load_config
+        from scripts.common import sha256, write_jsonl
+        with tempfile.TemporaryDirectory() as directory:
+            path=Path(directory)/'input.png';image=Image.new('RGB',(20,10),'black')
+            image.paste('white',(10,0,20,10));image.save(path)
+            row=dict(source_id='photo',parent_source_id='photo',dataset='Manual',path=str(path),
+                     sha256=sha256(path),width=20,height=10,labels=['palm'],bboxes=[[0,0,.5,1]])
+            config=load_config();ledger=Path(directory)/'image_statistics.jsonl'
+            old=statistics_job((row,row,config,{}));write_jsonl(ledger,[old])
+            row['bboxes']=[[.5,0,.5,1]]
+            kept,pending=partition_statistics_cache([row],read_jsonl(ledger),config)
+            write_jsonl(ledger,kept+[statistics_job((r,r,config,{})) for r in pending])
+            refreshed=read_jsonl(ledger)
+            self.assertEqual(len(refreshed),1)
+            self.assertEqual(old['hand_brightness'],0);self.assertEqual(refreshed[0]['hand_brightness'],1)
+            self.assertEqual(old['brightness'],refreshed[0]['brightness'])
+            self.assertEqual(partition_statistics_cache([row],refreshed,config)[1],[])
