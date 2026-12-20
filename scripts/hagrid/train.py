@@ -4,7 +4,7 @@ from __future__ import annotations
 from pathlib import Path
 import argparse, hashlib, json, os, subprocess, sys, time
 from scripts import experiments as ex, training
-from scripts.common import (ROOT, SEED, CLASSES, require, read, write_json, write_jsonl,
+from scripts.common import (ROOT, CLASSES, require, read, write_json, write_jsonl,
                             sha256, new_run_directory, run_data, data_identity)
 
 def configuration():
@@ -57,7 +57,6 @@ def checked_series(output):
     require(data_identity(manifest['data_dir'])==manifest['data_identity'],'Изменились данные серии')
     digest=hashlib.sha256(json.dumps(manifest['configuration'],sort_keys=True).encode()).hexdigest()
     require(digest==manifest['configuration_sha256'],'Изменилась конфигурация серии')
-    from scripts.hagrid import protocol
     catalog,plan=run_data(manifest['data_dir'])
     technical = manifest['configuration'].get('purpose') == 'technical_test' and all(r['source_id'].startswith('smoke_hagrid_') for r in catalog)
     if not technical:
@@ -83,6 +82,32 @@ def completed(output, finals_only=False):
         require(sha256(folder/'history.json')==receipt['history_sha256'],'Изменилась история обучения')
     return manifest
 
+
+def validate_imported_history(history, job, configuration, plan):
+    """Check a received run against the frozen scope, independently of file hashes."""
+    require(history['status'] == 'completed', 'Incomplete training history')
+    require([e['epoch'] for e in history['epochs']] == list(range(1, configuration['epochs'] + 1)),
+            'Incomplete epochs')
+    if job['fold'] is None:
+        scope = plan['final']
+        evaluation = scope['validation']
+    else:
+        scopes = [scope for scope in plan['cv'] if scope['fold'] == job['fold']]
+        require(len(scopes) == 1, 'Unknown history fold')
+        scope = scopes[0]
+        evaluation = scope['evaluation']
+    require(history['train_ids'] == scope['variants'][job['variant']], 'History Train differs from frozen plan')
+    require(history['evaluation_ids'] == evaluation, 'History evaluation differs from frozen plan')
+    require(history['test_used'] is False, 'History used Test during training')
+    require(history['initial_state_sha256'] == plan['f_extension']['initial_state_sha256'],
+            'History initial state differs from frozen plan')
+    expected = dict(configuration['hagrid']['train'], seed=configuration['seed'], epochs=configuration['epochs'],
+                    model=configuration['hagrid']['yaml'])
+    actual = history['configuration']
+    require(all(key in actual and actual[key] == value for key, value in expected.items()),
+            'History training parameters differ from frozen configuration')
+
+
 def run_one(variant, fold, output, device='0', data=None):
     import torch
     started=time.perf_counter();output=new_run_directory(output)
@@ -90,7 +115,8 @@ def run_one(variant, fold, output, device='0', data=None):
     manifest=checked_series(output);cfg=manifest['configuration'];catalog,plan=run_data(manifest['data_dir'])
     require(any(j['variant'] == variant and j['fold'] == fold for j in manifest['jobs']), 'Job is not in this series')
     if data is not None:require(Path(data).resolve()==Path(manifest['data_dir']).resolve(),'Data differs from prepared series')
-    torch.set_num_threads(cfg.get('cpu_threads',min(5,len(os.sched_getaffinity(0)))))
+    available_cpus = len(os.sched_getaffinity(0)) if hasattr(os, 'sched_getaffinity') else (os.cpu_count() or 1)
+    torch.set_num_threads(cfg.get('cpu_threads', min(5, available_cpus)))
     scope=plan['final'] if fold is None else next(s for s in plan['cv'] if s['fold']==fold)
     ex.audit_scope(catalog,scope,'hagrid')
     by_id={r['source_id']:r for r in catalog}

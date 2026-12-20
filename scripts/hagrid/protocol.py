@@ -26,7 +26,7 @@ from scripts.hagrid.prepare import build_manual_annotations, image_dhash
 from scripts.hagrid.augment import pixel_hash, small_rgb, add_hash, near_candidates, close_image
 
 VERSION = 'hagrid_v2'
-CONFIG = ROOT / 'configs/hagrid_v2.json'  # Historical identity; public standalone file intentionally removed.
+CONFIG = ROOT / 'configs/hagrid_v2.json'  # Logical input name retained by frozen manifests.
 FROZEN_CONFIG_TEXT = '''{
   "version": "hagrid_v2",
   "seed": 20261213,
@@ -93,7 +93,11 @@ FROZEN_CONFIG_TEXT = '''{
 
 
 def configuration():
-    """Exact archived protocol, embedded to keep the public structure compact."""
+    """Read exact archived bytes; planned quotas do not describe the final mixed corpus.
+
+    The logical CONFIG path and byte digest remain valid after its standalone copy
+    was removed. Whitespace in FROZEN_CONFIG_TEXT is part of the frozen identity.
+    """
     if CONFIG.exists():
         require(sha256(CONFIG) == hashlib.sha256(FROZEN_CONFIG_TEXT.encode()).hexdigest(), 'Archived config bytes changed')
     return json.loads(FROZEN_CONFIG_TEXT)

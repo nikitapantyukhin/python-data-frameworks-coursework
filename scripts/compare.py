@@ -1,4 +1,8 @@
-"""Сводные таблицы из сохранённых результатов; без обучения и нового инференса."""
+"""Сравнение сохранённых результатов; по умолчанию — историческая серия HaGRID A–E.
+
+Актуальные HaGRID A–F: results/hagrid/metadata/current_results.json.
+Явные --fastfood/--hagrid выбирают другие локальные каталоги analysis.
+"""
 from __future__ import annotations
 
 import argparse
@@ -22,6 +26,7 @@ def incomplete_wall_time(rows):
 
 
 def collect(sources=None):
+    """Collect explicit analysis folders, or the historical published CSV comparison."""
     datasets=list(DATASETS) if sources is None else list(sources)
     require(set(datasets)<=set(DATASETS) and bool(datasets),'Неизвестный набор результатов')
     def table(dataset,name):
@@ -103,9 +108,9 @@ def validate_results():
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--figures',action='store_true')
-    parser.add_argument('--fastfood',type=Path)
-    parser.add_argument('--hagrid',type=Path)
+    parser.add_argument('--figures',action='store_true',help='Построить рисунки выбранной серии; без путей — исторической')
+    parser.add_argument('--fastfood',type=Path,help='Каталог analysis выбранной серии Fast Food')
+    parser.add_argument('--hagrid',type=Path,help='Каталог analysis выбранной серии HaGRID')
     parser.add_argument('--output',type=Path)
     args=parser.parse_args()
     sources={ds:getattr(args,ds) for ds in DATASETS if getattr(args,ds) is not None}
@@ -121,7 +126,10 @@ def main():
     if args.figures:
         from scripts.visualization import plot_comparison
         plot_comparison()
-    print('Сверены 66 обучений, 3000 эпох и 19 интервалов; таблицы сохранены в results/combined/.')
+    print('Историческое сравнение Fast Food A–F / HaGRID A–E: '
+          '66 обучений, 3000 эпох и 19 интервалов; таблицы сохранены в results/combined/. '
+          'Актуальные HaGRID A–F: results/hagrid/metadata/current_results.json; '
+          'эти результаты командой по умолчанию не обрабатываются.')
 
 
 if __name__=='__main__':main()

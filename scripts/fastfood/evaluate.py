@@ -7,7 +7,7 @@ import time
 import joblib
 import pandas as pd
 import numpy as np
-from scripts.common import ROOT, SEED, TEXT_VARIANTS, require, read, write_json, save_table, new_run_directory
+from scripts.common import ROOT, TEXT_VARIANTS, require, read, write_json, save_table, new_run_directory
 from scripts import experiments as ex
 from scripts.metrics import text_metrics, bootstrap_f1, paired_intervals, flatten_text_metrics, degradation
 def distort(text, source_id, operation, fraction, seed):

@@ -1,8 +1,9 @@
 """Метрики задачи, парный групповой bootstrap и доверительные интервалы."""
 from __future__ import annotations
 
-from collections import Counter
 import math
+from collections.abc import Iterable
+from typing import Any
 import numpy as np
 from scripts.common import CLASSES, SEED, require
 

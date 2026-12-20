@@ -1,9 +1,8 @@
-"""Isolated SD 1.5 / ControlNet OpenPose trial; prepare/status never load models.
+"""Archived SD 1.5 / ControlNet OpenPose pilot, separate from the final mixed corpus.
 
-python -m scripts.hagrid.generate prepare --per-class 20
-python -m scripts.hagrid.generate check
-python -m scripts.hagrid.generate run --limit 4
-python -m scripts.hagrid.generate run --limit 80
+``python -m scripts.hagrid.generate check`` inspects the saved pilot without loading
+models. Generation requires the isolated versions in VERSIONS; the current training
+environment is different. See docs/datasets.md. Existing v2 inputs block new trials.
 """
 from __future__ import annotations
 
@@ -147,9 +146,9 @@ def prepare(output=DEFAULT_OUTPUT, per_class=20, seed=SEED, size=512, steps=25,
             'prompt': prompt, 'negative_prompt': NEGATIVE,
             'pose_image': f'poses/{stem}.png', 'pose_metadata': f'poses/{stem}.json',
             'image': f'images/{stem}.png', 'receipt': f'records/{stem}.json'})
-    code = ['scripts/hagrid/generate.py', 'scripts/common.py', 'scripts/metrics.py', 'requirements-diffusion.txt']
+    code = ['scripts/hagrid/generate.py', 'scripts/common.py', 'scripts/metrics.py']
     plan = {'schema_version': 1, 'purpose': 'unreviewed diffusion pilot; never a training dataset',
-            'models': MODELS, 'config': config, 'per_class': per_class,
+            'models': MODELS, 'config': config, 'per_class': per_class, 'environment_versions': dict(VERSIONS),
             'source_catalog_sha256': sha256(catalog), 'code_sha256': {p: sha256(ROOT / p) for p in code},
             'source_license': 'HaGRIDv2 CC BY-SA 4.0; retain source attribution and model terms', 'jobs': jobs}
     output.mkdir(parents=True, exist_ok=True)
@@ -172,8 +171,11 @@ def prepare(output=DEFAULT_OUTPUT, per_class=20, seed=SEED, size=512, steps=25,
 def load_plan(output, check_code=True):
     output = trial_directory(output); plan = read(output / 'plan.json')
     require(plan['models'] == MODELS, 'Model revisions differ from implementation')
+    require(plan.get('environment_versions', VERSIONS) == VERSIONS, 'Trial environment versions differ')
     if check_code:
         for path, digest in plan['code_sha256'].items():
+            require((ROOT / path).is_file(), 'Archived trial input unavailable in this checkout: ' + path +
+                    '; retain the original bundle to reproduce this historical pilot')
             require(sha256(ROOT / path) == digest, 'Trial code/dependencies changed: ' + path)
     require(len(plan['jobs']) == len({j['source_id'] for j in plan['jobs']}), 'Duplicate trial jobs')
     for job in plan['jobs']:
@@ -379,9 +381,14 @@ def generate_job(output, job, config, plan_hash, backend):
 
 
 def environment(torch):
-    versions = {name: importlib.metadata.version(name) for name in VERSIONS}
+    versions = {}
     for name, expected in VERSIONS.items():
-        require(versions[name].split('+')[0] == expected, 'Use requirements-diffusion.txt: ' + name)
+        try:
+            versions[name] = importlib.metadata.version(name)
+        except importlib.metadata.PackageNotFoundError as error:
+            raise ValueError(f'Archived SD 1.5 environment requires {name}=={expected}; see docs/datasets.md') from error
+        require(versions[name].split('+')[0] == expected,
+                f'Archived SD 1.5 environment requires {name}=={expected}; see docs/datasets.md')
     try:
         driver = subprocess.check_output(['nvidia-smi', '--query-gpu=driver_version', '--format=csv,noheader'], text=True).strip()
     except (OSError, subprocess.SubprocessError): driver = None

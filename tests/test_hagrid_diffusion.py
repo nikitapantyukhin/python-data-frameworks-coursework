@@ -1,6 +1,5 @@
 """CPU-only trial planning/transaction tests. All model outputs are mocked in /tmp."""
 from collections import Counter, namedtuple
-from copy import deepcopy
 from pathlib import Path
 import json
 import shutil
@@ -12,7 +11,7 @@ from unittest.mock import patch, Mock
 
 import numpy as np
 from PIL import Image
-from scripts.common import CLASSES, read, sha256, write_jsonl
+from scripts.common import CLASSES, sha256, write_jsonl
 from scripts.hagrid import generate as g
 
 
@@ -55,7 +54,7 @@ class DiffusionTrialTests(unittest.TestCase):
                     label=label,labels=[label],bboxes=[[.1,.2,.3,.4]],path=path.as_posix(),
                     width=20,height=30,sha256=sha256(self.root/path),group_id=f'g:{label}:{i}',cv_group_id=f'cv:{label}:{i}'))
         write_jsonl(self.root/'data/processed/experiments/hagrid/catalog.jsonl', self.rows)
-        for name in ['scripts/hagrid/generate.py','scripts/common.py','scripts/metrics.py','requirements-diffusion.txt']:
+        for name in ['scripts/hagrid/generate.py','scripts/common.py','scripts/metrics.py']:
             path = self.root/name; path.parent.mkdir(parents=True, exist_ok=True); path.write_text('test fixture\n')
 
     def tearDown(self):

@@ -8,7 +8,6 @@ import hashlib, importlib.metadata, json, math, re, time, unicodedata
 import numpy as np
 import pandas as pd
 from scripts.common import ROOT, read, write_json, write_jsonl, read_jsonl, new_run_directory
-from scripts.fastfood.prepare import stable_hash
 from scripts.fastfood.augment import dedup_key
 def analysis_text(text):
     """Только представление для метрик: Unicode и буквальные переносы строк."""
@@ -206,7 +205,7 @@ def pair_metrics(frame,word,char,words,chars):
         rows.append(record)
     return pd.DataFrame(rows)
 
-from scripts.fastfood.augment import DATA, OUTPUT as SYNTHETIC, load_inputs, all_rows, read_jsonl
+from scripts.fastfood.augment import DATA, OUTPUT as SYNTHETIC, load_inputs, all_rows
 METHOD_GROUP={'synonym_replacement':'Synonym','llm_paraphrasing':'LLM'}
 
 def digest_file(path):
@@ -337,7 +336,7 @@ def perplexity(c,frame,out):
         batch = jobs[cursor:end]
         try:
             values = batch_nll(model,[window for _,window in batch],pad)
-        except Exception as error:
+        except Exception:
             # Сбой одной партии не превращается в выдуманную метрику.
             values = []
             for sid,window in batch:

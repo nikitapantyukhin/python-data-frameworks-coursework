@@ -12,7 +12,7 @@ from unittest.mock import patch
 from urllib.request import urlopen
 import zipfile
 
-from scripts.common import CLASSES
+from scripts.common import CLASSES, ROOT
 from scripts.hagrid import mixed as m
 from scripts.hagrid import train
 from scripts.common import sha256, write_json
@@ -24,7 +24,9 @@ class ArchiveSafetyTests(unittest.TestCase):
         for name in ('../escape.jpg', '/absolute.jpg', 'C:/image.jpg', 'images\\bad.jpg'):
             with self.subTest(name=name), tempfile.TemporaryDirectory() as folder:
                 root = Path(folder)
-                with zipfile.ZipFile(root / 'input.zip', 'w') as archive: archive.writestr(name, b'image')
+                entry = zipfile.ZipInfo('member')
+                entry.filename = name  # Preserve raw separators on Windows as well.
+                with zipfile.ZipFile(root / 'input.zip', 'w') as archive: archive.writestr(entry, b'image')
                 with self.assertRaises(ValueError): m.safe_unzip(root / 'input.zip', root / 'out')
                 self.assertFalse((root / 'out').exists())
         with tempfile.TemporaryDirectory() as folder:
@@ -423,10 +425,6 @@ class FExtensionTests(unittest.TestCase):
             self.assertTrue(pd.read_csv(analysis/'bootstrap_intervals.csv').empty)
 
 
-if __name__ == '__main__':
-    unittest.main()
-
-
 class ResultProcessingTests(unittest.TestCase):
     """Small result fixtures; no training, dataset mutation or model loading."""
 
@@ -495,7 +493,9 @@ class ResultProcessingTests(unittest.TestCase):
         from scripts.common import data_identity
         with tempfile.TemporaryDirectory() as temporary, patch.object(m,'local_path',side_effect=Path), patch.object(m,'relative',side_effect=str), patch.object(train,'require_ready_data'):
             root=Path(temporary);data=root/'data';data.mkdir();incoming=root/'gpu';incoming.mkdir()
-            plan={'training_variants':['F'],'group_registry_sha256':'groups','cv':[{'fold':f} for f in range(1,6)],
+            plan={'training_variants':['F'],'group_registry_sha256':'groups',
+                  'final':{'variants':{'F':['train']},'validation':['val']},
+                  'cv':[{'fold':f,'variants':{'F':[f'train{f}']},'evaluation':[f'eval{f}']} for f in range(1,6)],
                   'f_extension':{'initial_state_sha256':'initial'}}
             write_json(data/'plan.json',plan);(data/'catalog.jsonl').write_text('')
             cfg=train.configuration();digest=hashlib.sha256(json.dumps(cfg,sort_keys=True).encode()).hexdigest()
@@ -505,7 +505,12 @@ class ResultProcessingTests(unittest.TestCase):
             write_json(incoming/'series.json',manifest);write_json(incoming/'initial_final.json',{'initial_state_sha256':'initial'})
             for job in jobs:
                 folder=incoming/job['name'];folder.mkdir();(folder/'last.pt').write_bytes(b'tiny test fixture, no real model')
-                write_json(folder/'history.json',{'status':'completed','epochs':[{'epoch':e} for e in range(1,41)]})
+                scope=plan['final'] if job['fold'] is None else plan['cv'][job['fold']-1]
+                write_json(folder/'history.json',{'status':'completed','epochs':[{'epoch':e} for e in range(1,41)],
+                    'train_ids':scope['variants']['F'],
+                    'evaluation_ids':scope['validation'] if job['fold'] is None else scope['evaluation'],
+                    'test_used':False,'initial_state_sha256':'initial',
+                    'configuration':dict(cfg['hagrid']['train'],seed=cfg['seed'],epochs=40,model=cfg['hagrid']['yaml'])})
                 write_json(folder/'training.json',dict(status='completed',variant='F',fold=job['fold'],configuration_sha256=digest,
                     checkpoint='last.pt',checkpoint_sha256=sha256(folder/'last.pt'),history_sha256=sha256(folder/'history.json')))
             archive=root/'trained.tar'
@@ -517,9 +522,82 @@ class ResultProcessingTests(unittest.TestCase):
             self.assertEqual(read_json(root/'imported/received_metadata/series.json'),manifest)
             self.assertEqual(read_json(root/'imported/series.json')['data_dir'],str(data.resolve()))
             self.assertEqual(sha256(data/'plan.json'),before)
+            # A consistent new file hash must not hide membership from another fold.
+            history_path=incoming/'F_cv5/history.json';original_history=history_path.read_bytes()
+            history=read_json(history_path);history['train_ids']=['other-fold'];write_json(history_path,history)
+            receipt_path=incoming/'F_cv5/training.json';receipt=read_json(receipt_path)
+            receipt['history_sha256']=sha256(history_path);write_json(receipt_path,receipt);pack()
+            with self.assertRaisesRegex(ValueError,'History Train'):m.import_trained_f(archive,root/'wrong-scope',data)
+            self.assertFalse((root/'wrong-scope').exists())
+            history_path.write_bytes(original_history);receipt['history_sha256']=sha256(history_path)
+            write_json(receipt_path,receipt)
             (incoming/'F_cv5/last.pt').write_bytes(b'changed');pack()
             with self.assertRaisesRegex(ValueError,'hash'):m.import_trained_f(archive,root/'bad',data)
             self.assertFalse((root/'bad').exists())
+
+    def test_imported_histories_match_final_and_all_frozen_folds(self):
+        cfg=train.configuration()
+        plan={'final':{'variants':{'F':['train']},'validation':['val']},
+              'cv':[{'fold':f,'variants':{'F':[f'train{f}']},'evaluation':[f'eval{f}']} for f in range(1,6)],
+              'f_extension':{'initial_state_sha256':'initial'}}
+        for fold in [None,1,2,3,4,5]:
+            scope=plan['final'] if fold is None else plan['cv'][fold-1]
+            job={'variant':'F','fold':fold}
+            history={'status':'completed','epochs':[{'epoch':e} for e in range(1,41)],
+                'train_ids':scope['variants']['F'],
+                'evaluation_ids':scope['validation'] if fold is None else scope['evaluation'],
+                'test_used':False,'initial_state_sha256':'initial',
+                'configuration':dict(cfg['hagrid']['train'],seed=cfg['seed'],epochs=40,model=cfg['hagrid']['yaml'])}
+            train.validate_imported_history(history,job,cfg,plan)
+            mutations={'train_ids':['wrong'],'evaluation_ids':['wrong'],'test_used':True,
+                       'initial_state_sha256':'different',
+                       'configuration':dict(history['configuration'],epochs=39),
+                       'epochs':history['epochs'][:-1]}
+            for key,value in mutations.items():
+                with self.subTest(fold=fold,field=key),self.assertRaises(ValueError):
+                    train.validate_imported_history(dict(history,**{key:value}),job,cfg,plan)
+
+    def test_joint_analysis_rejects_incompatible_evaluation_protocols_before_writes(self):
+        with tempfile.TemporaryDirectory() as temporary,patch.object(m,'local_path',side_effect=Path):
+            root=Path(temporary);ae=root/'ae';f=root/'f'
+            manifest={'configuration':train.configuration(),'configuration_sha256':'cfg','group_registry_sha256':'groups'}
+            protocol={'configuration_sha256':'cfg','variants':list('ABCDE'),'test_ids':['one'],
+                      'conditions':['clean'],'device':'cpu','ap_basis':'validator_tp_masks_before_clipping'}
+            write_json(ae/'test/protocol.json',protocol)
+            from scripts.hagrid import evaluate
+            explicit = dict(protocol, variants=['F'], schema_version=1,
+                            evaluation=evaluate.evaluation_metadata(ae, manifest['configuration']))
+            write_json(f/'test/protocol.json', explicit)
+            self.assertEqual(evaluate.evaluation_profile(ae, manifest, list('ABCDE')),
+                             evaluate.evaluation_profile(f, manifest, ['F']))
+            mutations={'configuration_sha256':'other','variants':['A'],'test_ids':['other'],
+                       'conditions':['clean','jpeg_50'],'device':'0','ap_basis':'clipped_boxes',
+                       'inference':{'confidence':.25}, 'schema_version':2,
+                       'evaluation':{'device':'cpu','inference':{'confidence':.25}}}
+            for key,value in mutations.items():
+                write_json(f/'test/protocol.json',dict(protocol,variants=['F'],**{key:value}) if key!='variants'
+                           else dict(protocol,variants=value))
+                with self.subTest(field=key),patch.object(train,'completed',return_value=manifest):
+                    with self.assertRaisesRegex(ValueError,'Evaluation|Unknown'):
+                        m.combine_series(ae,f,root/'out')
+                    self.assertFalse((root/'out').exists())
+
+    def test_public_bootstrap_without_pickle_preserves_scores(self):
+        import numpy as np
+        import pandas as pd
+        scores=np.arange(24,dtype=np.float64).reshape(4,6)/100
+        with tempfile.TemporaryDirectory() as temporary:
+            path=Path(temporary)/'bootstrap.npz'
+            m.save_public_bootstrap(path,pd.Index(list('ABCDEF')),scores)
+            with np.load(path,allow_pickle=False) as saved:
+                self.assertEqual(saved['variants'].dtype.kind,'U')
+                self.assertEqual(saved['variants'].tolist(),list('ABCDEF'))
+                self.assertEqual(saved['scores'].dtype,scores.dtype)
+                self.assertEqual(saved['scores'].tobytes(),scores.tobytes())
+        with np.load(ROOT/'results/hagrid/statistics/current_bootstrap.npz',allow_pickle=False) as saved:
+            self.assertEqual(saved['variants'].tolist(),list('ABCDEF'))
+            self.assertEqual(saved['scores'].shape,(2000,6))
+            self.assertTrue(np.isfinite(saved['scores']).all())
 
     def test_cli_evaluates_robustness_by_default(self):
         import sys
@@ -541,6 +619,9 @@ class ResultProcessingTests(unittest.TestCase):
                 series.mkdir();(series/'test').mkdir();(series/'analysis').mkdir()
                 manifests.append({'jobs':[{'variant':v,'fold':None} for v in names],
                                   'configuration':cfg,'configuration_sha256':'cfg','group_registry_sha256':'groups'})
+                write_json(series/'test/protocol.json',{'configuration_sha256':'cfg','variants':list(names),
+                    'test_ids':['one'],'conditions':['clean','noise'],'device':'cpu',
+                    'ap_basis':'validator_tp_masks_before_clipping'})
                 write_json(series/'test/evaluation_receipt.json',{'protocol_frozen_before_test':'cfg'})
                 summary={condition:{v:{'variant':v,'map50_95':.5} for v in names} for condition in ['clean','noise']}
                 write_json(series/'test/metrics.json',summary)
@@ -575,3 +656,7 @@ class CostAccountingTests(unittest.TestCase):
         self.assertFalse(incomplete_wall_time(pd.DataFrame([{'variant':'E','train_seconds':3}])))
         self.assertTrue(incomplete_wall_time(pd.DataFrame([{'variant':'E','resumed':True,'complete_process_seconds':None}])))
         self.assertFalse(incomplete_wall_time(pd.DataFrame([{'variant':'E','resumed':True,'complete_process_seconds':10}])))
+
+
+if __name__ == '__main__':
+    unittest.main()

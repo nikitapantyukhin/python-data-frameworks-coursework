@@ -8,7 +8,7 @@ import gzip, hashlib, json, time
 import numpy as np
 import pandas as pd
 from PIL import Image
-from scripts.common import (ROOT, SEED, CLASSES, require, read, read_jsonl, write_json,
+from scripts.common import (ROOT, SEED, CLASSES, require, read, write_json,
                             write_jsonl, sha256, run_data, save_table, new_run_directory)
 from scripts.metrics import (prepare_ap, resampled_ap, bootstrap_ap, paired_intervals, detection_counts,
                             fixed_recompute, degradation, save_ap_statistics, load_ap_groups, ap_from_statistics)
@@ -62,6 +62,51 @@ def condition_profile(protocol, noise=True):
         [(f'gaussian_{v}',{'gaussian_noise_std_0_1':v}) for v in protocol['gaussian_noise_std_0_1']]+
         [(f'brightness_{v}',{'brightness_factor':v}) for v in protocol['brightness_factor']]+
         [(f'jpeg_{v}',{'jpeg_quality':v}) for v in protocol['jpeg_quality']] if noise else [])
+
+
+def evaluation_profile(series, manifest, variants):
+    """Read the saved evaluation protocol; variant membership is checked separately."""
+    protocol = read(Path(series)/'test/protocol.json')
+    require(protocol['configuration_sha256'] == manifest['configuration_sha256'], 'Evaluation configuration mismatch')
+    require(protocol['variants'] == variants, 'Evaluation protocol variants differ')
+    require(protocol['test_ids'] and len(protocol['test_ids']) == len(set(protocol['test_ids'])),
+            'Invalid evaluation Test IDs')
+    require(protocol['device'] and protocol['ap_basis'] == 'validator_tp_masks_before_clipping',
+            'Unknown evaluation device or AP basis')
+    require(protocol['conditions'] and len(protocol['conditions']) == len(set(protocol['conditions'])),
+            'Invalid evaluation conditions')
+    require(protocol.get('schema_version', 1) == 1, 'Unknown evaluation schema')
+    if 'evaluation' in protocol:
+        require(protocol['evaluation'] == evaluation_metadata(series, manifest['configuration'], protocol),
+                'Evaluation metric settings differ from implementation')
+    # Legacy protocols contain the same fixed settings implicitly. Keep every other
+    # saved field in the comparison so an unfamiliar override cannot pass silently.
+    return {key: value for key, value in protocol.items()
+            if key not in ('variants', 'schema_version', 'evaluation')}
+
+
+def evaluation_metadata(series, configuration, protocol=None):
+    """Describe the recorded device and the fixed metric settings used by this evaluator."""
+    if protocol is None:
+        protocol = read(Path(series)/'test/protocol.json')
+    settings = configuration['hagrid']['train']
+    return {
+        'device': protocol['device'],
+        'conditions': protocol['conditions'],
+        'inference': {'imgsz': settings['imgsz'], 'batch': settings['batch'], 'half': False,
+                      'augment': False, 'workers': 0, 'confidence': .001, 'iou': .7, 'max_det': 300},
+        'ap': {'basis': protocol['ap_basis'], 'matching_iou': [.5 + i * .05 for i in range(10)],
+               'aggregation': 'mean over four classes and ten IoU thresholds'},
+        'precision_recall': {'confidence': .25, 'matching_iou': .5, 'aggregation': 'micro',
+                             'matching': 'class-aware greedy IoU'},
+        'precision_recall_ultralytics': {'selection': 'validator confidence at maximum mean F1'},
+        'confusion_matrix': {'confidence': .25, 'matching_iou': .5, 'matching': 'class-agnostic greedy IoU'},
+        'class_results': {'without_condition': 'validation', 'cv': 'held-out fold',
+                          'clean_and_corruptions': 'test'},
+        'bootstrap': {'paired': True, 'unit': 'canonical CV group', 'interval': 'percentile',
+                      'quantiles': [.025, .975], 'quantile_method': 'linear',
+                      'scope': 'fixed trained models; does not include training-seed variability'},
+    }
 
 
 def geometry_report(boxes):
@@ -185,9 +230,14 @@ def evaluate_finals(output, noise=True, device='0', repeats=2000, finals_only=Fa
                 'conditions':[name for name,_ in condition_profile(cfg['robustness'],noise)],
                 'device':str(device), 'ap_basis':'validator_tp_masks_before_clipping'}
     test_folder = output/'test'
+    protocol.update(schema_version=1, evaluation=evaluation_metadata(output, cfg, protocol))
     if test_folder.exists():
-        require((test_folder/'protocol.json').exists() and read(test_folder/'protocol.json') == protocol,
+        require((test_folder/'protocol.json').exists(), 'Existing Test has an unknown evaluation protocol')
+        saved_protocol = read(test_folder/'protocol.json')
+        legacy = {k: v for k, v in protocol.items() if k not in ('schema_version', 'evaluation')}
+        require(saved_protocol == protocol or saved_protocol == legacy,
                 'Existing Test has a different or unknown evaluation protocol')
+        protocol = saved_protocol
     for row in truth:
         if 'sha256' in row:require(sha256(ROOT/row['path'])==row['sha256'],'Изменилось изображение Test')
     test_folder.mkdir(exist_ok=True)

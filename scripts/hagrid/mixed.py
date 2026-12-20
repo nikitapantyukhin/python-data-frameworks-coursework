@@ -2,6 +2,12 @@
 
 No image generation. Historical archives, receipts, annotations and runs are read-only.
 Run ``python -m scripts.hagrid.mixed --help`` for the staged workflow.
+
+Counters describe the selected release, not all imported or generated candidates.
+``accepted_generated`` counts generations accepted through human annotation review;
+``pseudo_labeled`` counts generations with automatic YOLO annotations. A zero
+``accepted_generated`` does not imply that the release has no generative images.
+The composition is stored in ``actual_synthetic`` (``synthetic_methods`` in check output).
 """
 from __future__ import annotations
 
@@ -20,7 +26,6 @@ import shutil
 import stat
 import tarfile
 import threading
-import time
 from urllib.parse import urlparse, parse_qs
 import zipfile
 
@@ -30,8 +35,7 @@ from PIL import Image, ImageOps, ImageDraw, ImageFont
 from scripts.common import ROOT, CLASSES, read, read_jsonl, require, sha256, write_json, write_jsonl
 from scripts import experiments as ex
 from scripts.hagrid import protocol as v2
-from scripts.hagrid.augment import pixel_hash, small_rgb, add_hash, near_candidates, close_image
-from scripts.hagrid.prepare import image_dhash
+from scripts.hagrid.augment import add_hash, near_candidates, close_image
 
 VERSION = 'hagrid_v2_mixed'
 PSEUDO_VERSION = 'hagrid_v2_mixed_pseudo'
@@ -85,7 +89,9 @@ def safe_unzip(archive, destination):
         seen = set()
         for item in entries:
             name = PurePosixPath(item.filename)
-            require(item.filename and '\\' not in item.filename and ':' not in item.filename and
+            # ZipInfo normalizes Windows separators; validate the original member too.
+            require(item.orig_filename == item.filename and item.filename and
+                    '\\' not in item.filename and ':' not in item.filename and
                     not name.is_absolute() and '..' not in name.parts and
                     not stat.S_ISLNK(item.external_attr >> 16) and not item.flag_bits & 1,
                     'Unsafe ZIP member: ' + item.filename)
@@ -1046,8 +1052,7 @@ def run_jobs(data, series, device='0', phase='final', variants=None, dry_run=Fal
     jobs = [j for j in manifest['jobs'] if (phase == 'final') == (j['fold'] is None)]
     if dry_run:
         return {'dry_run': True, 'jobs': jobs, 'configuration': manifest['configuration'], 'training_started': False}
-    for job in manifest['jobs']:
-        if (phase == 'final') != (job['fold'] is None): continue
+    for job in jobs:
         folder = series / job['name']
         if folder.exists():
             receipt = read(folder / 'training.json')
@@ -1559,7 +1564,7 @@ def import_trained_f(archive, output, data=None):
             require(receipt['status'] == history['status'] == 'completed', 'Incomplete training')
             require(receipt['variant'] == 'F' and receipt['fold'] == job['fold'], 'Job identity mismatch')
             require(receipt['configuration_sha256'] == digest, 'Job configuration mismatch')
-            require([e['epoch'] for e in history['epochs']] == list(range(1,41)), 'Incomplete epochs')
+            train.validate_imported_history(history, job, cfg, local_plan)
             checkpoint = PurePosixPath(receipt['checkpoint'])
             require(not checkpoint.is_absolute() and '..' not in checkpoint.parts, 'Unsafe checkpoint path')
             require(sha256(folder/checkpoint) == receipt['checkpoint_sha256'] and
@@ -1598,6 +1603,9 @@ def combine_series(ae, f, output, repeats=2000):
     manifests = [train.completed(ae, finals_only=True), train.completed(f)]
     require(manifests[0]['configuration'] == manifests[1]['configuration'], 'Evaluation configurations differ')
     require(manifests[0].get('group_registry_sha256') == manifests[1].get('group_registry_sha256'), 'Group registries differ')
+    profiles = [evaluate.evaluation_profile(series, manifest, variants)
+                for series, manifest, variants in zip([ae, f], manifests, [list('ABCDE'), ['F']])]
+    require(profiles[0] == profiles[1], 'Evaluation protocols differ')
     models, summaries, frames = {}, {}, {}
     reference_truth = None
     reference_statistics = None
@@ -1608,6 +1616,7 @@ def combine_series(ae, f, output, repeats=2000):
         receipt = read(series/'test/evaluation_receipt.json')
         require(receipt['protocol_frozen_before_test'] == manifest['configuration_sha256'], 'Evaluation protocol mismatch')
         summary = read(series/'test/metrics.json')
+        require(list(summary) == profiles[0]['conditions'], 'Evaluation protocol conditions differ')
         if conditions is None: conditions = set(summary)
         require(set(summary) == conditions, 'Robustness conditions differ')
         for condition, results in summary.items():
@@ -1615,6 +1624,8 @@ def combine_series(ae, f, output, repeats=2000):
             for variant in expected:
                 folder = series/'test'/f'{condition}_{variant}'
                 truth = read(folder/'ground_truth.json')
+                require([row['source_id'] for row in truth['rows']] == profiles[0]['test_ids'],
+                        'Test objects/order differ from evaluation protocol')
                 if reference_truth is None: reference_truth = truth
                 require(truth == reference_truth, 'Test objects/order/groups/classes/boxes differ')
                 require(read(folder/'result.json')['ap_basis'] == 'validator_tp_masks_before_clipping', 'Incompatible AP basis')
@@ -1643,6 +1654,16 @@ def combine_series(ae, f, output, repeats=2000):
     write_json(output/'analysis.json', {'dataset':'hagrid', 'sources':[str(ae.resolve()),str(f.resolve())],
         'repeats':repeats, 'cv_available':['F'], 'ap_basis':'validator_tp_masks', 'data_version':manifests[0].get('data_version')})
     return {'analysis':relative(output), 'cv_available':['F']}
+
+
+def save_public_bootstrap(path, variants, scores):
+    """Write portable string labels and unchanged numerical bootstrap replicates."""
+    labels = np.asarray(list(variants), dtype=str)
+    scores = np.asarray(scores)
+    require(labels.ndim == 1 and len(labels) == len(set(labels)), 'Invalid bootstrap variants')
+    require(scores.ndim == 2 and scores.shape[1] == len(labels) and
+            scores.dtype.kind in 'fi' and np.isfinite(scores).all(), 'Invalid bootstrap scores')
+    np.savez_compressed(path, variants=labels, scores=scores)
 
 
 def publish_current(analysis, ae, f):
@@ -1717,7 +1738,10 @@ def publish_current(analysis, ae, f):
     archive = ROOT/'.local/repeats/hagrid_F_trained_results.tar.gz'
     replicates=pd.read_csv(analysis/'bootstrap_replicates.csv')
     tables['absolute_intervals']=[{'variant':v,'ci95_low':float(replicates[v].quantile(.025)), 'ci95_high':float(replicates[v].quantile(.975))} for v in 'ABCDEF']
-    payload={'dataset':'hagrid','series':'current_AF','configuration':read(ae/'series.json')['configuration'],
+    from scripts.hagrid.evaluate import evaluation_metadata
+    configuration = read(ae/'series.json')['configuration']
+    payload={'dataset':'hagrid','series':'current_AF','schema_version':1,'configuration':configuration,
+        'evaluation':evaluation_metadata(ae, configuration),
         'cv_available':['F'],'test_size':len(truth),'validation_size':610,
         'source_identity':{relative(series):{'manifest_sha256':sha256(series/'series.json'), 'data_identity':read(series/'series.json')['data_identity']} for series in [ae,f]},
         'train_sizes':dict(zip('ABCDEF',[2775,2975,6775,6975,2975,3175])),
@@ -1730,7 +1754,7 @@ def publish_current(analysis, ae, f):
     require(not (ROOT/'results/hagrid/statistics/current_bootstrap.npz').exists(), 'Current bootstrap already exists')
     write_json(target,payload)
     repeats=pd.read_csv(analysis/'bootstrap_replicates.csv')
-    np.savez_compressed(ROOT/'results/hagrid/statistics/current_bootstrap.npz',variants=np.asarray(repeats.columns),scores=repeats.to_numpy())
+    save_public_bootstrap(ROOT/'results/hagrid/statistics/current_bootstrap.npz', repeats.columns, repeats.to_numpy())
     return {'results':relative(target),'models':6,'cv_models':5}
 
 

@@ -65,6 +65,7 @@ RESULT_TABLE_FOLDERS = {
 }
 
 def result_table(dataset, name):
+    """Read the published CSV tables; HaGRID CSVs describe the historical A–E series."""
     import pandas as pd
     return pd.read_csv(ROOT/'results'/dataset/RESULT_TABLE_FOLDERS[name]/(name+'.csv'))
 

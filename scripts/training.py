@@ -4,10 +4,38 @@ from __future__ import annotations
 from contextlib import contextmanager
 from pathlib import Path
 from unittest.mock import patch
-import hashlib, importlib.metadata as metadata, json, os, random, resource, time
+import hashlib, importlib.metadata as metadata, json, os, random, time
 import numpy as np
 from scripts.common import ROOT, SEED, require, write_json, read
 from scripts.metrics import text_metrics
+
+
+def peak_ram_bytes():
+    """Process-lifetime peak resident memory; preserve the Linux research measure."""
+    if os.name != 'nt':
+        import resource
+        return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * 1024
+    import ctypes
+    from ctypes import wintypes
+
+    class ProcessMemoryCounters(ctypes.Structure):
+        _fields_ = [('cb', wintypes.DWORD), ('PageFaultCount', wintypes.DWORD)] + [
+            (name, ctypes.c_size_t) for name in (
+                'PeakWorkingSetSize', 'WorkingSetSize', 'QuotaPeakPagedPoolUsage',
+                'QuotaPagedPoolUsage', 'QuotaPeakNonPagedPoolUsage', 'QuotaNonPagedPoolUsage',
+                'PagefileUsage', 'PeakPagefileUsage')]
+
+    kernel = ctypes.WinDLL('kernel32', use_last_error=True)
+    kernel.GetCurrentProcess.restype = wintypes.HANDLE
+    get_memory = ctypes.WinDLL('psapi', use_last_error=True).GetProcessMemoryInfo
+    get_memory.argtypes = [wintypes.HANDLE, ctypes.POINTER(ProcessMemoryCounters), wintypes.DWORD]
+    get_memory.restype = wintypes.BOOL
+    counters = ProcessMemoryCounters()
+    counters.cb = ctypes.sizeof(counters)
+    if not get_memory(kernel.GetCurrentProcess(), ctypes.byref(counters), counters.cb):
+        raise ctypes.WinError(ctypes.get_last_error())
+    return counters.PeakWorkingSetSize
+
 
 def protocol():
     text=read(ROOT/'configs/fastfood_training.json')
@@ -118,7 +146,7 @@ def train_text_epochs(vectorizer, training_rows, evaluation_rows, output, seed=S
                      "optimizer_updates": int(clf.t_ - 1), "training_seconds": training_seconds,
                      "evaluation_seconds": evaluation_seconds, "train_metrics": train_metrics,
                      "metrics": metrics, "state_sha256": text_state_hash(clf),
-                     "peak_ram_bytes": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * 1024}
+                     "peak_ram_bytes": peak_ram_bytes()}
             state["epochs"].append(entry)
             state["peak_ram_bytes"] = entry["peak_ram_bytes"]
             entry["elapsed_seconds"] = time.perf_counter() - start
@@ -135,7 +163,7 @@ def train_text_epochs(vectorizer, training_rows, evaluation_rows, output, seed=S
                      save_load_verified=True, final_save_verify_seconds=time.perf_counter() - save_start,
                      total_seconds=time.perf_counter() - start,
                      final_metrics=state["epochs"][-1]["metrics"],
-                     peak_ram_bytes=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * 1024)
+                     peak_ram_bytes=peak_ram_bytes())
         from scripts.experiments import sha256
         state["artifact_sha256"] = {name: sha256(output / name) for name in
                                     ("model.joblib", "initial_model.joblib", "vectorizer.joblib", "configuration.json")}
@@ -250,7 +278,7 @@ def attach_yolo_logging(yolo, output, expected_initial_hash=None, initialization
             "loss": {k: float(v) for k, v in trainer.label_loss_items(trainer.tloss, prefix="train").items()},
             "processed_examples": state["processed_examples"], "batches": state["batches"],
             "optimizer_updates": state["optimizer_updates"], "elapsed_seconds": time.perf_counter() - start})
-        state["peak_ram_bytes"] = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * 1024
+        state["peak_ram_bytes"] = peak_ram_bytes()
         state["peak_vram_bytes"] = torch.cuda.max_memory_allocated() if torch.cuda.is_available() else 0
         write_json(Path(output) / "history.json", state)
     yolo.add_callback("on_pretrain_routine_end", initialized)

@@ -5,6 +5,7 @@ from io import BytesIO
 from pathlib import Path
 from types import SimpleNamespace
 import json
+import importlib.util
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -242,6 +243,8 @@ class PredictionGeometryTests(unittest.TestCase):
         np.testing.assert_array_equal(actual,[[-2,-5,8,10],[8,2,1,8]])
         np.testing.assert_array_equal(raw,before)
 
+    @unittest.skipUnless(importlib.util.find_spec('torch') and importlib.util.find_spec('ultralytics'),
+                         'Optional requirements-training.txt not installed')
     def test_negative_l1_distances_can_invert_raw_boxes_and_clipping_can_collapse(self):
         import torch
         from ultralytics.utils.tal import dist2bbox
@@ -263,6 +266,8 @@ class PredictionGeometryTests(unittest.TestCase):
         self.assertEqual(actual['class_id'],[0,1])
         np.testing.assert_array_equal(pred['bboxes'],[[8,2,1,6],[-5,1,-1,4]])
 
+    @unittest.skipUnless(importlib.util.find_spec('torch') and importlib.util.find_spec('ultralytics'),
+                         'Optional requirements-training.txt not installed')
     def test_ap_exact_masks_and_geometry_have_separate_roles(self):
         from ultralytics.utils.metrics import ap_per_class
         records=[]
@@ -275,6 +280,8 @@ class PredictionGeometryTests(unittest.TestCase):
         with self.assertRaises(ValueError):e.verify_ap_records(records,list('01234'),expected)
         with self.assertRaises(AssertionError):e.verify_ap_records(records,list('0123'),expected+.01)
 
+    @unittest.skipUnless(importlib.util.find_spec('torch') and importlib.util.find_spec('ultralytics'),
+                         'Optional requirements-training.txt not installed')
     def test_export_unletterbox_matches_framework_for_rounding_and_ratio_pad(self):
         import torch
         from ultralytics.utils.ops import scale_boxes
@@ -347,9 +354,6 @@ class LocalVersionTests(unittest.TestCase):
             p.validate_source_plan(read(ROOT/'.local/repeats/hagrid_sdxl_bulk_sources_v1/plan.json'),rows,plan['group_registry_sha256'],plan['cv'])
 
 
-if __name__=='__main__':unittest.main()
-
-
 class EmbeddedHistoricalConfigurationTests(unittest.TestCase):
     def test_exact_archived_bytes_keep_frozen_manifest_hash(self):
         expected='e881d0fb40cead58dd75ccde9e008dc139ce6a123b60033e87cf708f19ea6ed0'
@@ -361,3 +365,7 @@ class EmbeddedHistoricalConfigurationTests(unittest.TestCase):
         with patch.object(p,'FROZEN_CONFIG_TEXT',p.FROZEN_CONFIG_TEXT+' '):
             self.assertEqual(p.configuration(),before)
             self.assertNotEqual(p.input_digest(p.CONFIG),digest)
+
+
+if __name__ == '__main__':
+    unittest.main()

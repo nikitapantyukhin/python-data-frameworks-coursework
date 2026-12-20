@@ -2,10 +2,9 @@
 from __future__ import annotations
 
 from pathlib import Path
-from collections import Counter, defaultdict
+from collections import defaultdict
 from copy import deepcopy
 from functools import lru_cache
-import json
 import pandas as pd
 from PIL import Image, ImageOps
 from scripts.common import ROOT, CLASSES, read, read_jsonl, require, load_catalog, sha256

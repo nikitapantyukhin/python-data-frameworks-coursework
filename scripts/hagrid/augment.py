@@ -8,7 +8,7 @@ from io import BytesIO
 from pathlib import Path
 import hashlib, itertools, json, math, random, shutil, time
 import numpy as np
-from PIL import Image, ImageDraw, ImageEnhance, ImageFont, __version__ as PILLOW_VERSION
+from PIL import Image, ImageEnhance, __version__ as PILLOW_VERSION
 from scripts.fastfood.prepare import stable_hash
 from scripts.hagrid.prepare import sha256_file, image_dhash
 ROOT = Path(__file__).resolve().parents[2]

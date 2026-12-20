@@ -25564,5 +25564,74 @@
     "path": ".local/repeats/hagrid_F_trained_results.tar.gz",
     "bytes": 716089706,
     "sha256": "60929e0919a57e185604e0a7c2a2dce194a393561fc53501838b80ed6673203e"
+  },
+  "schema_version": 1,
+  "evaluation": {
+    "device": "cpu",
+    "conditions": [
+      "clean",
+      "gaussian_0.02",
+      "gaussian_0.05",
+      "brightness_0.8",
+      "brightness_1.2",
+      "jpeg_50",
+      "jpeg_75"
+    ],
+    "inference": {
+      "imgsz": 320,
+      "batch": 16,
+      "half": false,
+      "augment": false,
+      "workers": 0,
+      "confidence": 0.001,
+      "iou": 0.7,
+      "max_det": 300
+    },
+    "ap": {
+      "basis": "validator_tp_masks_before_clipping",
+      "matching_iou": [
+        0.5,
+        0.55,
+        0.6,
+        0.65,
+        0.7,
+        0.75,
+        0.8,
+        0.8500000000000001,
+        0.9,
+        0.95
+      ],
+      "aggregation": "mean over four classes and ten IoU thresholds"
+    },
+    "precision_recall": {
+      "confidence": 0.25,
+      "matching_iou": 0.5,
+      "aggregation": "micro",
+      "matching": "class-aware greedy IoU"
+    },
+    "precision_recall_ultralytics": {
+      "selection": "validator confidence at maximum mean F1"
+    },
+    "confusion_matrix": {
+      "confidence": 0.25,
+      "matching_iou": 0.5,
+      "matching": "class-agnostic greedy IoU"
+    },
+    "class_results": {
+      "without_condition": "validation",
+      "cv": "held-out fold",
+      "clean_and_corruptions": "test"
+    },
+    "bootstrap": {
+      "paired": true,
+      "unit": "canonical CV group",
+      "interval": "percentile",
+      "quantiles": [
+        0.025,
+        0.975
+      ],
+      "quantile_method": "linear",
+      "scope": "fixed trained models; does not include training-seed variability"
+    }
   }
 }

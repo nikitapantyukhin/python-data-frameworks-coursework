@@ -4,7 +4,6 @@ from __future__ import annotations
 from pathlib import Path
 import argparse, hashlib, json, os, shutil, subprocess, sys, time
 import joblib
-import numpy as np
 from scripts import experiments as ex, training
 from scripts.common import read, new_run_directory, run_data, data_identity
 ROOT=ex.ROOT
