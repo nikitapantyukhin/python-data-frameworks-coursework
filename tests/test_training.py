@@ -315,6 +315,16 @@ class NewDetectorSeriesTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'checkpoint'):train.completed(self.output)
         finally:path.write_bytes(before)
 
+    def test_completed_evaluation_resumes_without_inference(self):
+        from scripts.hagrid import evaluate
+        before = (self.output/'test/clean_A/result.json').read_bytes()
+        with patch('ultralytics.YOLO',side_effect=AssertionError('Completed inference repeated')):
+            evaluate.evaluate_finals(self.output,device='cpu',repeats=12)
+        self.assertEqual((self.output/'test/clean_A/result.json').read_bytes(),before)
+        with self.assertRaisesRegex(ValueError,'different or unknown'):
+            evaluate.evaluate_finals(self.output,noise=False,device='cpu',repeats=12)
+
+
 class RealFastFoodExtensionTests(unittest.TestCase):
     def test_per_class_F_preserves_evaluation_scopes_without_test_duplicates(self):
         from scripts.common import result_table

@@ -12,6 +12,15 @@ DATASETS={'fastfood':('Fast Food','f1_macro','F1-macro'),
           'hagrid':('HaGRID','map50_95','mAP50–95')}
 
 
+def incomplete_wall_time(rows):
+    """An interrupted/resumed process without complete accounting is a lower bound."""
+    if 'wall_is_lower_bound' in rows:
+        return bool(rows.wall_is_lower_bound.fillna(False).eq(True).any())
+    resumed = rows.get('resumed', pd.Series(False, index=rows.index)).eq(True)
+    complete = rows.get('complete_process_seconds', pd.Series(np.nan, index=rows.index))
+    return bool((resumed & complete.isna()).any())
+
+
 def collect(sources=None):
     datasets=list(DATASETS) if sources is None else list(sources)
     require(set(datasets)<=set(DATASETS) and bool(datasets),'Неизвестный набор результатов')
@@ -38,15 +47,15 @@ def collect(sources=None):
                 mean=values.mean(),sample_sd=sample_sd(values) if len(values)>1 else np.nan,
                 minimum=values.min(),maximum=values.max()))
             tables['test_results'].append(dict(dataset=ds,variant=variant,metric=metric,
-                score=test.loc[variant,metric],gain_vs_A_pp=100*(test.loc[variant,metric]-test.loc['A',metric])))
+                score=test.loc[variant,metric],gain_vs_A_pp=100*(test.loc[variant,metric]-(test.loc['A',metric] if 'A' in test.index else np.nan))))
             selected=costs[costs.variant.eq(variant)]
             tables['computational_costs'].append(dict(dataset=ds,variant=variant,
                 series_train_seconds=selected[train_key].sum(),series_accounted_wall_seconds=selected[wall_key].sum(),
                 final_train_seconds=finals.loc[variant,train_key],
-                extra_final_train_seconds=finals.loc[variant,train_key]-finals.loc['A',train_key],
+                extra_final_train_seconds=finals.loc[variant,train_key]-(finals.loc['A',train_key] if 'A' in finals.index else np.nan),
                 final_optimizer_updates=finals.loc[variant,'optimizer_updates'],
                 series_optimizer_updates=selected.optimizer_updates.sum(),
-                processed_examples=selected.processed_examples.sum(),wall_is_lower_bound=ds=='hagrid' and variant=='E'))
+                processed_examples=selected.processed_examples.sum(),wall_is_lower_bound=incomplete_wall_time(selected)))
         repeats=table(ds,'bootstrap_replicates')
         points=test[metric].to_dict()
         if ds=='hagrid':points=table(ds,'ap_reconstruction').set_index('variant').reconstructed_map50_95.to_dict()

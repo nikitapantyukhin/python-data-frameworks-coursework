@@ -13,17 +13,42 @@ def configuration():
             'hagrid':{'yaml':cfg['model'],'train':cfg['train']}}
 
 
-def prepare_series(output, data=None, config=None):
-    output=new_run_directory(output);data=Path(data or ROOT/'data/processed/experiments/hagrid').resolve()
+def require_ready_data(data):
+    """Dispatch independent protocols; never relax the strict v2 quotas."""
+    from scripts.hagrid import protocol
+    if read(Path(data)/'plan.json').get('data_version') in ('hagrid_v2_mixed', 'hagrid_v2_mixed_pseudo'):
+        from scripts.hagrid import mixed
+        return mixed.require_ready(data)
+    return protocol.require_ready(data)
+
+
+def prepare_series(output, data=None, config=None, variants=None):
+    from scripts.hagrid import protocol
+    output=new_run_directory(output);data=Path(data or protocol.DEFAULT).resolve()
     require(not (output/'series.json').exists(),'Серия уже подготовлена')
     catalog,plan=run_data(data)
-    scopes=[(s['fold'],s) for s in plan['cv']]+[(None,plan['final'])]
-    for _,scope in scopes:ex.audit_scope(catalog,scope,'hagrid')
     cfg=config or configuration()
+    require(cfg['hagrid']['yaml']=='yolo26n.yaml', 'This protocol fixes the architecture to yolo26n.yaml')
+    technical = cfg.get('purpose') == 'technical_test' and all(r['source_id'].startswith('smoke_hagrid_') for r in catalog)
+    if not technical:
+        require_ready_data(data)
+    scopes=[(None,plan['final'])]+[(s['fold'],s) for s in plan['cv']]
+    for _,scope in scopes:ex.audit_scope(catalog,scope,'hagrid')
+    variants = list(variants if variants is not None else plan.get('training_variants', 'ABCDE'))
+    require(variants and len(variants) == len(set(variants)) and
+            all(v in scope['variants'] for _, scope in scopes for v in variants), 'Invalid selected variants')
+    if plan.get('training_variants') == ['F']:
+        require(variants == ['F'], 'The F extension permits only F training')
     manifest={'dataset':'hagrid','configuration':cfg,'data_dir':str(data),'data_identity':data_identity(data),
+        'data_version':plan.get('data_version'),'group_registry_sha256':plan.get('group_registry_sha256'),
+        'annotation_mode':plan.get('annotation_mode'),'cv_protocol':plan.get('cv_protocol'),
+        'final_protocol':plan.get('final_protocol'),
         'configuration_sha256':hashlib.sha256(json.dumps(cfg,sort_keys=True).encode()).hexdigest(),
-        'jobs':[{'variant':v,'fold':fold,'name':f'{v}_cv{fold}' if fold else v+'_final'} for fold,_ in scopes for v in 'ABCDE']}
+        'jobs':[{'variant':v,'fold':fold,'name':f'{v}_cv{fold}' if fold else v+'_final'} for fold,_ in scopes for v in variants]}
     write_json(output/'series.json',manifest)
+    if plan.get('training_variants') == ['F']:
+        write_json(output/'initial_final.json', {'seed':cfg['seed'],
+            'initial_state_sha256':plan['f_extension']['initial_state_sha256']})
     return manifest
 
 
@@ -32,12 +57,23 @@ def checked_series(output):
     require(data_identity(manifest['data_dir'])==manifest['data_identity'],'Изменились данные серии')
     digest=hashlib.sha256(json.dumps(manifest['configuration'],sort_keys=True).encode()).hexdigest()
     require(digest==manifest['configuration_sha256'],'Изменилась конфигурация серии')
+    from scripts.hagrid import protocol
+    catalog,plan=run_data(manifest['data_dir'])
+    technical = manifest['configuration'].get('purpose') == 'technical_test' and all(r['source_id'].startswith('smoke_hagrid_') for r in catalog)
+    if not technical:
+        require_ready_data(manifest['data_dir'])
+        require(manifest.get('group_registry_sha256') == plan['group_registry_sha256'], 'Устаревшие CV-группы серии')
+    if plan.get('training_variants') == ['F']:
+        expected = [{'variant':'F', 'fold':f, 'name':f'F_cv{f}' if f else 'F_final'}
+                    for f in [None, *[s['fold'] for s in plan['cv']]]]
+        require(manifest['jobs'] == expected, 'The F series must contain exactly six F jobs')
     return manifest
 
 
-def completed(output):
+def completed(output, finals_only=False):
     output=Path(output);manifest=checked_series(output)
     for job in manifest['jobs']:
+        if finals_only and job['fold'] is not None:continue
         folder=output/job['name'];receipt=read(folder/'training.json');history=read(folder/'history.json')
         require(receipt['status']==history['status']=='completed','Модель не завершена')
         require(receipt['configuration_sha256']==manifest['configuration_sha256'],'Другие параметры модели')
@@ -47,11 +83,13 @@ def completed(output):
         require(sha256(folder/'history.json')==receipt['history_sha256'],'Изменилась история обучения')
     return manifest
 
-def run_one(variant, fold, output, device='0'):
+def run_one(variant, fold, output, device='0', data=None):
     import torch
     started=time.perf_counter();output=new_run_directory(output)
-    if not (output/'series.json').exists():prepare_series(output)
+    if not (output/'series.json').exists():prepare_series(output,data=data)
     manifest=checked_series(output);cfg=manifest['configuration'];catalog,plan=run_data(manifest['data_dir'])
+    require(any(j['variant'] == variant and j['fold'] == fold for j in manifest['jobs']), 'Job is not in this series')
+    if data is not None:require(Path(data).resolve()==Path(manifest['data_dir']).resolve(),'Data differs from prepared series')
     torch.set_num_threads(cfg.get('cpu_threads',min(5,len(os.sched_getaffinity(0)))))
     scope=plan['final'] if fold is None else next(s for s in plan['cv'] if s['fold']==fold)
     ex.audit_scope(catalog,scope,'hagrid')
@@ -75,11 +113,13 @@ def run_one(variant, fold, output, device='0'):
         (folder/f'{split}.txt').write_text(''.join(str(p)+'\n' for p in paths))
     data=folder/'data.yaml'
     write_json(data,{'path':str(folder),'train':str(folder/'train.txt'),'val':str(folder/'validation.txt'),'names':dict(enumerate(CLASSES)),'nc':4})
-    model=training.fresh_yolo(SEED)
+    model=training.fresh_yolo(cfg['seed'])
     reference=output/(f'initial_cv{fold}.json' if fold else 'initial_final.json')
     state=training.attach_yolo_logging(model,folder,initialization_reference=reference)
     state.update(train_ids=[r['source_id'] for r in train],evaluation_ids=[r['source_id'] for r in evaluation],test_used=False)
-    epoch_predictions=[];base=training.fixed_epoch_trainer();timing={}
+    from scripts.hagrid.evaluate import attach_validator_capture, verify_ap_records
+    from scripts.metrics import save_ap_statistics
+    epoch_predictions=[];epoch_statistics=[];base=training.fixed_epoch_trainer();timing={}
     def sync():
         if str(device)!='cpu' and torch.cuda.is_available():torch.cuda.synchronize()
     def epoch_started(trainer):
@@ -88,38 +128,30 @@ def run_one(variant, fold, output, device='0'):
         sync();timing['train_seconds']=time.perf_counter()-timing['begin']
     model.add_callback('on_train_epoch_start',epoch_started)
     model.add_callback('on_train_epoch_end',train_ended)
-    evaluation_by_stem={ex.safe_name(r['source_id']):r for r in evaluation}
     class ResearchTrainer(base):
         def build_optimizer(self,model,name='auto',lr=.001,momentum=.9,decay=1e-5,iterations=1e5):
             return super().build_optimizer(model,name,lr,momentum,self.args.weight_decay,iterations)
         def get_validator(self):
             validator=super().get_validator();validator.args.conf=.001;validator.args.iou=.7;validator.args.max_det=300
-            update=validator.update_metrics
-            def capture(preds,batch):
-                update(preds,batch)
-                for pred,prepared in zip(preds,validator._prepare_batch(batch)):
-                    native=validator.scale_preds(pred,prepared)
-                    row=evaluation_by_stem[Path(prepared['im_file']).stem]
-                    height,width=prepared['ori_shape']
-                    epoch_predictions.append({'source_id':row['source_id'],'cv_group_id':row['cv_group_id'],
-                        'xyxyn':(native['bboxes']/native['bboxes'].new_tensor([width,height,width,height])).cpu().tolist(),
-                        'class_id':native['cls'].int().cpu().tolist(),'confidence':native['conf'].cpu().tolist()})
-            validator.update_metrics=capture
+            attach_validator_capture(validator,evaluation,epoch_predictions,epoch_statistics)
             return validator
         def validate(self):
-            epoch_predictions.clear()
+            epoch_predictions.clear();epoch_statistics.clear()
             sync();begin=time.perf_counter();result=super().validate();sync()
             timing['validation_seconds']=time.perf_counter()-begin
             return result
     def save_epoch(trainer):
         metrics=trainer.validator.metrics.box
+        verify_ap_records(epoch_statistics,[r['source_id'] for r in evaluation],metrics.all_ap)
+        (folder/'epoch_statistics').mkdir(exist_ok=True)
+        save_ap_statistics(folder/'epoch_statistics'/f'epoch_{trainer.epoch+1:03d}.npz',epoch_statistics)
         state['epochs'][-1]['class_ap']=metrics.all_ap.tolist()
         state['epochs'][-1]['class_ids']=metrics.ap_class_index.tolist()
         state['epochs'][-1].update(train_seconds=timing['train_seconds'],validation_seconds=timing['validation_seconds'])
         write_jsonl(folder/'epoch_predictions'/f'epoch_{trainer.epoch+1:03d}.jsonl',epoch_predictions)
         write_json(folder/'history.json',state)
     model.add_callback('on_fit_epoch_end',save_epoch)
-    kwargs=training.yolo_train_kwargs(data,SEED,cfg)
+    kwargs=training.yolo_train_kwargs(data,cfg['seed'],cfg)
     kwargs.update(device=device,project=str(output),name=name,exist_ok=True)
     with training.offline_weights():model.train(trainer=ResearchTrainer,**kwargs)
     require(len(state['epochs'])==cfg['epochs'],'Неполный бюджет эпох')
@@ -131,9 +163,10 @@ def run_one(variant, fold, output, device='0'):
         'checkpoint_sha256':sha256(checkpoint),'history_sha256':sha256(folder/'history.json')})
     return model.trainer.last
 
-def run_series(output,device='0'):
+def run_series(output,device='0',data=None):
     output=new_run_directory(output)
-    manifest=checked_series(output) if (output/'series.json').exists() else prepare_series(output)
+    manifest=checked_series(output) if (output/'series.json').exists() else prepare_series(output,data=data)
+    if data is not None:require(Path(data).resolve()==Path(manifest['data_dir']).resolve(),'Data differs from prepared series')
     for job in manifest['jobs']:
         cmd=[sys.executable,'-m','scripts.hagrid.train','--run','--variant',job['variant'],'--output',str(output),'--device',device]
         if job['fold'] is not None:cmd+=['--fold',str(job['fold'])]
@@ -142,11 +175,12 @@ def run_series(output,device='0'):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--run',action='store_true');parser.add_argument('--variant',choices=list('ABCDE'),default='A')
+    parser.add_argument('--run',action='store_true');parser.add_argument('--variant',choices=list('ABCDEF'),default='A')
     parser.add_argument('--fold',type=int,choices=range(1,6));parser.add_argument('--output',type=Path);parser.add_argument('--device',default='0')
+    parser.add_argument('--data',type=Path,help='Versioned ready HaGRID data directory; default is hagrid_v2')
     args=parser.parse_args()
     if not args.run:print(json.dumps(configuration(),ensure_ascii=False,indent=2));return
     require(args.output is not None,'Укажите новый --output')
-    run_one(args.variant,args.fold,args.output,args.device)
+    run_one(args.variant,args.fold,args.output,args.device,data=args.data)
 
 if __name__=='__main__':main()
