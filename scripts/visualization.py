@@ -12,18 +12,25 @@ COLORS=dict(zip('ABCDEF',['#2878b5','#d87924','#299b62','#ad5392','#7665be','#c1
 
 def style():
     plt.rcParams.update({'font.family':'DejaVu Sans','figure.figsize':(9,4),'figure.dpi':110,
-                         'axes.spines.top':False,'axes.spines.right':False,'axes.grid':False})
+                         'font.size':11,'axes.titlesize':13,'axes.labelsize':12,'legend.fontsize':10,'xtick.labelsize':10,'ytick.labelsize':10,'axes.prop_cycle':plt.cycler(color=list(COLORS.values())),'axes.spines.top':False,'axes.spines.right':False,'axes.grid':False})
     pd.set_option('display.max_colwidth',140)
 
 
-def gallery(rows, columns=4, predictions=None, second_boxes=None):
+def gallery(rows, columns=4, predictions=None, second_boxes=None, third_boxes=None):
     from scripts.hagrid.prepare import open_image
     count=len(rows)
     fig,axes=plt.subplots(int(np.ceil(count/columns)),columns,
                           figsize=(3.3*columns,3.8*np.ceil(count/columns)),squeeze=False,layout='constrained')
     for ax in axes.flat:ax.axis('off')
     for ax,row in zip(axes.flat,rows):
-        image=open_image(row);ax.imshow(image)
+        if row.get('preview_jpeg_base64'):
+            import base64
+            from io import BytesIO
+            from PIL import Image
+            image=Image.open(BytesIO(base64.b64decode(row['preview_jpeg_base64']))).convert('RGB')
+        else:
+            image=open_image(row)
+        ax.imshow(image)
         def draw(boxes,labels,color):
             for box,label in zip(boxes,labels):
                 x,y,w,h=np.asarray(box)*[image.width,image.height,image.width,image.height]
@@ -33,6 +40,9 @@ def gallery(rows, columns=4, predictions=None, second_boxes=None):
         if second_boxes is not None:
             other=second_boxes[row['source_id']]
             draw([other['bbox']],[other['label']],'orange')
+        if third_boxes is not None:
+            other=third_boxes[row['source_id']]
+            draw(other['bboxes'],other['labels'],'deepskyblue')
         if predictions is not None:
             pred=predictions[row['source_id']]
             boxes=[];labels=[]
@@ -40,7 +50,7 @@ def gallery(rows, columns=4, predictions=None, second_boxes=None):
                 if confidence>=.25:
                     x1,y1,x2,y2=box;boxes.append([x1,y1,x2-x1,y2-y1]);labels.append(f'{cls}: {confidence:.2f}')
             draw(boxes,labels,'red')
-        ax.set_title(' / '.join(row['labels']),fontsize=11)
+        ax.set_title(row.get('display_title', ' / '.join(row['labels'])),fontsize=11)
     return fig
 
 
@@ -74,6 +84,73 @@ def learning_curves(dataset):
     return fig
 
 
+def hagrid_epoch_summary(frame):
+    """Observed epochs only: five folds, arithmetic mean and sample SD; no filling."""
+    from scripts.common import require
+    keys=['map50_95_full']+[f'{phase}/{part}_loss' for phase in ('train','val') for part in ('box','cls','l1')]
+    require(not frame.duplicated(['run','epoch']).any(), 'Duplicate run/epoch')
+    require(not frame.duplicated(['variant','fold','epoch']).any(), 'Duplicate variant/fold/epoch')
+    require(np.isfinite(frame[keys].to_numpy(dtype=float)).all(), 'Missing/nonfinite epoch metrics')
+    for _, rows in frame.groupby('run'):
+        require(rows.variant.nunique()==1 and rows.fold.nunique(dropna=False)==1, 'Mixed run identity')
+        epochs=sorted(rows.epoch.tolist())
+        require(epochs==list(range(1,len(epochs)+1)), 'Missing/constructed epochs')
+    cv=frame[frame.fold.notna()]
+    for _, rows in cv.groupby('variant'):
+        require(set(rows.fold)==set(range(1,6)), 'Expected five CV folds')
+        require(rows.groupby('epoch').fold.nunique().eq(5).all(), 'Incomplete epoch across CV folds')
+    return cv.groupby(['variant','epoch'])[keys].agg(['mean','std','count'])
+
+
+def hagrid_learning_curves(analysis=None, *, frame=None):
+    """New-series figures, returned in memory. Individual folds + mean ± sample SD.
+
+    Fixed Validation has one final run per variant, so no artificial SD is drawn.
+    On log cls axes, negative mean-minus-SD bounds are naturally outside the axis;
+    individual fold curves are also displayed to retain the observed variation.
+    """
+    from scripts.common import require
+    cv_control=False
+    if frame is None:
+        analysis=Path(analysis)
+        identity=read(analysis/'analysis.json')
+        cv_control=identity.get('cv_protocol')=='conventional_only_control'
+        require(identity.get('data_version') in ('hagrid_v2','hagrid_v2_mixed','hagrid_v2_mixed_pseudo'), 'Use the new HaGRID analysis, not historical metrics')
+        frame=pd.read_csv(analysis/'epoch_metrics.csv')
+    summary=hagrid_epoch_summary(frame)
+    variants=list(frame.variant.unique())
+    loss,axes=plt.subplots(3,len(variants),figsize=(3*len(variants),8),squeeze=False,layout='constrained')
+    for col,variant in enumerate(variants):
+        rows=frame[frame.variant.eq(variant)&frame.fold.notna()]
+        values=summary.loc[variant]
+        for row,part in enumerate(('box','cls','l1')):
+            ax=axes[row,col]
+            for phase,color,label in [('train','#184e77','Train'),('val','#b25323','CV validation')]:
+                key=f'{phase}/{part}_loss';mean,sd=values[key]['mean'],values[key]['std']
+                for _,fold in rows.groupby('fold'):
+                    fold=fold.sort_values('epoch');ax.plot(fold.epoch,fold[key],color=color,alpha=.12,lw=.6)
+                ax.plot(mean.index,mean.values,color=color,label=label)
+                ax.fill_between(mean.index,(mean-sd).values,(mean+sd).values,color=color,alpha=.12)
+            if part=='cls':ax.set_yscale('log')
+            ax.set(title=f'{variant}: {part} loss',xlabel='Эпоха')
+    axes[0,0].legend(fontsize=8)
+    loss.suptitle(('HaGRID · CV-контроль классических аугментаций' if cv_control else 'HaGRID v2 · CV') + ': пять фолдов, среднее ± SD; без сглаживания')
+    quality,qaxes=plt.subplots(1,2,figsize=(13,4),layout='constrained')
+    for variant in variants:
+        values=summary.loc[variant]['map50_95_full'];mean,sd=values['mean'],values['std']
+        rows=frame[frame.variant.eq(variant)]
+        for _,fold in rows[rows.fold.notna()].groupby('fold'):
+            fold=fold.sort_values('epoch');qaxes[0].plot(fold.epoch,100*fold.map50_95_full,color=COLORS[variant],alpha=.12,lw=.6)
+        qaxes[0].plot(mean.index,100*mean.values,color=COLORS[variant],label=variant)
+        qaxes[0].fill_between(mean.index,100*(mean-sd).values,100*(mean+sd).values,color=COLORS[variant],alpha=.10)
+        final=rows[rows.fold.isna()].sort_values('epoch')
+        require(final.run.nunique()==1,'Expected one final Validation run')
+        qaxes[1].plot(final.epoch,100*final.map50_95_full,color=COLORS[variant],label=variant)
+    for ax,title in zip(qaxes,[('CV классических аугментаций: mean ± SD' if cv_control else 'CV: среднее ± SD, отдельные фолды'),'Фиксированная Validation: один финальный запуск']):
+        ax.set(title=title,xlabel='Эпоха',ylabel='mAP50–95, %');ax.legend(ncol=5,fontsize=8)
+    return {'loss':loss,'quality':quality}
+
+
 def confusion_matrices(dataset):
     from scripts.common import result_table
     if dataset=='fastfood':
@@ -96,7 +173,7 @@ def plot_comparison(root=ROOT, tables=None, output=None, historical=True):
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
     from matplotlib.lines import Line2D
-    plt.rcParams.update({'font.family':'DejaVu Sans','font.size':10,'axes.spines.top':False,
+    plt.rcParams.update({'font.family':'DejaVu Sans','font.size':10,'font.size':11,'axes.titlesize':13,'axes.labelsize':12,'legend.fontsize':10,'xtick.labelsize':10,'ytick.labelsize':10,'axes.prop_cycle':plt.cycler(color=list(COLORS.values())),'axes.spines.top':False,
                          'axes.spines.right':False,'savefig.dpi':180,'svg.hashsalt':'combined-results'})
     folder=Path(output) if output is not None else root/FIG
     folder.mkdir(parents=True,exist_ok=True)

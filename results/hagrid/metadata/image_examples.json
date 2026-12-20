@@ -25,11 +25,12 @@
       [
         0.28135950000000004,
         0.3316325,
-        0.5707705116826406,
+        0.5714773844779383,
         0.598565
       ]
     ],
-    "kind": "manual"
+    "kind": "manual",
+    "annotation_rule": "mean_of_two_participants_with_separate_technical_additions"
   },
   {
     "source_id": "hagrid:like/005dbbcd-b8de-44fd-be7d-0e64e3f32ae6",
@@ -71,13 +72,14 @@
     ],
     "bboxes": [
       [
-        0.25435233104084864,
-        0.09963531388380975,
-        0.3716650812020636,
-        0.7914881488031834
+        0.25898716552042433,
+        0.10854940694190487,
+        0.3650815406010318,
+        0.7770483160979056
       ]
     ],
-    "kind": "manual"
+    "kind": "manual",
+    "annotation_rule": "mean_of_two_participants_with_separate_technical_additions"
   },
   {
     "source_id": "hagrid:dislike/00e1183d-6a8c-465b-9718-598b306345ee",
@@ -119,13 +121,14 @@
     ],
     "bboxes": [
       [
-        0.282616,
+        0.2770980032968474,
         0.2786952374631268,
-        0.444444,
-        0.34219481864899515
+        0.4499619967031526,
+        0.3391879093244976
       ]
     ],
-    "kind": "manual"
+    "kind": "manual",
+    "annotation_rule": "mean_of_two_participants_with_separate_technical_additions"
   },
   {
     "source_id": "hagrid:palm/02948d77-8ce1-486b-a954-9bbad27197e3",
@@ -167,13 +170,14 @@
     ],
     "bboxes": [
       [
-        0.19010447139183964,
-        0.663087788428371,
-        0.19019677405350346,
-        0.12952657836759854
+        0.19001656568228967,
+        0.6641713942141856,
+        0.18992586785518384,
+        0.1274482891837993
       ]
     ],
-    "kind": "manual"
+    "kind": "manual",
+    "annotation_rule": "mean_of_two_participants_with_separate_technical_additions"
   },
   {
     "source_id": "hagrid:fist/0212e5f7-3bab-4832-8ba2-5d8fe3376b0e",

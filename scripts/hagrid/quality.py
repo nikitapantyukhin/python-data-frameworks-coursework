@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from collections import Counter, defaultdict
 from concurrent.futures import ProcessPoolExecutor
-import math, hashlib, importlib.metadata, json, time
+import csv, io, math, hashlib, importlib.metadata, json, time
 from pathlib import Path
 from PIL import Image, ImageOps
 import numpy as np
@@ -196,6 +196,10 @@ def load_feature_cache(out,signature):
 
 
 def required_features(rows,plan):
+    if 'feature_ids' in plan:
+        ids=set(plan['feature_ids'])
+        if not ids <= {r['source_id'] for r in rows}:raise ValueError('Missing planned feature IDs')
+        return sorted((r for r in rows if r['source_id'] in ids),key=lambda r:r['source_id'])
     ids=set()
     for key in ("Original Train","Geometric","Photometric","baseline_original"):
         ids.update(plan[key])
@@ -414,6 +418,88 @@ def tsne(c,rows,out):
     print("One shared Inception -> PCA -> t-SNE projection complete",flush=True)
 
 
+def hand_characteristics(image, boxes, config):
+    """The same oriented native-pixel floor/ceil crop rule for cache and refresh."""
+    rois=[]
+    for x,y,w,h in boxes:
+        rectangle=(max(0,int(math.floor(x*image.width))),max(0,int(math.floor(y*image.height))),
+                   min(image.width,int(math.ceil((x+w)*image.width))),min(image.height,int(math.ceil((y+h)*image.height))))
+        if rectangle[2]>rectangle[0] and rectangle[3]>rectangle[1]:
+            rois.append(visual_characteristics(image.crop(rectangle),config))
+    keys=('brightness','contrast','saturation','dark_fraction','bright_fraction')
+    return {'hand_'+key:float(np.mean([r[key] for r in rois])) if rois else None for key in keys}
+
+
+def statistics_record_signature(row, config):
+    body={'image':row['sha256'],'labels':row['labels'],'bboxes':row['bboxes'],
+          'width':row['width'],'height':row['height'],'crop':'EXIF RGB native floor/ceil v1',
+          'dark':config['dark_luminance_max'],'bright':config['bright_luminance_min']}
+    return hashlib.sha256(json.dumps(body,sort_keys=True).encode()).hexdigest()
+
+
+def partition_statistics_cache(rows, saved, config):
+    """Discard stale entries before appending replacements, including legacy caches."""
+    lookup={r['source_id']:r for r in saved}
+    if len(lookup)!=len(saved):raise ValueError('Duplicate statistics IDs')
+    if not set(lookup)<={r['source_id'] for r in rows}:raise ValueError('Unexpected statistics IDs')
+    kept=[];pending=[]
+    for row in rows:
+        record=lookup.get(row['source_id'])
+        if record and record.get('annotation_signature')==statistics_record_signature(row,config):kept.append(record)
+        else:pending.append(row)
+    return kept,pending
+
+
+def replace_manual_csv(path, replacements, key=('source_id',)):
+    """Replace only Manual lines; preserve Original/Synthetic CSV bytes verbatim."""
+    path=Path(path);lines=path.read_text().splitlines(keepends=True)
+    fields=next(csv.reader([lines[0]]))
+    lookup={tuple(str(r[k]) for k in key):r for r in replacements};seen=set();output=[lines[0]]
+    for line in lines[1:]:
+        old=dict(zip(fields,next(csv.reader([line]))))
+        if old.get('source')=='manual' or old.get('dataset')=='Manual':
+            identity=tuple(old[k] for k in key);seen.add(identity)
+            stream=io.StringIO();writer=csv.DictWriter(stream,fieldnames=fields,lineterminator='\n',extrasaction='ignore')
+            writer.writerow(lookup[identity]);output.append(stream.getvalue())
+        else:output.append(line)
+    if seen!=set(lookup):raise ValueError('Manual CSV inventory differs')
+    path.write_text(''.join(output))
+
+
+def refresh_manual_statistics(manual, snapshot):
+    """Only Manual geometry/hand ROIs; no models, full-frame features, FID or t-SNE."""
+    from copy import deepcopy
+    from scripts.common import write_jsonl
+    out=ROOT/'.local/hagrid_synthetic_quality';config=load_config()
+    ledger=out/'image_statistics.jsonl';saved=read_jsonl(ledger);by_id={r['source_id']:r for r in saved}
+    for row in manual:
+        record=by_id[row['source_id']]
+        signature=statistics_record_signature(row,config)
+        if record.get('annotation_signature')!=signature:
+            with Image.open(ROOT/row['path']) as image:
+                record.update(hand_characteristics(ImageOps.exif_transpose(image).convert('RGB'),row['bboxes'],config))
+        record.update(annotation_signature=signature,bbox_reference=row['annotation_rule'])
+    write_jsonl(ledger,saved)
+    boxes=bbox_records([dict(r,dataset='Manual') for r in manual])
+    replace_manual_csv(out/'bbox_metrics.csv',boxes.to_dict('records'),key=('source_id','box_index'))
+    summary_path=out/'statistics_summary.json';summaries=read(summary_path)
+    summary=summaries['Manual']
+    summary['bbox']={k:describe(boxes[k]) for k in summary['bbox']}
+    for key in summary['visual']:
+        if key.startswith('hand_'):summary['visual'][key]=describe(by_id[r['source_id']][key] for r in manual)
+    write_json(summary_path,summaries)
+    public_path=ROOT/'results/hagrid/synthetic_quality/image_quality.json'
+    public=read(public_path);public['Manual']=deepcopy(summary);write_json(public_path,public)
+    before=read(Path(snapshot)/'.local/hagrid_synthetic_quality/statistics_summary.json')['Manual']
+    write_json(ROOT/'data/annotations/hagrid/manual_descriptive_final.json',{
+        'scope':'Manual only: mean of 200 paired boxes; three technical additions retained; full-frame pixels, Original/Synthetic, FID and t-SNE unchanged',
+        'recomputed_roi_images':[r['source_id'] for r in manual],'before':before,'after':summary})
+    # Pixel protocol remains frozen; per-record signatures track annotation changes.
+    protocol_path=out/'statistics_protocol.json';protocol=read(protocol_path)
+    protocol['annotation_cache']='Per-record annotation_signature: image SHA256, labels, bbox coordinates, dimensions and crop thresholds'
+    write_json(protocol_path,protocol)
+
+
 def statistics_job(payload):
     row,parent,c,ac=payload
     path=ROOT/row["path"]; before=file_state(path)
@@ -425,19 +511,15 @@ def statistics_job(payload):
         image=ImageOps.exif_transpose(opened).convert("RGB")
         values=visual_characteristics(image,c)
         if image.size!=(row["width"],row["height"]): errors.append("dimensions_changed")
-        rois=[]
-        for x,y,w,h in row["bboxes"]:
-            rectangle=(max(0,int(math.floor(x*image.width))),max(0,int(math.floor(y*image.height))),
-                       min(image.width,int(math.ceil((x+w)*image.width))),min(image.height,int(math.ceil((y+h)*image.height))))
-            if rectangle[2]>rectangle[0] and rectangle[3]>rectangle[1]: rois.append(visual_characteristics(image.crop(rectangle),c))
-        for key in values.copy(): values[f"hand_{key}"]=float(np.mean([r[key] for r in rois])) if rois else None
+        values.update(hand_characteristics(image,row['bboxes'],c))
         pixels=row.get("pixel_sha256") if row["dataset"]!="Manual" else None
         pixels=pixels or augmentation.pixel_hash(image)
     after=file_state(path)
     if before!=after: errors.append("input_changed_during_read")
     return {"source_id":row["source_id"],"parent_source_id":row["parent_source_id"],"dataset":row["dataset"],
             "sha256":row["sha256"],"pixel_sha256":pixels,"width":row["width"],"height":row["height"],
-            "objects":len(row["labels"]),"validation_errors":errors,"verified_file_state":after,**values}
+            "objects":len(row["labels"]),"validation_errors":errors,"verified_file_state":after,
+            "annotation_signature":statistics_record_signature(row,c),**values}
 
 def statistics(c,rows,out):
     out=new_run_directory(out);out.mkdir(parents=True,exist_ok=True)
@@ -453,18 +535,20 @@ def statistics(c,rows,out):
         raise ValueError("Statistics library versions changed")
     write_json(protocol_path,{"signature":signature,"brightness":"Mean Pillow 8-bit L /255 (quantized Rec.601)",
                              "workers_last_run":c["statistics_workers"],
+                             "annotation_cache":"Per-record annotation_signature: image SHA256, labels, bbox coordinates, dimensions and crop thresholds",
                              "versions":versions,
                              "contrast":"Population SD of Pillow L /255","saturation":"Mean Pillow HSV S /255",
                              "dark":f"L <= {c['dark_luminance_max']}","bright":f"L >= {c['bright_luminance_min']}",
                              "resolution":"Native oriented image; no subsampling","hands":"Each normalized bbox cropped by floor/ceil; equal mean over hands per image; overlap not removed",
                              "validation":"augment_hagrid.validate_record(replay=False) on all synthetic images; original/manual SHA256 verified"})
     saved=augmentation.read_jsonl(ledger,recover_tail=True)
-    existing={r["source_id"] for r in saved}
-    if len(existing)!=len(saved): raise ValueError("Duplicate statistics IDs")
+    saved,pending=partition_statistics_cache(rows,saved,c)
+    existing={r['source_id'] for r in saved}
     verified=verify_image_hashes([r for r in rows if r["source_id"] in existing],out/"image_hash_cache.json")
-    pending=[r for r in rows if r["source_id"] not in existing]
     print(f"Statistics cache: {len(existing)}/{len(rows)}; pending {len(pending)}",flush=True)
     if pending:
+        from scripts.common import write_jsonl
+        write_jsonl(ledger,saved)
         started=time.perf_counter()
         payloads=((r,lookup[r["parent_source_id"]],c,ac) for r in pending)
         with ledger.open("a",encoding="utf-8") as stream,ProcessPoolExecutor(max_workers=c["statistics_workers"]) as pool:
